@@ -6,7 +6,7 @@
 #      listed so a rename can never silently disable CI), every pull request,
 #      and any manual run (Actions → "CI" → Run workflow).
 #   2. GATES — the repository's own tooling, in the dependency order:
-#      syntax compile of every script, the skill linter (all 237 SKILL.md
+#      syntax compile of every script, the skill linter (all 377 SKILL.md
 #      files), manifest freshness (skills.yaml vs the tree), the smoke test
 #      harness, the 60-case maestro routing suite, the governance check
 #      (files, versions, counts, banned strings), the docs link check, the
@@ -105,7 +105,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: "Set up Node"
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 

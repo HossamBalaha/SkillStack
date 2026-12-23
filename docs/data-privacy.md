@@ -16,7 +16,7 @@ flowchart LR
 > privacy risk. Use this table to decide which skills are safe to run on
 > sensitive data and which require a sanitized copy first.
 >
-> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha.
 ---
 ## How To Read This Table
 Each row maps a SkillStack skill to four facts:
@@ -186,7 +186,7 @@ otherwise.
 ---
 ## Project Site Analytics (declared)
 
-The project site (hossambalaha.github.io/skillstack) loads **Plausible
+The project site (hossambalaha.github.io/SkillStack) loads **Plausible
 Analytics** — a privacy-friendly, cookieless analytics service. This is the
 site's only third-party script, and this section is its formal declaration.
 

@@ -4,7 +4,7 @@
 ```{admonition} TL;DR
 The frequent questions: token costs, model support, license scope, offline use, and how routing decides.
 ```
-> 236 skills · 14 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
+> 376 skills · 25 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
 ---
 ## Q1. How do I add a new theme?
 Create a new lowercase-kebab-case folder at the repo root (e.g., `bioinformatics/`), add at least one skill subfolder
@@ -52,7 +52,7 @@ distinct and forces explicit, commented, parenthesized code. Framework-mandated 
 `training_step`, `configure_optimizers`, `setUp`) are exempt.
 ## Q8. How do I cite SkillStack in a paper?
 Cite the repository and author:
-> Hossam Magdy Balaha. *SkillStack: A composable library of 236 skills across 14 themes for LLM agents.* 2026. MIT
+> Hossam Magdy Balaha. *SkillStack: A composable library of 376 skills across 25 themes for LLM agents.* 2026. MIT
 > License. https://github.com/HossamBalaha (SkillStack repository).
 If you used a specific skill chain, also cite the foundational papers listed in the `References` section of that skill's
 `SKILL.md` (e.g., Akiba et al. 2019 for Optuna, Lundberg & Lee 2017 for SHAP).
@@ -104,8 +104,8 @@ To pin:
 3. **Fork:** fork at a specific tag and pull updates deliberately.
 Bump a skill's `metadata.version` only on material changes to `Workflow` or `Key Rules`; cosmetic edits need not bump
 it.
-## Q14. What's the token cost of loading all 236 skills?
-Do not load all 236 at once. The maestro loads only itself plus the one routed skill. A typical `SKILL.md` is 80–180
+## Q14. What's the token cost of loading all 376 skills?
+Do not load all 376 at once. The maestro loads only itself plus the one routed skill. A typical `SKILL.md` is 80–180
 lines (roughly 1,500–4,000 tokens). Loading the maestro (~140 lines) plus one skill (~120 lines) is ~5,000 tokens.
 Loading the entire `skills/` tree would be on the order of 500K–700K tokens, which is wasteful and unnecessary — route
 instead.

@@ -42,13 +42,18 @@ SkillStackThemes = {
   "visualization", "writing-citation", "ai-text", "ai-output-judgement",
   "project-tooling", "prompt-engineering", "ethics-compliance", "devops",
   "teaching-pedagogy", "data-storytelling",
+  "ai-security-compliance", "llmops-production", "agentic-workflows",
+  "cloud-data-architecture", "software-testing-qa", "business-intelligence",
+  "frontend-ui-ux", "healthcare-ai-compliance", "fintech-ai-security",
+  "robotics-automation", "legal-tech-ai",
 }
 
-# The canonical deployment origin (GitHub Pages project site).
-SiteOrigin = "https://hossambalaha.github.io/skillstack/"
+# The canonical deployment origin (GitHub Pages project site). The path
+# segment is case-sensitive and must match the repository name exactly.
+SiteOrigin = "https://hossambalaha.github.io/SkillStack/"
 
 # The repository browse base for skill deep links.
-RepoBlobBase = "https://github.com/HossamBalaha/skillstack/blob/main/"
+RepoBlobBase = "https://github.com/HossamBalaha/SkillStack/blob/main/"
 
 # The site pages listed in the sitemap.
 SitePages = ["", "skills.html", "how-tos.html"]
@@ -206,6 +211,17 @@ def BuildThemeMeta(entries: list[dict]) -> list[dict]:
     "devops": "Kubernetes, Helm, Terraform, Prometheus/Grafana, SRE runbooks, GitOps.",
     "teaching-pedagogy": "Course design, Bloom objectives, rubrics, lesson plans, WCAG, UDL.",
     "data-storytelling": "Narrative visualization, executive dashboards, infographics, pitch decks.",
+    "ai-security-compliance": "Threat modeling, injection fuzzing, fairness audits, AI compliance mapping.",
+    "llmops-production": "LLM evaluation, prompt versioning, cost control, vector stores, guardrails.",
+    "agentic-workflows": "Multi-agent orchestration, memory, tool validation, human gates.",
+    "cloud-data-architecture": "Data mesh, lakehouse, streaming pipelines, contracts, CDC, observability.",
+    "software-testing-qa": "Property and mutation testing, contract, performance, flake control.",
+    "business-intelligence": "KPI design, SQL tuning, cohorts, funnels, A/B statistics, forecasting.",
+    "frontend-ui-ux": "Component libraries, responsive, accessibility, performance, security.",
+    "healthcare-ai-compliance": "HIPAA handling, DICOM pipelines, clinical NLP, FDA SaMD documentation.",
+    "fintech-ai-security": "Backtesting discipline, fraud detection, PCI DSS, explainable credit scoring.",
+    "robotics-automation": "ROS 2 conventions, sensor fusion, simulation, edge AI optimization.",
+    "legal-tech-ai": "Clause extraction, e-discovery TAR, citation verification.",
   }
   # Count entries per theme.
   counts: dict[str, int] = {}

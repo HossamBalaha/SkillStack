@@ -107,6 +107,39 @@ CuratedKeywordThemes = {
   "udl"             : "teaching-pedagogy", "wcag": "teaching-pedagogy", "lesson-plan": "teaching-pedagogy",
   "narrative-arc"   : "data-storytelling", "infographic": "data-storytelling",
   "pitch-deck"      : "data-storytelling", "scrollytelling": "data-storytelling",
+  # v0.3.0 themes.
+  "mitre-atlas"     : "ai-security-compliance", "prompt-injection-fuzzer": "ai-security-compliance",
+  "data-poisoning"  : "ai-security-compliance", "jailbreak": "ai-security-compliance",
+  "llm-red-team"    : "ai-security-compliance", "eu-ai-act": "ai-security-compliance",
+  "deepfake"        : "ai-security-compliance", "adversarial-examples": "ai-security-compliance",
+  "watermark"       : "ai-text",
+  "llmops"          : "llmops-production", "prompt-versioning": "llmops-production",
+  "vector-database" : "llmops-production", "vllm": "llmops-production",
+  "lora"            : "llmops-production", "qlora": "llmops-production",
+  "llm-evaluation"  : "llmops-production", "model-registry": "llmops-production",
+  "multi-agent"     : "agentic-workflows", "agent-memory": "agentic-workflows",
+  "human-in-the-loop": "agentic-workflows", "tool-calling": "agentic-workflows",
+  "agent-orchestration": "agentic-workflows", "self-correcting-agent": "agentic-workflows",
+  "data-mesh"       : "cloud-data-architecture", "lakehouse": "cloud-data-architecture",
+  "data-contract"   : "cloud-data-architecture", "debezium": "cloud-data-architecture",
+  "change-data-capture": "cloud-data-architecture", "data-vault": "cloud-data-architecture",
+  "event-sourcing"  : "cloud-data-architecture",
+  "property-based"  : "software-testing-qa", "mutation-testing": "software-testing-qa",
+  "flaky-test"      : "software-testing-qa", "chaos-experiment": "software-testing-qa",
+  "contract-test"   : "software-testing-qa", "load-test": "software-testing-qa",
+  "kpi-dashboard"   : "business-intelligence", "cohort-analysis": "business-intelligence",
+  "a/b-test"        : "business-intelligence", "ab-test": "business-intelligence",
+  "funnel-analysis" : "business-intelligence", "sql-optimization": "business-intelligence",
+  "core-web-vitals" : "frontend-ui-ux", "component-library": "frontend-ui-ux",
+  "css"             : "frontend-ui-ux", "aria-attributes": "frontend-ui-ux",
+  "content-security-policy": "frontend-ui-ux", "pwa": "frontend-ui-ux",
+  "dicom"           : "healthcare-ai-compliance", "hipaa-compliance": "healthcare-ai-compliance",
+  "clinical-nlp"    : "healthcare-ai-compliance", "samd": "healthcare-ai-compliance",
+  "pci-dss"         : "fintech-ai-security", "fraud-detection": "fintech-ai-security",
+  "credit-scoring"  : "fintech-ai-security", "adverse-action": "fintech-ai-security",
+  "ros2"            : "robotics-automation", "sensor-fusion": "robotics-automation",
+  "kalman-filter"   : "robotics-automation", "domain-randomization": "robotics-automation",
+  "clause-extraction": "legal-tech-ai", "e-discovery": "legal-tech-ai", "tar-workflow": "legal-tech-ai",
 }
 
 # Curated distinctive-phrase hints in ARABIC (15x weight on the named
@@ -181,6 +214,23 @@ CuratedSkillHints = {
   "3-14"           : "numerical-value-formatter",
   "source-file"    : "data-lineage-tracker",
   "bias"           : "bias-auditor",
+  # v0.3.0 disambiguation hints: phrases that belong to one skill even
+  # though a newer skill's name overlaps (e.g. "hallucination tracker").
+  "bibitem"        : "bibtex-citation-manager",
+  "hallucinated"   : "hallucination-detector",
+  "mmlu"           : "evaluation-harness-builder",
+  "gsm8k"          : "evaluation-harness-builder",
+  "handoffs"       : "multi-agent-orchestrator",
+  "freshness"      : "data-observability-setup",
+  "root-cause"     : "root-cause-analyzer",
+  "lcp"            : "web-performance-optimizer",
+  "cls"            : "web-performance-optimizer",
+  "core-web-vitals": "web-performance-optimizer",
+  "content-security-policy": "frontend-security-hardener",
+  "csp"            : "frontend-security-hardener",
+  "false-declines"  : "fraud-detection-pipeline-designer",
+  "walk-forward"   : "algorithmic-trading-backtester",
+  "dicom"          : "dicom-image-processor",
 }
 
 # Stopwords ignored when scoring theme/skill keyword overlap.
@@ -224,7 +274,7 @@ RoutingRowPattern = re.compile(
 
 # Pattern matching the markdown table row in maestro/test-cases.md.
 TestCaseRowPattern = re.compile(
-  r"^\|\s*(\d+)\s*\|\s*\"([^\"]+)\"\s*\|\s*([a-z-]+)\s*\|\s*([a-z-]+)\s*\|$",
+  r"^\|\s*(\d+)\s*\|\s*\"([^\"]+)\"\s*\|\s*([a-z-]+)\s*\|\s*([a-z0-9-]+)\s*\|$",
   re.MULTILINE,
 )
 

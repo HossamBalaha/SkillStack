@@ -13,11 +13,11 @@ flowchart LR
     C --> E["Acknowledged within<br/>72 hours"]
     E --> F["Fix + coordinated<br/>disclosure"]
 ```
-> Detailed companion to the root [`SECURITY.md`](https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md).
+> Detailed companion to the root [`SECURITY.md`](https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md).
 > Covers the threat model, the responsible-disclosure process, the security
 > review workflow, and the security contact for the SkillStack repository.
 >
-> 236 skills · 14 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy
+> 376 skills · 25 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy
 > Balaha.
 ---
 ## TL;DR
@@ -177,14 +177,14 @@ The sole security contact is the project maintainer:
   signed and unsigned mail)
 A backup security contact will be added when a co-maintainer is appointed.
 The maintainer-succession plan is documented in
-[`docs/governance.md`](governance.md).
+[`docs/GOVERNANCE.md`](GOVERNANCE.md).
 ---
 ## 5. Related Documents
 | Document                                     | Purpose                                               |
 |----------------------------------------------|-------------------------------------------------------|
-| [`SECURITY.md`](https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md)              | Root policy: how to report, supported versions, scope |
+| [`SECURITY.md`](https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md)              | Root policy: how to report, supported versions, scope |
 | [`THREAT_MODEL.md`](threat-model.md)         | Asset / threat / mitigation matrix                    |
 | [`DATA_PRIVACY.md`](data-privacy.md)         | What data each skill sends where                      |
-| [`GOVERNANCE.md`](governance.md)             | Maintainer structure, theme lifecycle, succession     |
-| [`ROADMAP.md`](roadmap.md)                   | Public roadmap (released / planned / considering)     |
+| [`GOVERNANCE.md`](GOVERNANCE.md)             | Maintainer structure, theme lifecycle, succession     |
+| [`ROADMAP.md`](ROADMAP.md)                   | Public roadmap (released / planned / considering)     |
 | [`CHANGELOG_SKILLS.md`](changelog-skills.md) | Skill-level changelog (security fixes per version)    |

@@ -8,7 +8,7 @@ Every helper script under `scripts/` — what it does, its command line, and whe
 | Script | Purpose | CLI examples | Gate |
 | --- | --- | --- | --- |
 | `Skill.py` | The skill CLI: list, search, show, validate. | `list` · `search "bootstrap CI"` · `show ml-engineering/hyperparameter-tuner` · `validate ai-text/ai-tell-catalogue` | — |
-| `LintSkills.py` | Frontmatter, sections, line count, banned markers for all 237 `SKILL.md` files. | `LintSkills.py [path]` | CI |
+| `LintSkills.py` | Frontmatter, sections, line count, banned markers for all 377 `SKILL.md` files. | `LintSkills.py [path]` | CI |
 | `GenerateManifest.py` | Regenerates `skills.yaml` from the tree. | `GenerateManifest.py` · `--check` | CI (`--check`) |
 | `SmokeTest.py` | Parses every skill; executes self-contained code blocks in an isolated temp dir. | `SmokeTest.py [--keep]` | CI |
 | `TestMaestro.py` | The 76-case trilingual routing regression suite (60 English, 8 Arabic, 8 Chinese) over the maestro keyword matcher. | `TestMaestro.py` · `--case 5` · `--verbose` | CI |

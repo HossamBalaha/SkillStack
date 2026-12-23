@@ -1,6 +1,6 @@
-# SkillStack — robots.txt for https://hossambalaha.github.io/skillstack/
+# SkillStack — robots.txt for https://hossambalaha.github.io/SkillStack/
 User-agent: *
 Allow: /
 Disallow: /skillstack/404.html
 
-Sitemap: https://hossambalaha.github.io/skillstack/sitemap.xml
+Sitemap: https://hossambalaha.github.io/SkillStack/sitemap.xml

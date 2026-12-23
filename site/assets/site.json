@@ -1,5 +1,5 @@
 {
-  "DateReleased": "2026-12-23",
+  "DateReleased": "2026-12-24",
   "Themes": [
     {
       "Name": "academic-research",
@@ -7,14 +7,34 @@
       "Summary": "Research planning and writing: studies, manuscripts, theses, grants, peer review."
     },
     {
+      "Name": "agentic-workflows",
+      "SkillCount": 20,
+      "Summary": "Multi-agent orchestration, memory, tool validation, human gates."
+    },
+    {
       "Name": "ai-output-judgement",
       "SkillCount": 18,
       "Summary": "Judging AI outputs: factuality, hallucination, bias, safety, groundedness."
     },
     {
+      "Name": "ai-security-compliance",
+      "SkillCount": 20,
+      "Summary": "Threat modeling, injection fuzzing, fairness audits, AI compliance mapping."
+    },
+    {
       "Name": "ai-text",
       "SkillCount": 15,
       "Summary": "Detecting and humanizing AI-generated text; perplexity and burstiness."
+    },
+    {
+      "Name": "business-intelligence",
+      "SkillCount": 15,
+      "Summary": "KPI design, SQL tuning, cohorts, funnels, A/B statistics, forecasting."
+    },
+    {
+      "Name": "cloud-data-architecture",
+      "SkillCount": 20,
+      "Summary": "Data mesh, lakehouse, streaming pipelines, contracts, CDC, observability."
     },
     {
       "Name": "data-engineering",
@@ -37,6 +57,31 @@
       "Summary": "IRB protocols, informed consent, GDPR/HIPAA/CCPA, dual-use review, audits."
     },
     {
+      "Name": "fintech-ai-security",
+      "SkillCount": 4,
+      "Summary": "Backtesting discipline, fraud detection, PCI DSS, explainable credit scoring."
+    },
+    {
+      "Name": "frontend-ui-ux",
+      "SkillCount": 15,
+      "Summary": "Component libraries, responsive, accessibility, performance, security."
+    },
+    {
+      "Name": "healthcare-ai-compliance",
+      "SkillCount": 4,
+      "Summary": "HIPAA handling, DICOM pipelines, clinical NLP, FDA SaMD documentation."
+    },
+    {
+      "Name": "legal-tech-ai",
+      "SkillCount": 3,
+      "Summary": "Clause extraction, e-discovery TAR, citation verification."
+    },
+    {
+      "Name": "llmops-production",
+      "SkillCount": 20,
+      "Summary": "LLM evaluation, prompt versioning, cost control, vector stores, guardrails."
+    },
+    {
       "Name": "ml-engineering",
       "SkillCount": 22,
       "Summary": "PyTorch, training, tuning, explaining, and validating ML models."
@@ -50,6 +95,16 @@
       "Name": "prompt-engineering",
       "SkillCount": 15,
       "Summary": "Prompt patterns (CoT, ReAct, RAG, ToT), templates, testing, injection defense."
+    },
+    {
+      "Name": "robotics-automation",
+      "SkillCount": 4,
+      "Summary": "ROS 2 conventions, sensor fusion, simulation, edge AI optimization."
+    },
+    {
+      "Name": "software-testing-qa",
+      "SkillCount": 15,
+      "Summary": "Property and mutation testing, contract, performance, flake control."
     },
     {
       "Name": "style-integrity",
@@ -72,7 +127,7 @@
       "Summary": "BibTeX, citations, abstracts, IMRaD, English editing, paraphrasing."
     }
   ],
-  "TotalSkills": 236,
-  "TotalThemes": 14,
-  "Version": "0.2.0"
+  "TotalSkills": 376,
+  "TotalThemes": 25,
+  "Version": "0.3.0"
 }

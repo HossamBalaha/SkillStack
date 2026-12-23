@@ -2,7 +2,7 @@
 
 > Honest inventory of the behaviors a reader might file as defects. Each entry names the design decision behind it and, where one exists, the workaround. Anything listed here is a **documented decision**, not an undiscovered bug. For bugs actually worth filing, use the issue templates.
 >
-> 236 skills · 14 themes · 1 maestro · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · 1 maestro · by Hossam Magdy Balaha.
 
 ---
 
@@ -11,7 +11,7 @@
 | # | Behavior | Why it is this way | Workaround |
 | --- | --- | --- | --- |
 | 1 | The routing suite (`scripts/TestMaestro.py`) runs a **keyword matcher**, not the real LLM maestro | CI must be deterministic, offline, and fast; a real LLM call per case would be slow, costly, and flaky | The matcher is a regression tripwire: when a skill's description or tags drift, a case fails. The real routing quality comes from the agent reading `maestro/SKILL.md` |
-| 2 | No keyword router is exhaustive — an exotic prompt can still misroute | The 76-case suite (60 English, 8 Arabic, 8 Chinese) and the curated hint tables encode only genuinely distinctive words and phrases | Ask the maestro for its top-3 with confidence scores, or search directly: `python scripts/Skill.py search "<query>"` or the [site search](https://hossambalaha.github.io/skillstack/skills.html) |
+| 2 | No keyword router is exhaustive — an exotic prompt can still misroute | The 106-case suite (90 English, 8 Arabic, 8 Chinese) and the curated hint tables encode only genuinely distinctive words and phrases | Ask the maestro for its top-3 with confidence scores, or search directly: `python scripts/Skill.py search "<query>"` or the [site search](https://hossambalaha.github.io/SkillStack/skills.html) |
 | 3 | Two infographic skills exist (`visualization/infographic-summarizer` and `data-storytelling/infographic-crafter`) | They serve different inputs: compressing an existing dense document vs. designing a new one | The maestro's conflict resolver documents the boundary; both remain because both use cases are real |
 
 ## Skill content
@@ -32,7 +32,7 @@
 
 | # | Behavior | Why it is this way | Workaround |
 | --- | --- | --- | --- |
-| 8 | The site's skill-browser search requires JavaScript | A 236-skill instant search over a generated index cannot work meaningfully without client-side JS on a static host | Every page carries a no-JS fallback: the landing page and the browser both link the static quickstart, the how-to cookbook, and the GitHub master index — the README master index is the no-JS skill catalog |
+| 8 | The site's skill-browser search requires JavaScript | A 376-skill instant search over a generated index cannot work meaningfully without client-side JS on a static host | Every page carries a no-JS fallback: the landing page and the browser both link the static quickstart, the how-to cookbook, and the GitHub master index — the README master index is the no-JS skill catalog |
 
 ## Releases & versions
 

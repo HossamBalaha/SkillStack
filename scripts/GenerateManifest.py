@@ -92,6 +92,11 @@ def BuildManifest(rootPath: Path) -> dict:
     "ai-text", "ai-output-judgement", "project-tooling",
     "prompt-engineering", "ethics-compliance", "devops",
     "teaching-pedagogy", "data-storytelling",
+    # Themes that joined in v0.3.0.
+    "ai-security-compliance", "llmops-production", "agentic-workflows",
+    "cloud-data-architecture", "software-testing-qa", "business-intelligence",
+    "frontend-ui-ux", "healthcare-ai-compliance", "fintech-ai-security",
+    "robotics-automation", "legal-tech-ai",
   }
   # Group parsed skills by their theme, scoped to SkillStack-owned themes.
   byTheme: dict[str, list[SkillDoc]] = {}

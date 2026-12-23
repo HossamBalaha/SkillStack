@@ -2,13 +2,13 @@
 # SkillStack — Public Roadmap
 
 ```{admonition} TL;DR
-What shipped, what is planned next, and the scope rules that decide what gets added. The library itself (236 skills, 14 themes) shipped complete in 0.1.0; 0.2.0 shipped the site, the docs system, and the automation; 0.3.0 targets integrations and live testing.
+What shipped, what is planned next, and the scope rules that decide what gets added. The library (236 skills, 14 themes) shipped in 0.1.0; 0.2.0 shipped the site, the docs system, and the automation; 0.3.0 shipped the big expansion — 140 new skills across 11 new themes (376 skills, 25 themes).
 ```
 > What's shipped, what's planned, what's on the maybe-pile.
 > Dates are targets, not commitments. Subscribe to GitHub Releases for
 > actual ship dates.
 >
-> 236 skills · 14 themes · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · by Hossam Magdy Balaha.
 ---
 ## Status Legend
 - 🟢 **Released** — shipped on `main`, tagged, in `CHANGELOG.md`.
@@ -54,7 +54,7 @@ The 14 shipped themes:
 ## 0.2.0 — Released 2026-12-23 🟢
 **Scope:** the docs, site, and automation release.
 - **The project site** — a static GitHub Pages site with a searchable
-  browser over all 236 skills, 20 how-to recipes, and the quickstart;
+  browser over all 376 skills, 20 how-to recipes, and the quickstart;
   deployed automatically on every relevant push.
 - **The documentation system** — Sphinx + Furo + MyST with Mermaid
   diagrams rendered as diagrams, TL;DR admonitions on every page,
@@ -73,10 +73,50 @@ The 14 shipped themes:
   themes previously had zero regression coverage) and now includes 8 Arabic and
   8 Chinese cases against the trilingual hint tables — passing 76/76.
 ---
-## 0.3.0 — Planned 🟡 (target: Q1 2027)
-**Scope:** integrations and live-test infrastructure.
+## 0.3.0 — Released 2026-12-24 🟢
+**Scope:** the big expansion — 140 new skills across 11 new themes.
+- **Seven practice themes** (125 skills): `ai-security-compliance` (20 —
+  MITRE ATLAS threat modeling, injection fuzzing, fairness audits, EU AI
+  Act / NIST AI RMF mapping), `llmops-production` (20 — evaluation
+  harnesses, prompt versioning, cost control, vector stores, guardrails,
+  GPU serving), `agentic-workflows` (20 — orchestration, memory, tool
+  validation, human gates), `cloud-data-architecture` (20 — mesh,
+  lakehouse, streaming, contracts, CDC, observability),
+  `software-testing-qa` (15 — property, mutation, contract, load),
+  `business-intelligence` (15 — KPIs, cohorts, A/B, forecasting), and
+  `frontend-ui-ux` (15 — components, accessibility, performance).
+- **Four domain verticals** (15 skills): `healthcare-ai-compliance`
+  (HIPAA, DICOM, clinical NLP, FDA SaMD), `fintech-ai-security`
+  (backtesting, fraud, PCI DSS, explainable credit), `robotics-automation`
+  (ROS 2, sensor fusion, simulation, edge AI), and `legal-tech-ai`
+  (clause extraction, e-discovery TAR, citation verification).
+- **The routing suite grew to 106 cases** covering all 25 themes, with
+  curated disambiguation hints where new skills overlap old ones in name.
+- **Maintenance fixes** — the Pages and repo URLs now use the canonical
+  `SkillStack` casing everywhere (Pages paths are case-sensitive), the
+  docs links point at the in-repo documentation set, and the dependency
+  floors were raised across the helper scripts and the MCP server
+  (js-yaml 5, glob 15, MCP SDK 1.32, click 8.5, requests 2.34,
+  matplotlib 3.11, Pillow 13).
+The 11 new themes:
+| # | Theme | Skills | Covers |
+| --- | --- | --- | --- |
+| 15 | `ai-security-compliance` | 20 | AI threat modeling & red-teaming |
+| 16 | `llmops-production` | 20 | LLM evaluation, cost, serving |
+| 17 | `agentic-workflows` | 20 | multi-agent orchestration |
+| 18 | `cloud-data-architecture` | 20 | mesh, lakehouse, streaming, CDC |
+| 19 | `software-testing-qa` | 15 | property, mutation, contract tests |
+| 20 | `business-intelligence` | 15 | KPIs, cohorts, A/B, forecasting |
+| 21 | `frontend-ui-ux` | 15 | components, a11y, performance |
+| 22 | `healthcare-ai-compliance` | 4 | HIPAA, DICOM, clinical NLP, SaMD |
+| 23 | `fintech-ai-security` | 4 | fraud, credit scoring, PCI DSS |
+| 24 | `robotics-automation` | 4 | ROS 2, fusion, simulation, edge |
+| 25 | `legal-tech-ai` | 3 | contracts, e-discovery, citations |
+---
+## 0.4.0 — Planned 🟡 (target: Q3 2027)
+**Scope:** integrations and live-test infrastructure (carried from the original 0.3.0 draft).
 - **MCP live-test suite.** A Node + Python harness that boots the
-  `mcp-server/`, routes the 76 maestro test prompts through it, and
+  `mcp-server/`, routes the 106 maestro test prompts through it, and
   asserts the routed skill matches `maestro/test-cases.md` — an
   end-to-end companion to the keyword-matcher suite in
   `scripts/TestMaestro.py`.
@@ -89,7 +129,7 @@ The 14 shipped themes:
   skill.
 - **Trilingual theme READMEs.** Every theme's `README.md` translated to
   Arabic and Chinese, matching the trilingual maestro.
-No new themes in 0.3.0; theme count stays at 14.
+No new themes planned for 0.4.0; theme count stays at 25.
 ---
 ## 1.0 — Considering 🔵 (target: H2 2027)
 **Scope:** the multi-surface release.
@@ -102,14 +142,10 @@ No new themes in 0.3.0; theme count stays at 14.
 - **`pytorch` skill pack.** A new theme (`pytorch-deep`) covering custom
   autograd functions, Triton kernels, `torch.compile` recipes, FSDP
   patterns. Planned ~15 skills.
-Theme count after 1.0: **15 themes** (14 + `pytorch-deep`).
+Theme count after 1.0: **26 themes** (25 + `pytorch-deep`).
 ---
 ## Backlog ⚪
 Items captured but not yet scheduled:
-- **Theme: `mlops`.** Model registry, feature-store ops, drift alerting,
-  shadow-deploy patterns. Distinct from `devops` and `ml-engineering`.
-- **Theme: `security`.** Threat-modeling skills, SBOM generation, secret
-  scanning, dependency-vuln triage. Distinct from `ethics-compliance`.
 - **Native Claude Code / Cursor / Continue integrations** for each theme.
 - **Skill versioning.** Per-skill semver in the frontmatter, with a
   `migration.md` per skill when its workflow changes shape.
@@ -120,9 +156,9 @@ Items captured but not yet scheduled:
 - **Skill ratings.** Opt-in usage telemetry (locally stored) that ranks
   skills by invocation frequency, with a "most-used" leaderboard in the
   skill browser.
-- **AI-red-team theme.** Skills for red-teaming LLMs: adversarial prompt
-  generation, jailbreak catalogs, automated jailbreak discovery,
-  model-extraction attack patterns.
+- **Growing the verticals.** The four domain verticals (healthcare,
+  fintech, robotics, legal) accept contributed skills under the same
+  RFC process as new themes.
 None of these have a target version. Open an issue on the SkillStack repo
 to discuss scope before drafting an RFC.
 ---
@@ -131,14 +167,14 @@ to discuss scope before drafting an RFC.
    Sketch the theme's purpose, its 8–20 candidate skills, and why the
    existing themes don't cover it.
 2. **Wait for community feedback** (30-day review window, see
-   {doc}`governance`).
+   {doc}`GOVERNANCE`).
 3. **Draft an RFC** as a GitHub issue labelled `rfc`. Include the proposed
    theme folder name, the candidate skill list, overlaps with existing
    themes, and the routing-table diff for `maestro/SKILL.md`.
 4. **Maintainer decision.** The BDFL (Hossam) accepts, rejects, or asks
    for revisions.
 5. **Implement.** Once accepted, the new theme lands in a feature branch
-   and ships in the next minor release (`0.3.0`, `1.0`, …).
+   and ships in the next minor release (`0.4.0`, `1.0`, …).
 ---
 ## How A Theme Gets Deprecated
 1. The BDFL opens an issue labelled `deprecation` with a 6-month notice.
@@ -148,7 +184,7 @@ to discuss scope before drafting an RFC.
    `deprecated: true` with the sunset date.
 4. At sunset, the theme folder is moved to `_archived/<theme>/` and the
    manifest is regenerated.
-No theme has been deprecated yet. See {doc}`governance` for the full
+No theme has been deprecated yet. See {doc}`GOVERNANCE` for the full
 deprecation policy.
 ---
 ## Release Cadence
@@ -156,7 +192,8 @@ deprecation policy.
 |---------|------------|-------------|-------------|-------------|
 | 0.1.0 | 2026-11-02 | Released | 14 | 236 |
 | 0.2.0 | 2026-12-23 | Released | 14 | 236 |
-| 0.3.0 | Q1 2027 | Planned | 14 | ~245 |
-| 1.0 | H2 2027 | Considering | 15 | ~265 |
+| 0.3.0 | 2026-12-24 | Released | 25 | 376 |
+| 0.4.0 | Q3 2027 | Planned | 25 | 376 |
+| 1.0 | H2 2027 | Considering | 26 | ~391 |
 Dates are **targets**, not commitments. Subscribe to GitHub Releases for
 actual ship dates.

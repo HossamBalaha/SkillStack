@@ -14,7 +14,7 @@ The **skill content** — every `SKILL.md`, its workflow, key rules, examples, t
 
 The **code and tooling** — the scripts, the MCP server, the docs system, the site — are published under the [MIT License](./LICENSE) so engineers can reuse them freely.
 
-The **ideas** behind the library — the composability model, the maestro routing architecture, the theme taxonomy, the skill-authoring conventions, and the curriculum of 236 skills summarized in §4 — are **not** licensed for commercial re-expression. Openness of the implementation is a donation of *access*, not a donation of *authorship*, and it is never a waiver of the authorship itself.
+The **ideas** behind the library — the composability model, the maestro routing architecture, the theme taxonomy, the skill-authoring conventions, and the curriculum of 376 skills summarized in §4 — are **not** licensed for commercial re-expression. Openness of the implementation is a donation of *access*, not a donation of *authorship*, and it is never a waiver of the authorship itself.
 
 Stated plainly, because it is the most misunderstood point about this repository: **the library is open for learning; it is not a free commercial product line.** Reading these files grants understanding, not a license to repackage the same work — or a light rewording of it — into another product, service, paid course, or dataset. Creativity is investment: the author invested years of research practice and design decisions into these workflows, and this notice reserves that investment while still letting everyone learn from and teach with the open implementation.
 
@@ -26,7 +26,7 @@ If you want to use the skill content commercially — in a product, a service, a
 
 | Layer | What it covers | License | Commercial use |
 | --- | --- | --- | --- |
-| **Skill content** | All `SKILL.md`, `LITE.md`, `SKILL.ar.md`, `SKILL.zh.md` files under the 14 theme folders and `maestro/` | CC BY-NC 4.0 | Not permitted without written permission |
+| **Skill content** | All `SKILL.md`, `LITE.md`, `SKILL.ar.md`, `SKILL.zh.md` files under the 25 theme folders and `maestro/` | CC BY-NC 4.0 | Not permitted without written permission |
 | **Code and tooling** | `scripts/`, `mcp-server/`, `docs/`, `site/`, build files, configuration | MIT | Permitted with attribution |
 | **Ideas and design** | The composability model, routing architecture, theme taxonomy, conventions, and skill curriculum (§4) | Reserved — no license granted | Not permitted without written permission |
 
@@ -48,7 +48,7 @@ The following are the original, authored elements of this work. They are disclos
 1. The **maestro orchestration design** — the front-door router, the theme classification table, the confidence-scoring heuristic, the fallback chain, and the conflict-resolver decision tree.
 2. The **theme taxonomy** — the 14-theme organization of the skill space and the boundary definition of each theme.
 3. The **skill-authoring conventions** — the six-section skill contract (When To Use → Workflow → Inputs → Outputs → Key Rules → Examples, with an optional References section), the frontmatter schema, and the lint rules that enforce them.
-4. The **skill curriculum** — the specific selection, decomposition, and interconnection of 236 skills, including the `related`/`prerequisites` graph and the documented skill chains.
+4. The **skill curriculum** — the specific selection, decomposition, and interconnection of 376 skills, including the `related`/`prerequisites` graph and the documented skill chains.
 5. The **composability model** — the drop-any-theme guarantee, non-numbered routing by folder name, and the chain discipline.
 
 Clean-room reimplementation of *general ideas* (for example: "skills can be markdown files an agent loads on demand") is not restricted by this notice — copyright has never protected ideas, only expression. What is reserved is the *specific expression and curation* of this work: copying or closely paraphrasing the skill texts, the taxonomy, or the curriculum into a competing product, or repackaging this library as your own.
@@ -57,7 +57,7 @@ Clean-room reimplementation of *general ideas* (for example: "skills can be mark
 
 When you share or adapt the skill content, you must:
 
-1. Credit **"Hossam Magdy Balaha — SkillStack"** with a link to the repository (`https://github.com/HossamBalaha/skillstack`).
+1. Credit **"Hossam Magdy Balaha — SkillStack"** with a link to the repository (`https://github.com/HossamBalaha/SkillStack`).
 2. State the license (CC BY-NC 4.0) and link to it.
 3. Indicate whether and what you changed.
 4. Keep this notice and the repository `NOTICE` with redistributed copies.
@@ -73,7 +73,7 @@ The author reserves the right to enforce this notice where it is violated. If yo
 ## 8. Contact for permissions
 
 * **Email:** h3ossam@gmail.com
-* **Repository issues (non-confidential):** `https://github.com/HossamBalaha/skillstack/issues`
+* **Repository issues (non-confidential):** `https://github.com/HossamBalaha/SkillStack/issues`
 * **Author portfolio:** `https://hossambalaha.github.io/`
 
 ---

@@ -43,9 +43,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _SkillLib import SkillsRoot
 
 # Directory names never packaged (matched at any depth).
-ExcludedDirNames = {"node_modules", "__pycache__"}
+ExcludedDirNames = {"node_modules", "__pycache__", ".git"}  # .git by name, any depth.
 # Path prefixes never packaged (relative, POSIX, from the repo root).
-ExcludedPrefixes = {".git", ".cache", "export", "docs/_build"}
+# Top-level trees excluded from the archive (exact names, despite the
+# variable name). `.github` is NOT in this set — the workflows ship.
+ExcludedPrefixes = {".cache", "export", "docs/_build"}
 # File suffixes never packaged.
 ExcludedSuffixes = {".pyc", ".pyo", ".zip"}
 # File names never packaged.

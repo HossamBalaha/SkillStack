@@ -1,12 +1,12 @@
 ---
 name: maestro
-description: Top-level orchestrator for the SkillStack 236-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
+description: Top-level orchestrator for the SkillStack 376-skill composable toolkit. When a task arrives, classify it into one of 25 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling, ai-security-compliance, llmops-production, agentic-workflows, cloud-data-architecture, software-testing-qa, business-intelligence, frontend-ui-ux, healthcare-ai-compliance, fintech-ai-security, robotics-automation, legal-tech-ai) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
   role: orchestrator
-  skill_count: 236
-  theme_count: 14
+  skill_count: 376
+  theme_count: 25
   repo_name: SkillStack
 tags: [orchestrator, routing, classification, themes, skillstack]
 related: []
@@ -26,7 +26,7 @@ language: ar
 
 ## الغرض
 
-هذه المهارة هي البوابة الأمامية لمكتبة قابلة للتكوين مؤلفة من 236 مهارة منظّمة في 14 مجلد موضوعات مستقلّة. الموضوعات
+هذه المهارة هي البوابة الأمامية لمكتبة قابلة للتكوين مؤلفة من 376 مهارة منظّمة في 25 مجلد موضوعات مستقلّة. الموضوعات
 وحدات مستقلّة — يمكنك حذف أو استبدال أو إعادة تسمية أيٍّ منها ولا يزال باقي المجموع يعمل. عندما تتلقّى مهمّة، لا تخمّن
 أيّ مهارة تُحمَّل، بل:
 
@@ -40,7 +40,7 @@ language: ar
 ```
 skillstack/
 ├── maestro/SKILL.md                          ← أنت هنا
-├── README.md                                 ← الفهرس الرئيسي (كلّ المهارات الـ 236)
+├── README.md                                 ← الفهرس الرئيسي (كلّ المهارات الـ 376)
 ├── academic-research/    (20 مهارة)          ← تخطيط البحث والكتابة
 ├── style-integrity/      (18 مهارة)          ← LaTeX والنص وقواعد البرمجة
 ├── ml-engineering/        (22 مهارة)         ← PyTorch والتدريب والتحقّق
@@ -54,7 +54,18 @@ skillstack/
 ├── ethics-compliance/      (12 مهارة)         ← IRB وGDPR وHIPAA والاستخدام المزدوج
 ├── devops/                 (18 مهارة)         ← K8s وTerraform والمراقبة
 ├── teaching-pedagogy/      (13 مهارة)         ← تصميم المقررات وسلالم التقدير وUDL
-└── data-storytelling/      (11 مهارة)         ← السرد ولوحات المعلومات والعروض
+├── data-storytelling/      (11 مهارة)         ← السرد ولوحات المعلومات والعروض
+├── ai-security-compliance/ (20 مهارة)         ← نمذجة تهديدات الذكاء الاصطناعي
+├── llmops-production/     (20 مهارة)          ← تقييم النماذج وتشغيلها وتكلفتها
+├── agentic-workflows/     (20 مهارة)          ← تنسيق الوكلاء المتعدّدين
+├── cloud-data-architecture/ (20 مهارة)        ← منصّات البيانات والبثّ والعقود
+├── software-testing-qa/   (15 مهارة)          ← الاختبارات العقارية والطفريّة والعقدية
+├── business-intelligence/ (15 مهارة)          ← مؤشّرات الأداء والتحليلات الإحصائيّة
+├── frontend-ui-ux/        (15 مهارة)          ← مكوّنات الواجهة وسهولة الوصول
+├── healthcare-ai-compliance/ (4 مهارات)       ← HIPAA وDICOM والطبّ
+├── fintech-ai-security/   (4 مهارات)          ← الاحتيال والتقييم الائتمانيّ
+├── robotics-automation/   (4 مهارات)          ← ROS 2 ودمج المستشعرات
+└── legal-tech-ai/         (3 مهارات)          ← العقود والاقتباسات القانونيّة
 ```
 
 كلّ مجلد موضوع فرعيّ يحتوي على مجلّد واحد لكلّ مهارة، وكلّ مجلد مهارة يحوي `SKILL.md`. بعض المهارات تُرفق أيضاً نسخة `LITE.md` مختصرة أو ترجمتَي `SKILL.ar.md` / `SKILL.zh.md`؛ ومجلد `references/` الفرعيّ اختياريّ حسب الاتفاقيّات لكن لا مهارة تُرفقه حاليّاً.
@@ -77,6 +88,17 @@ skillstack/
 | `devops/`              | Kubernetes وHelm وTerraform وPrometheus/Grafana وOpenTelemetry وأدلّة SRE والاستجابة للحوادث وGitOps وشبكة الخدمات والتعافي من الكوارث | 18       |
 | `teaching-pedagogy/`   | تصميم المقررات والأهداف التعليمية (Bloom) والتقويم وسلالم التقدير وخطط الدروس وإتاحة الوصول (WCAG) وUDL والتعلّم النشط وتحليلات التعلّم | 13       |
 | `data-storytelling/`   | السرد البصري ولوحات المعلومات التنفيذية وشرائح العرض وصحافة البيانات والإنفوغرافيك والسرد التفاعليّ وعروض الاستثمار | 11       |
+| `ai-security-compliance/` | نمذجة تهديدات أنظمة الذكاء الاصطناعي، اختبار حقن التعليمات، تسميم البيانات، تدقيق الإنصاف، اختبار الاختراق، ومواءمة لوائح الذكاء الاصطناعي | 20       |
+| `llmops-production/`   | تقييم النماذج اللغويّة، إصدارات التعليمات، تحسين التكلفة، قواعد المتجهات، ضبط RAG، الحواجز الوقائيّة، وخدمة النماذج | 20       |
+| `agentic-workflows/`   | تنسيق الوكلاء المتعدّدين، ذاكرة الوكلاء، التحقّق من استدعاءات الأدوات، بوابات الموافقة البشريّة، ومراقبة الوكلاء | 20       |
+| `cloud-data-architecture/` | نمذجة شبكة البيانات، تصميم البحيرات والمستودعات، خطوط البثّ، عقود البيانات، التقاط التغييرات، ومراقبة البيانات | 20       |
+| `software-testing-qa/` | الاختبارات العقاريّة والطفريّة، تنسيق الاختبارات الشاملة، عقود الواجهات، اختبارات الحمل، تدقيق الوصول، وضبط الاختبارات الهشّة | 15       |
+| `business-intelligence/` | تصميم لوحات المؤشّرات، تحسين SQL، تحليلات الأفواج والأقماع، إحصاءات الاختبارات A/B، والتنبؤ | 15       |
+| `frontend-ui-ux/`      | مكتبات المكوّنات، التخطيطات المتكيّفة، أداء الويب، إدارة الحالة، سهولة الوصول، وأمن الواجهة | 15       |
+| `healthcare-ai-compliance/` | التعامل مع بيانات HIPAA، خطوط DICOM، معالجة النصوص الطبّية، وتوثيق أجهزة البرمجيّات الطبّية | 4        |
+| `fintech-ai-security/` | الانضباط في الاختبارات الرجعيّة، كشف الاحتيال، تدقيق PCI DSS، والتقييم الائتمانيّ القابل للتفسير | 4        |
+| `robotics-automation/` | عقد ROS 2 وإعدادات QoS، دمج المستشعرات، المحاكاة، وتحسين النماذج الطرفيّة | 4        |
+| `legal-tech-ai/`       | استخراج بنود العقود، المراجعة الإلكترونيّة للوثائق، والتحقّق من الاقتباسات القانونيّة | 3        |
 
 ## كيفيّة التوجيه
 

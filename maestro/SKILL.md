@@ -1,12 +1,12 @@
 ---
 name: maestro
-description: Top-level orchestrator for the SkillStack 236-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
+description: Top-level orchestrator for the SkillStack 376-skill composable toolkit. When a task arrives, classify it into one of 25 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling, ai-security-compliance, llmops-production, agentic-workflows, cloud-data-architecture, software-testing-qa, business-intelligence, frontend-ui-ux, healthcare-ai-compliance, fintech-ai-security, robotics-automation, legal-tech-ai) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
   role: orchestrator
-  skill_count: 236
-  theme_count: 14
+  skill_count: 376
+  theme_count: 25
   repo_name: SkillStack
 tags: [orchestrator, routing, classification, themes, skillstack]
 related: []
@@ -28,12 +28,12 @@ verified_against: []
 
 ## Purpose
 
-This skill is the front door to a 236-skill composable library organized into 14 independent theme folders. Themes are
+This skill is the front door to a 376-skill composable library organized into 25 independent theme folders. Themes are
 independent modules — drop, swap, or rename any of them and the rest of the stack still works. When you receive a task,
 do NOT guess which skill to load. Instead:
 
 1. Read the task description.
-2. Match it to **one** of the 14 themes below.
+2. Match it to **one** of the 25 themes below.
 3. Inside that theme folder, find the skill whose name and description best fit.
 4. Load that skill's `SKILL.md` and follow it.
 
@@ -42,7 +42,7 @@ do NOT guess which skill to load. Instead:
 ```
 skillstack/
 ├── maestro/SKILL.md                          ← YOU ARE HERE
-├── README.md                                 ← Master index (all 236 skills)
+├── README.md                                 ← Master index (all 376 skills)
 ├── academic-research/    (20 skills)         ← research planning & writing
 ├── style-integrity/      (18 skills)         ← LaTeX, prose, coding conventions
 ├── ml-engineering/        (22 skills)         ← PyTorch, training, validation
@@ -56,7 +56,18 @@ skillstack/
 ├── ethics-compliance/      (12 skills)         ← IRB, GDPR, HIPAA, dual-use
 ├── devops/                 (18 skills)         ← K8s, Terraform, observability
 ├── teaching-pedagogy/      (13 skills)         ← course design, rubrics, UDL
-└── data-storytelling/      (11 skills)         ← narratives, dashboards, pitches
+├── data-storytelling/      (11 skills)         ← narratives, dashboards, pitches
+├── ai-security-compliance/ (20 skills)        ← AI threat modeling & red-teaming
+├── llmops-production/     (20 skills)         ← LLM evaluation, cost, serving
+├── agentic-workflows/     (20 skills)         ← multi-agent orchestration
+├── cloud-data-architecture/ (20 skills)      ← mesh, lakehouse, streaming, CDC
+├── software-testing-qa/   (15 skills)         ← property, mutation, contract tests
+├── business-intelligence/ (15 skills)         ← KPIs, cohorts, A/B, forecasting
+├── frontend-ui-ux/        (15 skills)         ← components, a11y, performance
+├── healthcare-ai-compliance/ (4 skills)       ← HIPAA, DICOM, clinical NLP, SaMD
+├── fintech-ai-security/   (4 skills)          ← fraud, credit scoring, PCI DSS
+├── robotics-automation/   (4 skills)          ← ROS 2, fusion, simulation, edge
+└── legal-tech-ai/         (3 skills)          ← contracts, e-discovery, citations
 ```
 
 Each theme subfolder contains one folder per skill, and each skill folder has a `SKILL.md`. A few skills also ship a
@@ -81,6 +92,17 @@ subfolder is supported by the conventions but no skill currently ships one.
 | `devops/`              | Kubernetes, Helm, Terraform, Prometheus/Grafana, OpenTelemetry, SRE runbooks, incident response, GitOps, service mesh, disaster recovery         | 18       |
 | `teaching-pedagogy/`   | course design, learning objectives (Bloom), assessment, rubrics, lesson plans, accessibility (WCAG), UDL, active learning, learning analytics    | 13       |
 | `data-storytelling/`   | narrative visualization, executive dashboards, presentation slides, data journalism, infographics, interactive narratives, pitch decks           | 11       |
+| `ai-security-compliance/` | threat-modeling AI systems, prompt-injection fuzzing, data poisoning, fairness audits, AI red-teaming, EU AI Act / NIST AI RMF mapping | 20       |
+| `llmops-production/`   | LLM evaluation harnesses, prompt versioning, cost optimization, vector databases, RAG tuning, guardrails, GPU serving, model registries | 20       |
+| `agentic-workflows/`   | multi-agent orchestration, agent memory, tool-call validation, human-in-the-loop gates, state machines, agent observability          | 20       |
+| `cloud-data-architecture/` | data mesh, lakehouse design, Kafka/Flink streaming, data contracts, CDC, data observability, cloud cost, warehouse tuning         | 20       |
+| `software-testing-qa/` | property-based and mutation testing, E2E orchestration, API contracts, load testing, accessibility audits, flaky-test control       | 15       |
+| `business-intelligence/` | KPI dashboards, SQL optimization, cohort and funnel analysis, A/B statistics, forecasting, segmentation, root-cause analysis        | 15       |
+| `frontend-ui-ux/`      | component libraries, responsive layouts, Core Web Vitals, state management, accessibility, CSP and frontend security, i18n           | 15       |
+| `healthcare-ai-compliance/` | HIPAA data handling, DICOM pipelines, clinical NLP with negation, FDA SaMD documentation                                           | 4        |
+| `fintech-ai-security/` | backtesting discipline, fraud detection pipelines, PCI DSS audits, explainable credit scoring                                       | 4        |
+| `robotics-automation/` | ROS 2 nodes and QoS, sensor fusion, simulation with domain randomization, edge model optimization                                    | 4        |
+| `legal-tech-ai/`       | contract clause extraction, e-discovery TAR, legal citation verification                                                             | 3        |
 
 ## How To Route
 
@@ -149,6 +171,10 @@ prerequisite and follow-up skills.
 | "Tune my model and explain it"                      | `ml-engineering/hyperparameter-tuner` → `ml-engineering/model-explainer`                                                                                                           |
 | "Build a RAG pipeline and check for hallucinations" | `data-engineering/etl-pipeline-builder` → `ml-engineering/inference-pipeline-builder` → `ai-output-judgement/groundedness-verifier` → `ai-output-judgement/hallucination-detector` |
 | "Audit my code style and lint"                      | `style-integrity/coding-conventions-enforcer` → `project-tooling/pre-commit-hook-builder`                                                                                          |
+| "Red-team my AI agent and write the report"         | `ai-security-compliance/agentic-red-teaming` → `ai-security-compliance/ai-red-team-reporter`                                                                                       |
+| "Ship an LLM app and keep it healthy"               | `llmops-production/llm-evaluation-harness` → `llmops-production/llm-deployment-guardrail` → `llmops-production/llm-observability-setup`                                            |
+| "Build the data platform behind a dashboard"        | `cloud-data-architecture/data-contract-enforcer` → `cloud-data-architecture/data-pipeline-orchestrator` → `business-intelligence/kpi-dashboard-designer`                            |
+| "Test my new API before launch"                     | `software-testing-qa/api-contract-tester` → `software-testing-qa/performance-load-tester` → `software-testing-qa/test-coverage-analyzer`                                             |
 
 When the primary artifact is ambiguous, ask the user ONE clarifying question (max 3 options) before routing.
 

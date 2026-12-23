@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SkillStack MCP Server
-// Exposes the SkillStack 236-skill library over the Model Context Protocol (stdio transport).
+// Exposes the SkillStack 376-skill library over the Model Context Protocol (stdio transport).
 //
 // Tools:
 //   - list_skills()                     -> [{theme, name, description, tags, path}, ...]
@@ -15,7 +15,9 @@ import {Server} from "@modelcontextprotocol/sdk/server/index.js";
 import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
 import {CallToolRequestSchema, ListToolsRequestSchema,} from "@modelcontextprotocol/sdk/types.js";
 import {glob} from "glob";
-import yaml from "js-yaml";
+// js-yaml 5 ships named ESM exports only (no default export), so the
+// loader and dumper are imported by name.
+import {load as yamlLoad} from "js-yaml";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -249,10 +251,10 @@ function parseSkillFile(filePath, content) {
   let parsed = null;
   if (frontmatter) {
     try {
-      parsed = yaml.load(frontmatter);
+      parsed = yamlLoad(frontmatter);
     } catch {
-      // Malformed YAML (e.g., ai-text/ai-text-humanizer/SKILL.md is missing
-      // the opening "[" on its tags: field). Fall back to regex extraction.
+      // Malformed YAML in a hand-edited SKILL.md. Fall back to regex
+      // extraction so one broken file never takes the server down.
       parsed = null;
     }
   }
@@ -666,7 +668,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "list_skills",
       description:
-        "List every SkillStack skill (236 across 14 themes). Returns a JSON array with {theme, name, description, tags, path} for each. Use this first to discover what is available before calling get_skill.",
+        "List every SkillStack skill (376 across 25 themes). Returns a JSON array with {theme, name, description, tags, path} for each. Use this first to discover what is available before calling get_skill.",
       inputSchema: {
         type: "object",
         properties: {},

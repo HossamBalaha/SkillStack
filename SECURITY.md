@@ -137,4 +137,4 @@ The sole security contact is the project maintainer:
 - GitHub: [@HossamBalaha](https://github.com/HossamBalaha)
 
 A backup contact will be added if and when a co-maintainer is appointed (see
-`docs/governance.md` for the maintainer-succession plan).
+`docs/GOVERNANCE.md` for the maintainer-succession plan).

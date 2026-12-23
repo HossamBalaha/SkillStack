@@ -20,10 +20,10 @@ flowchart LR
 > A structured walk through the assets SkillStack protects, the threats we
 > model, the controls that mitigate them, and the residual risk we accept.
 >
-> Companion to [`SECURITY.md`](https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md) and
+> Companion to [`SECURITY.md`](https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md) and
 > [`DATA_PRIVACY.md`](data-privacy.md).
 >
-> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha.
 ---
 ## 1. Scope And Assumptions
 SkillStack is a Markdown + Python library, **not** a hosted service. The
@@ -153,7 +153,7 @@ evades both.
 Anyone with write access to the repo can rewrite history.
 **Controls:**
 - The audit log is documented as a **best-effort trail**, not a forensic
-  record (see `docs/security.md`).
+  record (see `docs/SECURITY.md`).
 - For forensic auditability, deployers are instructed to mirror the log to
   a write-once sink (S3 Object Lock, GitHub Audit Log API, etc.) in their
   own deployment.
@@ -241,7 +241,7 @@ after every security incident. Add a new row to the **Threats** table when:
   a filesystem path or subprocess command.
 - A new dependency is added to `requirements-scripts.txt` or
   `mcp-server/package.json`.
-- A maintainer changes (see `docs/governance.md` for the succession plan).
+- A maintainer changes (see `docs/GOVERNANCE.md` for the succession plan).
 | SkillStack version | Last reviewed |
 |--------------------|---------------|
 | 1.0.0              | 2026-11-02    |

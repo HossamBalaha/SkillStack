@@ -2,6 +2,36 @@
 
 All notable changes to SkillStack are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- **140 new skills across 11 new themes** (236 → 376 themed skills; 14 → 25 themes; 237 → 377 `SKILL.md` files), each following the repo conventions (YAML frontmatter, the six required sections, 80–320 lines, definitional examples that pass the smoke harness, `related` pointers that resolve):
+  - `ai-security-compliance/` (20) — MITRE ATLAS threat modeling, prompt-injection fuzzing, data-poisoning detection, model-extraction audits, AI supply-chain scanning, output sanitization, adversarial robustness (FGSM/PGD), fairness audits, jailbreak simulation, incident response, watermark verification, EU AI Act / NIST AI RMF / ISO 42001 mapping, RAG context-poisoning guards, access-control design, differential-privacy defenses, security policy writing, dependency auditing, tool-misuse detection, deepfake analysis, and red-team reporting.
+  - `llmops-production/` (20) — evaluation harnesses, prompt versioning, cost optimization, vector-database maintenance, latency profiling, model routing, RAG chunking, observability, synthetic data, QLoRA pipelines, embedding drift, deployment guardrails, model registries, hallucination tracking, GPU allocation, caching, retrieval evaluation, security scanning, feedback loops, and infrastructure provisioning.
+  - `agentic-workflows/` (20) — multi-agent orchestration, memory, tool-call validation, fallbacks, human-in-the-loop gates, state machines, agentic red-teaming, evaluation, scraping, code-execution sandboxes, collaboration protocols, prompt templating, visualization, cost tracking, identity, self-correction, knowledge retrieval, session management, API integration, and behavior logging.
+  - `cloud-data-architecture/` (20) — data mesh, streaming pipelines, data contracts, cloud cost, lakehouse design, CDC, observability, serverless processing, Data Vault, catalogs, posture audits, migration, event sourcing, archival, API gateways, warehouse tuning, orchestration, real-time features, quality anomalies, and IaC review.
+  - `software-testing-qa/` (15) — property-based and mutation testing, E2E orchestration, API contracts, load testing, accessibility audits, test-data factories, flake control, SAST integration, chaos experiments, visual regression, mock servers, coverage analysis, dependency scanning, and automation architecture.
+  - `business-intelligence/` (15) — KPI dashboards, SQL optimization, cohort and funnel analysis, A/B statistics, data storytelling, metric governance, anomaly detection, forecasting, segmentation, root-cause analysis, visualization practice, self-service enablement, requirements translation, and ROI modeling.
+  - `frontend-ui-ux/` (15) — component libraries, responsive design, performance, state management, accessibility implementation, security hardening, animation, cross-browser fixes, SEO, PWA conversion, testing strategy, design-system docs, i18n, build optimization, and UX audits.
+  - Four domain verticals — `healthcare-ai-compliance/` (4: HIPAA handling, DICOM, clinical NLP, FDA SaMD), `fintech-ai-security/` (4: backtesting, fraud detection, PCI DSS, explainable credit scoring), `robotics-automation/` (4: ROS 2, sensor fusion, simulation, edge AI), and `legal-tech-ai/` (3: clause extraction, e-discovery TAR, citation verification).
+- **Theme READMEs** for all 11 new themes, following the established format (overview, quick start, skills table, difficulty breakdown, chains).
+- **30 new maestro routing cases** (76 → 106) covering every new theme, with curated disambiguation hints where a new skill's name overlaps an old one.
+
+### Changed
+
+- **The maestro knows 25 themes**: the routing table, repo layout, and multi-theme chains in `maestro/SKILL.md` (plus the Arabic and Chinese companions) extended; `skill_count`/`theme_count` and the trilingual descriptions updated.
+- **Theme registries extended**: `GenerateManifest.py`, `GenerateSiteIndex.py`, and `CheckRepo.py` now scope all 25 themes; the manifest and the site data regenerate at 376 skills / 25 themes.
+- **Every published surface counts 376 / 25** — README badges and master index (with the 11 new theme blocks), the docs set (index, quickstart, FAQ, comparison, roadmap, coverage, by-tag, the reference catalogs), the site pages, the MCP server, the CITATION, and the governance files.
+- **Canonical URLs everywhere**: the GitHub Pages origin uses the case-sensitive `SkillStack` casing (Pages paths are case-sensitive — the lowercase form 404s), the repository links match the repo name, and the in-app Docs links point at the in-repo documentation set instead of two unreachable hosts.
+- **Dependency floors raised** (Dependabot): js-yaml ^5.6.1 (with the ESM named-import fix in the MCP server), glob ^15, @modelcontextprotocol/sdk ^1.32.3, click >=8.5.1, requests >=2.34.2, matplotlib >=3.11.2, Pillow >=13.0.0, actions/stale v11, actions/setup-node v7 (Node engines floor now >=20 to match glob 15).
+
+### Fixed
+
+- **CI docs-link gate failure** (`DOCS LINK CHECK: FAIL — 5 case mismatches`): the v0.2.0 archive renamed three docs pages to lowercase while the published tree kept the uppercase names, so five cross-links 404ed on case-sensitive hosts. `docs/governance.md`, `docs/security.md`, and `docs/roadmap.md` are now `docs/GOVERNANCE.md`, `docs/SECURITY.md`, and `docs/ROADMAP.md` — matching the published tree — and every reference (markdown links, Sphinx `{doc}` refs, the toctree) follows.
+- **`TestMaestro.py` could not test skills whose names contain digits** (`TestCaseRowPattern` rejected `ros2-node-scaffolder`); the skill-name group now accepts digits.
+- **A stale comment in the MCP server** referenced a malformed-SKILL.md example that no longer exists; the fallback is documented generically.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

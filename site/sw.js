@@ -3,7 +3,7 @@
 // cache-first static assets. The cache name carries the version so a release never serves stale content.
 
 // The cache name: version-prefixed so every release gets a fresh cache namespace.
-const CACHE_NAME = "skillstack-site-v0.2.0";
+const CACHE_NAME = "skillstack-site-v0.3.0";
 // The precache list: the real shell paths only (relative, subpath-safe).
 const PRECACHE_URLS = ["./", "./skills.html", "./how-tos.html", "./assets/styles.css", "./assets/app.js", "./assets/skills.json", "./assets/logo.svg", "./assets/favicon.svg", "./assets/favicon.ico", "./assets/favicon-32x32.png", "./assets/og-image.png", "./site.webmanifest"];
 

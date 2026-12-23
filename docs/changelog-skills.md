@@ -8,10 +8,10 @@ The per-skill changelog: every skill listed by theme, with the version entries t
 > skill is listed by theme. New skills, modified skills, and deprecated
 > skills get their own version entries.
 >
-> Companion to [`docs/roadmap.md`](roadmap.md).
+> Companion to [`docs/ROADMAP.md`](ROADMAP.md).
 >
-> Author: Hossam Magdy Balaha · Skills CC BY-NC 4.0, tooling MIT · 236 themed
-> skills across 14 themes, plus the maestro (237 SKILL.md files), shipped in
+> Author: Hossam Magdy Balaha · Skills CC BY-NC 4.0, tooling MIT · 376 themed
+> skills across 25 themes, plus the maestro (377 SKILL.md files), shipped in
 > 0.1.0.
 ---
 ## How To Read This Changelog
@@ -21,7 +21,7 @@ The per-skill changelog: every skill listed by theme, with the version entries t
   outputs, or permissions changed.
 - **Deprecated** entries warn about skills scheduled for removal (none
   yet).
-- Skill counts: 236 themed skills plus the maestro (237 `SKILL.md` files in total).
+- Skill counts: 376 themed skills plus the maestro (377 `SKILL.md` files in total).
 ---
 ## 0.1.0 — 2026-11-02 — Initial public release 🟢
 **Total:** 236 themed skills plus the maestro (237 `SKILL.md` files) across 14 themes.
@@ -296,10 +296,196 @@ counted from the tree (`skills.yaml` is the authority).
 - `metric-translation-writer`
 - `narrative-arc-designer`
 - `presentation-slide-builder`
-## 0.3.0 — Planned 🟡 (target: Q1 2027)
-**Scope:** integrations and live-test infrastructure. No new themes.
+## 0.3.0 — 2026-12-24 — The big expansion 🟢
+**Total:** 376 themed skills plus the maestro (377 `SKILL.md` files) across 25 themes.
+**Scope:** 140 new skills across 11 new themes; routing suite grown to 106 cases;
+canonical-URL and dependency-floor maintenance across the tree.
+### Added — `agentic-workflows/` (20 skills)
+- `agent-behavior-logger`
+- `agent-collaboration-protocol`
+- `agent-cost-tracker`
+- `agent-evaluation-framework`
+- `agent-fallback-designer`
+- `agent-identity-manager`
+- `agent-knowledge-retriever`
+- `agent-memory-manager`
+- `agent-prompt-templater`
+- `agent-session-manager`
+- `agent-state-machine-builder`
+- `agentic-api-integrator`
+- `agentic-red-teaming`
+- `agentic-workflow-visualizer`
+- `code-execution-sandbox`
+- `human-in-the-loop-gate`
+- `multi-agent-orchestrator`
+- `self-correcting-agent-designer`
+- `tool-calling-validator`
+- `web-scraping-agent`
+
+### Added — `ai-security-compliance/` (20 skills)
+- `adversarial-robustness-tester`
+- `agentic-tool-misuse-detector`
+- `ai-access-control-designer`
+- `ai-bias-fairness-auditor`
+- `ai-compliance-mapper`
+- `ai-incident-responder`
+- `ai-red-team-reporter`
+- `ai-security-policy-writer`
+- `ai-supply-chain-scanner`
+- `data-poisoning-detector`
+- `deepfake-media-analyzer`
+- `llm-dependency-auditor`
+- `llm-jailbreak-simulator`
+- `llm-output-sanitizer`
+- `llm-threat-modeler`
+- `model-extraction-auditor`
+- `model-inversion-defender`
+- `model-watermark-verifier`
+- `prompt-injection-fuzzer`
+- `rag-context-poisoning-guard`
+
+### Added — `business-intelligence/` (15 skills)
+- `ab-testing-statistician`
+- `anomaly-detection-analyst`
+- `business-requirement-translator`
+- `cohort-analysis-builder`
+- `customer-segmentation-analyst`
+- `data-storyteller`
+- `data-visualization-best-practices`
+- `forecasting-modeler`
+- `funnel-analysis-designer`
+- `kpi-dashboard-designer`
+- `metric-definition-curator`
+- `roi-calculator`
+- `root-cause-analyzer`
+- `self-service-analytics-enabler`
+- `sql-query-optimizer`
+
+### Added — `cloud-data-architecture/` (20 skills)
+- `api-gateway-designer`
+- `cdc-pipeline-architect`
+- `cloud-cost-optimizer`
+- `cloud-security-posture-auditor`
+- `data-archival-strategist`
+- `data-contract-enforcer`
+- `data-lakehouse-designer`
+- `data-mesh-architect`
+- `data-migration-planner`
+- `data-observability-setup`
+- `data-pipeline-orchestrator`
+- `data-quality-anomaly-detector`
+- `data-vault-modeler`
+- `data-warehouse-performance-tuner`
+- `event-sourcing-architect`
+- `infrastructure-as-code-reviewer`
+- `metadata-catalog-curator`
+- `real-time-feature-engineer`
+- `serverless-data-processor`
+- `streaming-pipeline-builder`
+
+### Added — `fintech-ai-security/` (4 skills)
+- `algorithmic-trading-backtester`
+- `explainable-credit-scoring-modeler`
+- `fraud-detection-pipeline-designer`
+- `pci-dss-compliance-auditor`
+
+### Added — `frontend-ui-ux/` (15 skills)
+- `accessibility-implementation`
+- `animation-micro-interaction-designer`
+- `component-library-architect`
+- `cross-browser-compatibility-fixer`
+- `design-system-documenter`
+- `frontend-build-optimizer`
+- `frontend-security-hardener`
+- `frontend-testing-strategist`
+- `internationalization-localizer`
+- `pwa-converter`
+- `responsive-design-enforcer`
+- `seo-frontend-optimizer`
+- `state-management-designer`
+- `ui-ux-auditor`
+- `web-performance-optimizer`
+
+### Added — `healthcare-ai-compliance/` (4 skills)
+- `clinical-nlp-processor`
+- `dicom-image-processor`
+- `fda-samd-documenter`
+- `hipaa-data-handler`
+
+### Added — `legal-tech-ai/` (3 skills)
+- `contract-clause-extractor`
+- `ediscovery-document-reviewer`
+- `legal-citation-verifier`
+
+### Added — `llmops-production/` (20 skills)
+- `embedding-drift-monitor`
+- `gpu-resource-allocator`
+- `llm-caching-strategizer`
+- `llm-cost-optimizer`
+- `llm-deployment-guardrail`
+- `llm-evaluation-harness`
+- `llm-feedback-loop-builder`
+- `llm-fine-tuning-pipeline`
+- `llm-hallucination-tracker`
+- `llm-infrastructure-provisioner`
+- `llm-latency-profiler`
+- `llm-observability-setup`
+- `llm-security-scanner`
+- `model-registry-manager`
+- `model-router-configurator`
+- `prompt-versioning-manager`
+- `rag-chunking-optimizer`
+- `rag-retrieval-evaluator`
+- `synthetic-data-generator`
+- `vector-db-maintenance`
+
+### Added — `robotics-automation/` (4 skills)
+- `edge-ai-model-optimizer`
+- `ros2-node-scaffolder`
+- `sensor-fusion-pipeline-builder`
+- `simulation-environment-builder`
+
+### Added — `software-testing-qa/` (15 skills)
+- `accessibility-auditor`
+- `api-contract-tester`
+- `chaos-engineering-experimenter`
+- `dependency-vulnerability-scanner`
+- `e2e-test-orchestrator`
+- `flaky-test-detector`
+- `mock-server-builder`
+- `mutation-testing-runner`
+- `performance-load-tester`
+- `property-based-tester`
+- `qa-automation-architect`
+- `security-sast-integrator`
+- `test-coverage-analyzer`
+- `test-data-factory`
+- `visual-regression-tester`
+
+### Modified — Maestro
+- `maestro/SKILL.md` (and the Arabic and Chinese companions) — the routing
+  table, repo layout, and multi-theme chains extended to the 25-theme set;
+  `skill_count`/`theme_count` frontmatter updated.
+- `maestro/test-cases.md` — 30 new routing cases (76 → 106) covering every
+  new theme, with curated disambiguation hints in `scripts/TestMaestro.py`.
+
+### Modified — Tooling and site
+- `scripts/GenerateManifest.py`, `scripts/GenerateSiteIndex.py`,
+  `scripts/CheckRepo.py` — theme registries extended to the 25-theme scope.
+- Every published surface (README, docs set, site pages, MCP server,
+  governance files) now counts 376 skills / 25 themes.
+- Canonical-URL fix: the Pages origin and repository links use the
+  case-sensitive `SkillStack` casing everywhere.
+- Dependency floors raised: js-yaml 5, glob 15, @modelcontextprotocol/sdk
+  1.32, click 8.5, requests 2.34, matplotlib 3.11, Pillow 13,
+  actions/stale v11, actions/setup-node v7.
+
+---
+
+## 0.4.0 — Planned 🟡 (target: Q3 2027)
+**Scope:** integrations and live-test infrastructure (carried from the original 0.3.0 draft). No new themes.
 ### Added — Scripts
-- `scripts/McpLiveTest.py` — boots `mcp-server/`, routes the 50 maestro
+- `scripts/McpLiveTest.py` — boots `mcp-server/`, routes the 106 maestro
   test prompts through it, asserts the routed skill matches
   `maestro/test-cases.md`.
 - `scripts/SkillBrowser.py` v2 — upgraded with theme coverage bars, tag
@@ -322,18 +508,17 @@ counted from the tree (`skills.yaml` is the authority).
 - GitHub Pages site (`site/`).
 - Standalone website (`skillstack.dev`).
 ### Modified — Governance
-- Project transitions from BDFL to a steering committee of 3–5 maintainers (see `docs/governance.md`).
+- Project transitions from BDFL to a steering committee of 3–5 maintainers (see `docs/GOVERNANCE.md`).
 ---
 ## Backlog (no target version)
-Themes captured but not yet scheduled (see `docs/roadmap.md`):
-- `mlops/` — model registry, feature-store ops, drift alerting,
-  shadow-deploy patterns. Distinct from `devops` and `ml-engineering`.
-- `security/` — threat-modeling skills, SBOM generation, secret scanning,
-  dependency-vuln triage. Distinct from `ethics-compliance`.
-- `ai-red-team/` — adversarial prompt generation, jailbreak catalogs,
-  automated jailbreak discovery, model-extraction attack patterns.
+Themes captured but not yet scheduled (see `docs/ROADMAP.md`):
+- Growing the four domain verticals (`healthcare-ai-compliance/`,
+  `fintech-ai-security/`, `robotics-automation/`, `legal-tech-ai/`) with
+  contributed skills under the standard RFC process.
 Per-skill versioning (semver in the frontmatter) is on the backlog; it
 would land in v2.0 alongside the steering-committee transition.
+(The previously planned `mlops/`, `security/`, and `ai-red-team/` themes
+landed inside `llmops-production/` and `ai-security-compliance/` in 0.3.0.)
 ---
 ## Change Log Conventions
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)

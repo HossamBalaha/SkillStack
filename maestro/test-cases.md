@@ -1,6 +1,6 @@
 # Maestro Routing Test Cases
 
-76 sample prompts and their expected routes — 60 English, 8 Arabic, 8 Chinese. Use these to verify routing
+106 sample prompts and their expected routes — 90 English, 8 Arabic, 8 Chinese. Use these to verify routing
 regressions. The multilingual rows exercise the curated Arabic and Chinese hint tables in
 `scripts/TestMaestro.py` (`CuratedSkillHintsAr` / `CuratedSkillHintsZh`).
 
@@ -82,6 +82,36 @@ regressions. The multilingual rows exercise the curated Arabic and Chinese hint 
 | 74 | "为医学出版物选一个色盲安全的配色方案"                                  | visualization      | color-palette-selector        |
 | 75 | "审查模型回答中的幻觉检测盲区"                                          | ai-output-judgement | hallucination-detector       |
 | 76 | "把学位论文的第四章整理成可写的章节大纲"                                | academic-research  | thesis-chapter-planner        |
+| 77 | "Threat-model our support agent against MITRE ATLAS techniques" | ai-security-compliance | llm-threat-modeler |
+| 78 | "Fuzz our chatbot for prompt injection before launch" | ai-security-compliance | prompt-injection-fuzzer |
+| 79 | "Run a jailbreak campaign with escalation personas on the assistant" | ai-security-compliance | llm-jailbreak-simulator |
+| 80 | "Audit the hiring model for demographic parity before release" | ai-security-compliance | ai-bias-fairness-auditor |
+| 81 | "Build an LLM evaluation harness with LLM-as-a-judge" | llmops-production | llm-evaluation-harness |
+| 82 | "Version our prompts and gate releases on eval regressions" | llmops-production | prompt-versioning-manager |
+| 83 | "Set up vector database maintenance with garbage collection" | llmops-production | vector-db-maintenance |
+| 84 | "Fine-tune the support model with QLoRA and eval gates" | llmops-production | llm-fine-tuning-pipeline |
+| 85 | "Orchestrate a research worker and a writer agent with handoffs" | agentic-workflows | multi-agent-orchestrator |
+| 86 | "Validate the agent's tool calls against strict JSON schemas" | agentic-workflows | tool-calling-validator |
+| 87 | "Add a human approval gate before the deploy agent runs" | agentic-workflows | human-in-the-loop-gate |
+| 88 | "Design data contracts with CI breaking-change gates" | cloud-data-architecture | data-contract-enforcer |
+| 89 | "Set up CDC from the orders database to the warehouse" | cloud-data-architecture | cdc-pipeline-architect |
+| 90 | "Monitor data freshness and schema drift across pipelines" | cloud-data-architecture | data-observability-setup |
+| 91 | "Write property-based tests with shrinking for the parser" | software-testing-qa | property-based-tester |
+| 92 | "Measure the test suite's effectiveness with mutation testing" | software-testing-qa | mutation-testing-runner |
+| 93 | "Load-test the API to find its breaking point before launch" | software-testing-qa | performance-load-tester |
+| 94 | "Design the KPI dashboard for the weekly revenue review" | business-intelligence | kpi-dashboard-designer |
+| 95 | "Compute sample size and power for our A/B test" | business-intelligence | ab-testing-statistician |
+| 96 | "Run a root-cause analysis on the 12% activation drop" | business-intelligence | root-cause-analyzer |
+| 97 | "Build a component library with design tokens and accessibility built in" | frontend-ui-ux | component-library-architect |
+| 98 | "Fix LCP and CLS on the marketing site" | frontend-ui-ux | web-performance-optimizer |
+| 99 | "Add a strict Content Security Policy without breaking the app" | frontend-ui-ux | frontend-security-hardener |
+| 100 | "De-identify these DICOM studies for the research pipeline" | healthcare-ai-compliance | dicom-image-processor |
+| 101 | "Backtest the mean-reversion strategy with walk-forward validation" | fintech-ai-security | algorithmic-trading-backtester |
+| 102 | "Tune fraud thresholds by the cost matrix of false declines" | fintech-ai-security | fraud-detection-pipeline-designer |
+| 103 | "Scaffold a lifecycle ROS 2 node with per-topic QoS" | robotics-automation | ros2-node-scaffolder |
+| 104 | "Fuse IMU and GPS with an extended Kalman filter and gating" | robotics-automation | sensor-fusion-pipeline-builder |
+| 105 | "Extract termination clauses from these MSAs with provenance" | legal-tech-ai | contract-clause-extractor |
+| 106 | "Verify every citation in the brief is still good law" | legal-tech-ai | legal-citation-verifier |
 
 ## Coverage Summary
 
@@ -109,7 +139,7 @@ regressions. The multilingual rows exercise the curated Arabic and Chinese hint 
 2. Compare the routed skill to the expected skill column.
 3. A mismatch means a routing regression — investigate whether a skill's `description` or `tags` drifted, or whether
    maestro's conflict resolver picked the wrong branch.
-4. Add new rows as new skills land; keep the count at or above 76.
+4. Add new rows as new skills land; keep the count at or above 106.
 5. When adding an Arabic or Chinese row, add its distinctive phrase to the matching hint table
    (`CuratedSkillHintsAr` / `CuratedSkillHintsZh` in `scripts/TestMaestro.py`) — the suite fails until the hint and the
    expected route agree, which is exactly the regression tripwire working.

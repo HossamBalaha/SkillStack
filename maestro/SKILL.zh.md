@@ -1,12 +1,12 @@
 ---
 name: maestro
-description: Top-level orchestrator for the SkillStack 236-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
+description: Top-level orchestrator for the SkillStack 376-skill composable toolkit. When a task arrives, classify it into one of 25 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling, ai-security-compliance, llmops-production, agentic-workflows, cloud-data-architecture, software-testing-qa, business-intelligence, frontend-ui-ux, healthcare-ai-compliance, fintech-ai-security, robotics-automation, legal-tech-ai) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
   role: orchestrator
-  skill_count: 236
-  theme_count: 14
+  skill_count: 376
+  theme_count: 25
   repo_name: SkillStack
 tags: [orchestrator, routing, classification, themes, skillstack]
 related: []
@@ -26,11 +26,11 @@ language: zh
 
 ## 目的
 
-本技能是一个由 236 个可组合技能构成的库的前门，组织成 14
+本技能是一个由 376 个可组合技能构成的库的前门，组织成 25
 个独立的主题文件夹。各主题是独立模块——任意一个都可以被删除、替换或重命名，而堆栈的其余部分仍能正常工作。当收到一个任务时，不要猜测加载哪个技能，而是：
 
 1. 阅读任务描述。
-2. 将其匹配到下方 14 个主题中的**一个**。
+2. 将其匹配到下方 25 个主题中的**一个**。
 3. 在该主题文件夹中，找到名称和描述最匹配的技能。
 4. 加载该技能的 `SKILL.md` 并遵循它。
 
@@ -39,7 +39,7 @@ language: zh
 ```
 skillstack/
 ├── maestro/SKILL.md                          ← 你在这里
-├── README.md                                 ← 主索引（全部 236 个技能）
+├── README.md                                 ← 主索引（全部 376 个技能）
 ├── academic-research/    (20 个技能)         ← 研究规划与写作
 ├── style-integrity/      (18 个技能)         ← LaTeX、正文、编码规范
 ├── ml-engineering/        (22 个技能)         ← PyTorch、训练、验证
@@ -53,7 +53,18 @@ skillstack/
 ├── ethics-compliance/      (12 个技能)         ← IRB、GDPR、HIPAA、双重用途
 ├── devops/                 (18 个技能)         ← K8s、Terraform、可观测性
 ├── teaching-pedagogy/      (13 个技能)         ← 课程设计、评分量规、UDL
-└── data-storytelling/      (11 个技能)         ← 叙事、仪表盘、路演
+├── data-storytelling/      (11 个技能)         ← 叙事、仪表盘、路演
+├── ai-security-compliance/ (20 个技能)        ← AI 威胁建模与红队测试
+├── llmops-production/     (20 个技能)         ← LLM 评估、成本与运维
+├── agentic-workflows/     (20 个技能)         ← 多智能体编排
+├── cloud-data-architecture/ (20 个技能)       ← 数据网格、湖仓、流式
+├── software-testing-qa/   (15 个技能)         ← 属性、变异、契约测试
+├── business-intelligence/ (15 个技能)         ← KPI、队列、A/B 统计
+├── frontend-ui-ux/        (15 个技能)         ← 组件、无障碍、性能
+├── healthcare-ai-compliance/ (4 个技能)       ← HIPAA、DICOM、临床 NLP
+├── fintech-ai-security/   (4 个技能)          ← 欺诈检测、信用评分
+├── robotics-automation/   (4 个技能)          ← ROS 2、传感器融合
+└── legal-tech-ai/         (3 个技能)          ← 合同、电子取证、引文
 ```
 
 每个主题子文件夹为每个技能包含一个文件夹，每个技能文件夹内有一个 `SKILL.md`（部分还包含一个 `references/` 子文件夹，带有更深的规则）。
@@ -76,6 +87,17 @@ skillstack/
 | `devops/`              | Kubernetes、Helm、Terraform、Prometheus/Grafana、OpenTelemetry、SRE 运行手册、事件响应、GitOps、服务网格、灾难恢复 | 18       |
 | `teaching-pedagogy/`   | 课程设计、学习目标（Bloom）、评估、评分量规、教案、无障碍（WCAG）、UDL、主动学习、学习分析                        | 13       |
 | `data-storytelling/`   | 叙事可视化、高管仪表盘、演示幻灯片、数据新闻、信息图、交互叙事、路演幻灯片                                         | 11       |
+| `ai-security-compliance/` | AI 系统威胁建模、提示注入模糊测试、数据投毒、公平性审计、红队演练与法规映射 | 20       |
+| `llmops-production/`   | LLM 评估框架、提示词版本管理、成本优化、向量库、RAG 调优、护栏与模型服务 | 20       |
+| `agentic-workflows/`   | 多智能体编排、智能体记忆、工具调用校验、人机审批门、状态机与行为审计 | 20       |
+| `cloud-data-architecture/` | 数据网格、湖仓设计、Kafka/Flink 流式管道、数据契约、CDC、数据可观测性与成本 | 20       |
+| `software-testing-qa/` | 基于属性与变异的测试、端到端编排、API 契约、负载测试、无障碍审计与脆弱测试治理 | 15       |
+| `business-intelligence/` | KPI 仪表盘、SQL 优化、队列与漏斗分析、A/B 统计、预测与根因分析 | 15       |
+| `frontend-ui-ux/`      | 组件库、响应式布局、核心网页指标、状态管理、无障碍、前端安全与国际化 | 15       |
+| `healthcare-ai-compliance/` | HIPAA 数据处理、DICOM 管道、带否定处理的临床 NLP、FDA SaMD 文档 | 4        |
+| `fintech-ai-security/` | 回测纪律、欺诈检测管道、PCI DSS 审计、可解释信用评分 | 4        |
+| `robotics-automation/` | ROS 2 节点与 QoS、传感器融合、域随机化仿真、边缘模型优化 | 4        |
+| `legal-tech-ai/`       | 合同条款抽取、电子取证 TAR、法律引文核验 | 3        |
 
 ## 如何路由
 

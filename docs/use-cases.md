@@ -9,7 +9,7 @@ Persona walkthroughs — what each kind of user (researcher, ML engineer, writer
 > left-to-right ordering — finish one skill's declared `Outputs` before
 > loading the next.
 >
-> 236 skills · 14 themes · 1 maestro orchestrator · MIT License · by Hossam
+> 376 skills · 25 themes · 1 maestro orchestrator · MIT License · by Hossam
 > Magdy Balaha.
 ---
 ## How To Read These Stories

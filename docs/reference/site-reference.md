@@ -48,7 +48,7 @@ Design rules the engine follows:
 - **URL state** — every search and filter lives in the hash (`#q=watermark&theme=ai-text`), so results are shareable and back/forward works.
 - **Skeletons first** — the list shows skeletons while the index loads, then swaps after a short hold (no flash).
 - **Keyboard** — `/` focuses the search; `Esc` clears it.
-- **Subpath-safe** — every asset URL is relative; the identifier quintet (canonical, `og:url`, sitemap, robots) all points at `https://hossambalaha.github.io/skillstack/`.
+- **Subpath-safe** — every asset URL is relative; the identifier quintet (canonical, `og:url`, sitemap, robots) all points at `https://hossambalaha.github.io/SkillStack/`.
 ## The deploy flow
 
 ```{mermaid}

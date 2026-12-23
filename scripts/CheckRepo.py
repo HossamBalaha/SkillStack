@@ -57,12 +57,17 @@ RequiredFiles = [
 # Required directories for the published repository.
 RequiredDirs = ["docs", "scripts", "site", "maestro", "mcp-server", ".github/workflows"]
 
-# The 14 SkillStack-owned theme folders (the manifest scope).
+# The 25 SkillStack-owned theme folders (the manifest scope). The first 14
+# are the founding themes; the 11 that follow joined in v0.3.0.
 SkillStackThemes = {
   "academic-research", "style-integrity", "ml-engineering", "data-engineering",
   "visualization", "writing-citation", "ai-text", "ai-output-judgement",
   "project-tooling", "prompt-engineering", "ethics-compliance", "devops",
   "teaching-pedagogy", "data-storytelling",
+  "ai-security-compliance", "llmops-production", "agentic-workflows",
+  "cloud-data-architecture", "software-testing-qa", "business-intelligence",
+  "frontend-ui-ux", "healthcare-ai-compliance", "fintech-ai-security",
+  "robotics-automation", "legal-tech-ai",
 }
 
 # Files whose presence in the tree is a shipping defect.

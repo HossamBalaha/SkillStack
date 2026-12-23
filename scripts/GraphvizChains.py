@@ -163,10 +163,20 @@ def RenderWithGraphviz(graph: SkillGraph, outputPath: Path) -> Path:
         if (node.Theme == theme):
           cluster.node(node.Name, label=node.Name, fillcolor=node.Color, fontcolor="white")
   # Add edges after all nodes have been declared.
+  # At library scale (300+ skills, 600+ edges) the rank constraints of the
+  # full graph make dot's init_rank infeasible, so related-chaining edges
+  # carry constraint=false (they suggest, they do not depend) and the
+  # per-edge labels drop out (the dash pattern carries the kind).
+  largeGraph = len(graph.Nodes) > 250
   for edge in graph.Edges:
     # Use a dashed line for related and a solid arrow for prerequisites.
     style = "dashed" if (edge.Kind == "related") else "solid"
-    dot.edge(edge.Source, edge.Target, label=edge.Kind, style=style, color="#666666")
+    attributes = {"style": style, "color": "#666666"}
+    if (edge.Kind == "related"):
+      attributes["constraint"] = "false"
+    if (not largeGraph):
+      attributes["label"] = edge.Kind
+    dot.edge(edge.Source, edge.Target, **attributes)
   # Ensure the parent directory exists before rendering.
   EnsureDir(outputPath.parent)
   # Render the graph to disk without opening it.

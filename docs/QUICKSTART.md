@@ -14,10 +14,10 @@ flowchart LR
     E --> F["Follow the workflow<br/>and produce artifacts"]
 ```
 > Drop any theme. Chain any skills. Ship the work.
-> 236 skills · 14 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
+> 376 skills · 25 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
 ---
 ## What is SkillStack?
-SkillStack is a composable library of 236 themed skills, organized into 9 independent theme folders, that an LLM agent loads on
+SkillStack is a composable library of 376 themed skills, organized into 25 independent theme folders, that an LLM agent loads on
 demand to execute research, ML, data, writing, and AI-safety tasks. A maestro orchestrator at the root classifies any
 incoming task and routes it to the correct theme and skill — you never guess which skill to load.
 The themes are non-numbered and self-contained: drop, swap, or rename any of them and the rest of the stack still routes
@@ -81,7 +81,7 @@ Once the routed skill has produced its declared `Outputs` (a `.tex` file, a CSV,
 your repo and move on — the maestro is stateless, so the next task starts fresh from `maestro/SKILL.md` again.
 ---
 ## Next steps
-- **Browse all 236 skills:** see `README.md` at the repo root.
+- **Browse all 376 skills:** see `README.md` at the repo root.
 - **Compose multi-skill pipelines:** see `docs/cookbook.md` for 20 ready-to-run chains.
 - **Write your own skill:** see `docs/authoring-guide.md` for the canonical template and linter rules.
 - **Compare with other stacks:** see `docs/comparison.md`.

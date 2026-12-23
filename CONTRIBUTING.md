@@ -2,7 +2,7 @@
 
 First off — thank you for taking the time to contribute to **SkillStack**. 🧱
 
-SkillStack is a composable library of 236 skills across 14 independent theme
+SkillStack is a composable library of 376 skills across 14 independent theme
 folders. The project is authored and maintained by **Hossam Magdy Balaha** and
 dual-licensed (code and tooling under MIT; skill content under CC BY-NC 4.0 —
 see [`LICENSE`](./LICENSE)). This document explains how to file bugs,

@@ -22,7 +22,7 @@ flowchart TD
 > Every skill in the stack follows this guide. Follow it exactly so the maestro can route to your skill and the linter
 > can validate it.
 >
-> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha
+> 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha
 ---
 ## 1. Skill folder structure
 Every skill lives in its own folder, named in **lowercase-kebab-case**, inside one of the 9 theme folders. The folder

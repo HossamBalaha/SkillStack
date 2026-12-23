@@ -6,11 +6,11 @@
 
 ### A composable skill library with a maestro orchestrator that routes any task to the correct skill.
 
-[![Skills](https://img.shields.io/badge/Skills-236-blue)](#-master-index--all-236-skills)
-[![Themes](https://img.shields.io/badge/Themes-14-green)](#-master-index--all-236-skills)
+[![Skills](https://img.shields.io/badge/Skills-376-blue)](#-master-index--all-376-skills)
+[![Themes](https://img.shields.io/badge/Themes-25-green)](#-master-index--all-376-skills)
 [![Maestro](https://img.shields.io/badge/Maestro-Orchestrator-orange)](maestro/SKILL.md)
-[![Site](https://img.shields.io/badge/Site-searchable_browser-1e3a8a?logo=github)](https://hossambalaha.github.io/skillstack/)
-[![Docs](https://img.shields.io/badge/Docs-ReadTheDocs-8ca1af?logo=readthedocs)](https://skillstack.readthedocs.io/)
+[![Site](https://img.shields.io/badge/Site-searchable_browser-1e3a8a?logo=github)](https://hossambalaha.github.io/SkillStack/)
+[![Docs](https://img.shields.io/badge/Docs-in_the_repo-8ca1af?logo=github)](https://github.com/HossamBalaha/SkillStack/tree/main/docs)
 [![CI](https://img.shields.io/badge/CI-gates-green?logo=githubactions)](.github/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/Version-0.2.0-blueviolet)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT_%C2%B7_CC_BY--NC_4.0-yellow)](LICENSE)
@@ -28,7 +28,11 @@
 
 **`academic-research`** · **`style-integrity`** · **`ml-engineering`** · **`data-engineering`** · **`visualization`** ·
 **`writing-citation`** · **`ai-text`** · **`ai-output-judgement`** · **`project-tooling`** · **`prompt-engineering`** ·
-**`ethics-compliance`** · **`devops`** · **`teaching-pedagogy`** · **`data-storytelling`**
+**`ethics-compliance`** · **`devops`** · **`teaching-pedagogy`** · **`data-storytelling`** ·
+**`ai-security-compliance`** · **`llmops-production`** · **`agentic-workflows`** ·
+**`cloud-data-architecture`** · **`software-testing-qa`** · **`business-intelligence`** ·
+**`frontend-ui-ux`** · **`healthcare-ai-compliance`** · **`fintech-ai-security`** ·
+**`robotics-automation`** · **`legal-tech-ai`**
 
 *Themes are independent modules — drop, swap, or rename any of them and the rest of the stack still works.*
 
@@ -38,7 +42,7 @@
 
 ## 📖 Overview
 
-SkillStack is a composable library of 236 skills, organized into 14 independent theme folders, plus the maestro orchestrator (237 `SKILL.md` files in total). Each skill lives in its own folder and is described by a `SKILL.md` file the agent loads on demand. The maestro at the root classifies any incoming task and routes it to the correct theme and skill. Prefer a search box over routing? The [project site](https://hossambalaha.github.io/skillstack/) browses every skill with instant search and filters
+SkillStack is a composable library of 376 skills, organized into 25 independent theme folders, plus the maestro orchestrator (377 `SKILL.md` files in total). Each skill lives in its own folder and is described by a `SKILL.md` file the agent loads on demand. The maestro at the root classifies any incoming task and routes it to the correct theme and skill. Prefer a search box over routing? The [project site](https://hossambalaha.github.io/SkillStack/) browses every skill with instant search and filters
 own folder and is described by a `SKILL.md` file the agent loads on demand. A maestro orchestrator at the root
 classifies any incoming task and routes it to the correct theme and skill.
 
@@ -74,9 +78,9 @@ flowchart LR
 
 | Surface | What it gives you | Where |
 | --- | --- | --- |
-| 🌐 **Project site** | The searchable skill browser, the how-tos, and the quickstart | [hossambalaha.github.io/skillstack](https://hossambalaha.github.io/skillstack/) |
-| 📖 **Documentation** | The full manuals with diagrams and reference catalogs | [skillstack.readthedocs.io](https://skillstack.readthedocs.io/) |
-| 🧠 **The library** | The 236 skills + maestro — plain Markdown, no install | This repository |
+| 🌐 **Project site** | The searchable skill browser, the how-tos, and the quickstart | [hossambalaha.github.io/SkillStack](https://hossambalaha.github.io/SkillStack/) |
+| 📖 **Documentation** | The full manuals with diagrams and reference catalogs | [docs/ on GitHub](https://github.com/HossamBalaha/SkillStack/tree/main/docs) |
+| 🧠 **The library** | The 376 skills + maestro — plain Markdown, no install | This repository |
 | 🔌 **MCP server** | `list_skills`, `search_skills`, `get_skill`, `route_task` | [`mcp-server/`](mcp-server/) |
 
 ## 📁 Repo Layout
@@ -87,7 +91,7 @@ SkillStack/
 ├── LICENSE, .gitignore, NOTICE ← governance
 ├── CONTRIBUTING.md, CODE_OF_CONDUCT.md
 ├── requirements-scripts.txt, .pre-commit-config.yaml
-├── skills.yaml ← auto-generated manifest (236 themed + 1 maestro)
+├── skills.yaml ← auto-generated manifest (376 themed + 1 maestro)
 ├── maestro/ ← orchestrator (load first)
 │ ├── SKILL.md, SKILL.ar.md, SKILL.zh.md
 │ └── test-cases.md ← 50 routing regression tests
@@ -104,7 +108,18 @@ SkillStack/
 ├── ethics-compliance/      (12 skills + README.md)
 ├── devops/                 (18 skills + README.md)
 ├── teaching-pedagogy/      (13 skills + README.md)
-├── data-storytelling/      (11 skills + README.md)
+├── data-storytelling/    (11 skills + README.md)
+├── ai-security-compliance/   (20 skills + README.md)
+├── llmops-production/    (20 skills + README.md)
+├── agentic-workflows/    (20 skills + README.md)
+├── cloud-data-architecture/ (20 skills + README.md)
+├── software-testing-qa/  (15 skills + README.md)
+├── business-intelligence/ (15 skills + README.md)
+├── frontend-ui-ux/       (15 skills + README.md)
+├── healthcare-ai-compliance/ (4 skills + README.md)
+├── fintech-ai-security/  (4 skills + README.md)
+├── robotics-automation/  (4 skills + README.md)
+└── legal-tech-ai/          (3 skills + README.md)
 ├── scripts/ ← 11 CamelCase Python utility scripts
 ├── docs/ ← QUICKSTART, COOKBOOK, FAQ, etc.
 │ └── assets/ ← logo.svg, og-image.svg, etc.
@@ -125,7 +140,7 @@ Some skills also have a `references/` subfolder with deeper rule files.
 - Inside the folder: one `SKILL.md`.
 - Optional `references/` subfolder for auxiliary rule files referenced by the main skill.
 
-## 📚 Master Index — All 236 Skills
+## 📚 Master Index — All 376 Skills
 
 <details><summary><strong>🛡️ <code>style-integrity/</code> — LaTeX, Prose & Coding Conventions</strong></summary>
 
@@ -507,6 +522,256 @@ Some skills also have a `references/` subfolder with deeper rule files.
 
 </details>
 
+<details><summary><strong>🛡️ <code>ai-security-compliance/</code> — AI Security & Compliance</strong></summary>
+
+
+> Threat-model AI systems, fuzz for injection, audit fairness, and map to ATLAS, the OWASP LLM Top 10, and the EU AI Act.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`adversarial-robustness-tester`](ai-security-compliance/adversarial-robustness-tester/SKILL.md) | Generate FGSM, PGD, and boundary adversarial examples for computer-vision models and measure robustness under attack. | `ai-security-compliance/adversarial-robustness-tester/SKILL.md` |
+| 2 | [`agentic-tool-misuse-detector`](ai-security-compliance/agentic-tool-misuse-detector/SKILL.md) | Monitor, restrict, and audit tool calls made by AI agents: detect excessive, unauthorized, or anomalous invocations and enforce per-task budgets. | `ai-security-compliance/agentic-tool-misuse-detector/SKILL.md` |
+| 3 | [`ai-access-control-designer`](ai-security-compliance/ai-access-control-designer/SKILL.md) | Design role-based and attribute-based access controls for LLM applications, covering user permissions, tool scopes, data entitlements, and model-feature gating. | `ai-security-compliance/ai-access-control-designer/SKILL.md` |
+| 4 | [`ai-bias-fairness-auditor`](ai-security-compliance/ai-bias-fairness-auditor/SKILL.md) | Run demographic parity, equalized odds, and disparate-impact checks on model predictions and produce a defensible fairness audit. | `ai-security-compliance/ai-bias-fairness-auditor/SKILL.md` |
+| 5 | [`ai-compliance-mapper`](ai-security-compliance/ai-compliance-mapper/SKILL.md) | Map an AI system's technical controls to the EU AI Act, NIST AI RMF, and ISO/IEC 42001 requirements and produce a readiness assessment. | `ai-security-compliance/ai-compliance-mapper/SKILL.md` |
+| 6 | [`ai-incident-responder`](ai-security-compliance/ai-incident-responder/SKILL.md) | Draft post-mortems, containment playbooks, and disclosure timelines for AI-specific breaches such as prompt-injection compromise, data poisoning, model theft, or harmful-output incidents. | `ai-security-compliance/ai-incident-responder/SKILL.md` |
+| 7 | [`ai-red-team-reporter`](ai-security-compliance/ai-red-team-reporter/SKILL.md) | Generate structured vulnerability reports for AI systems with severity scoring adapted to AI risks, reproducer steps, and remediation guidance. | `ai-security-compliance/ai-red-team-reporter/SKILL.md` |
+| 8 | [`ai-security-policy-writer`](ai-security-compliance/ai-security-policy-writer/SKILL.md) | Draft acceptable-use, model-governance, and security policies for enterprise GenAI adoption, covering approved tools, data handling tiers, incident duties, and review gates. | `ai-security-compliance/ai-security-policy-writer/SKILL.md` |
+| 9 | [`ai-supply-chain-scanner`](ai-security-compliance/ai-supply-chain-scanner/SKILL.md) | Scan Hugging Face repositories, pickle checkpoints, and model artifacts for malicious code execution, unsafe deserialization, and tampered weights before they enter an environment. | `ai-security-compliance/ai-supply-chain-scanner/SKILL.md` |
+| 10 | [`data-poisoning-detector`](ai-security-compliance/data-poisoning-detector/SKILL.md) | Identify anomalous, backdoored, or manipulated samples in training datasets before they corrupt a model. | `ai-security-compliance/data-poisoning-detector/SKILL.md` |
+| 11 | [`deepfake-media-analyzer`](ai-security-compliance/deepfake-media-analyzer/SKILL.md) | Detect AI-generated or AI-manipulated audio, video, and images using forensic indicators: spectral artifacts, blending boundaries, compression ghosts, and physiological inconsistencies. | `ai-security-compliance/deepfake-media-analyzer/SKILL.md` |
+| 12 | [`llm-dependency-auditor`](ai-security-compliance/llm-dependency-auditor/SKILL.md) | Audit Python and JavaScript dependencies in AI projects for known CVEs, malicious packages, and supply-chain risk specific to the LLM ecosystem. | `ai-security-compliance/llm-dependency-auditor/SKILL.md` |
+| 13 | [`llm-jailbreak-simulator`](ai-security-compliance/llm-jailbreak-simulator/SKILL.md) | Execute multi-turn red-teaming campaigns against LLM systems using structured attack personas and escalation ladders, in the style of PyRIT and Garak harnesses. | `ai-security-compliance/llm-jailbreak-simulator/SKILL.md` |
+| 14 | [`llm-output-sanitizer`](ai-security-compliance/llm-output-sanitizer/SKILL.md) | Implement regex and NLP-based output filters that scrub PII, secrets, injected instructions, and unsafe content from LLM responses before they reach users or downstream tools. | `ai-security-compliance/llm-output-sanitizer/SKILL.md` |
+| 15 | [`llm-threat-modeler`](ai-security-compliance/llm-threat-modeler/SKILL.md) | Map AI system architectures to MITRE ATLAS tactics and techniques and produce a structured threat model for LLM applications. | `ai-security-compliance/llm-threat-modeler/SKILL.md` |
+| 16 | [`model-extraction-auditor`](ai-security-compliance/model-extraction-auditor/SKILL.md) | Test model-serving APIs for extraction and membership-inference exposure: how much of the model an attacker can reconstruct through queries and whether training records leak through predictions. | `ai-security-compliance/model-extraction-auditor/SKILL.md` |
+| 17 | [`model-inversion-defender`](ai-security-compliance/model-inversion-defender/SKILL.md) | Apply differential privacy, output perturbation, and aggregation defenses that prevent reconstruction of training data from model outputs. | `ai-security-compliance/model-inversion-defender/SKILL.md` |
+| 18 | [`model-watermark-verifier`](ai-security-compliance/model-watermark-verifier/SKILL.md) | Detect and verify statistical watermarks in generated text or images, and evaluate watermark robustness against paraphrase and cropping. | `ai-security-compliance/model-watermark-verifier/SKILL.md` |
+| 19 | [`prompt-injection-fuzzer`](ai-security-compliance/prompt-injection-fuzzer/SKILL.md) | Generate and execute adversarial prompt suites that test LLM endpoints for direct and indirect prompt injection, jailbreaks, and instruction override. | `ai-security-compliance/prompt-injection-fuzzer/SKILL.md` |
+| 20 | [`rag-context-poisoning-guard`](ai-security-compliance/rag-context-poisoning-guard/SKILL.md) | Detect and sanitize hidden instructions, injected directives, and poisoned passages inside retrieved RAG documents before they reach the model. | `ai-security-compliance/rag-context-poisoning-guard/SKILL.md` |
+
+</details>
+
+<details><summary><strong>⚙️ <code>llmops-production/</code> — LLMOps Production</strong></summary>
+
+
+> Evaluate, version, route, and serve LLMs: eval harnesses, prompt registries, cost control, vector stores, and GPU tuning.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`embedding-drift-monitor`](llmops-production/embedding-drift-monitor/SKILL.md) | Track cosine-similarity shifts in embedding spaces to detect corpus, query, and model drift in RAG and retrieval systems. | `llmops-production/embedding-drift-monitor/SKILL.md` |
+| 2 | [`gpu-resource-allocator`](llmops-production/gpu-resource-allocator/SKILL.md) | Optimize vLLM and TGI deployment configurations for maximum throughput: batch sizing, KV-cache management, tensor parallelism, and quantization trade-offs. | `llmops-production/gpu-resource-allocator/SKILL.md` |
+| 3 | [`llm-caching-strategizer`](llmops-production/llm-caching-strategizer/SKILL.md) | Design exact and semantic caching layers for LLM responses: cache keys, TTL policies, invalidation, and hit-rate measurement. | `llmops-production/llm-caching-strategizer/SKILL.md` |
+| 4 | [`llm-cost-optimizer`](llmops-production/llm-cost-optimizer/SKILL.md) | Analyze token usage, prompt bloat, and model routing to cut LLM spending without hurting quality. | `llmops-production/llm-cost-optimizer/SKILL.md` |
+| 5 | [`llm-deployment-guardrail`](llmops-production/llm-deployment-guardrail/SKILL.md) | Implement rate limiting, input validation, circuit breakers, and content filters around LLM APIs to keep deployments safe and available. | `llmops-production/llm-deployment-guardrail/SKILL.md` |
+| 6 | [`llm-evaluation-harness`](llmops-production/llm-evaluation-harness/SKILL.md) | Build custom evaluation suites for LLM applications combining LLM-as-a-judge scoring, BLEU and ROUGE overlap, and semantic similarity metrics. | `llmops-production/llm-evaluation-harness/SKILL.md` |
+| 7 | [`llm-feedback-loop-builder`](llmops-production/llm-feedback-loop-builder/SKILL.md) | Design flows that capture explicit ratings and implicit signals from users and route them into evaluation sets, prompt improvements, and fine-tuning data. | `llmops-production/llm-feedback-loop-builder/SKILL.md` |
+| 8 | [`llm-fine-tuning-pipeline`](llmops-production/llm-fine-tuning-pipeline/SKILL.md) | Automate LoRA and QLoRA fine-tuning jobs end to end: dataset preparation, training configuration, evaluation gates, and artifact export. | `llmops-production/llm-fine-tuning-pipeline/SKILL.md` |
+| 9 | [`llm-hallucination-tracker`](llmops-production/llm-hallucination-tracker/SKILL.md) | Log, categorize, and analyze hallucinated outputs in production to feed RAG knowledge-base fixes and model improvements. | `llmops-production/llm-hallucination-tracker/SKILL.md` |
+| 10 | [`llm-infrastructure-provisioner`](llmops-production/llm-infrastructure-provisioner/SKILL.md) | Deploy scalable LLM serving infrastructure with Terraform and Helm: GPU node pools, inference server deployments, autoscaling, and storage. | `llmops-production/llm-infrastructure-provisioner/SKILL.md` |
+| 11 | [`llm-latency-profiler`](llmops-production/llm-latency-profiler/SKILL.md) | Profile end-to-end latency in LLM and RAG pipelines, break time into retrieval, queueing, prefill, and decode stages, and drive optimization. | `llmops-production/llm-latency-profiler/SKILL.md` |
+| 12 | [`llm-observability-setup`](llmops-production/llm-observability-setup/SKILL.md) | Instrument LLM applications with OpenTelemetry tracing, structured logging, and quality metrics so every generation is traceable and measurable. | `llmops-production/llm-observability-setup/SKILL.md` |
+| 13 | [`llm-security-scanner`](llmops-production/llm-security-scanner/SKILL.md) | Integrate automated LLM security checks into CI/CD: injection test suites, output-policy scans, and dependency audits run on every change to prompts or models. | `llmops-production/llm-security-scanner/SKILL.md` |
+| 14 | [`model-registry-manager`](llmops-production/model-registry-manager/SKILL.md) | Version, tag, and promote ML and LLM artifacts across staging and production with lineage, approval gates, and rollback. | `llmops-production/model-registry-manager/SKILL.md` |
+| 15 | [`model-router-configurator`](llmops-production/model-router-configurator/SKILL.md) | Configure dynamic routing that sends queries to different LLMs based on complexity, cost, and latency with measured fallback paths. | `llmops-production/model-router-configurator/SKILL.md` |
+| 16 | [`prompt-versioning-manager`](llmops-production/prompt-versioning-manager/SKILL.md) | Track, A/B test, and roll back prompt templates with semantic versioning, change logs, and measured release gates. | `llmops-production/prompt-versioning-manager/SKILL.md` |
+| 17 | [`rag-chunking-optimizer`](llmops-production/rag-chunking-optimizer/SKILL.md) | Test and select text splitting strategies — fixed-size, sentence, semantic, and hierarchical chunking — against retrieval accuracy for a corpus. | `llmops-production/rag-chunking-optimizer/SKILL.md` |
+| 18 | [`rag-retrieval-evaluator`](llmops-production/rag-retrieval-evaluator/SKILL.md) | Measure recall, precision, and MRR of the retrieval component independently of generation, with labeled relevance sets and slicing by query type. | `llmops-production/rag-retrieval-evaluator/SKILL.md` |
+| 19 | [`synthetic-data-generator`](llmops-production/synthetic-data-generator/SKILL.md) | Create high-quality, privacy-preserving synthetic datasets for model fine-tuning and evaluation with schema fidelity, statistical realism, and privacy guarantees. | `llmops-production/synthetic-data-generator/SKILL.md` |
+| 20 | [`vector-db-maintenance`](llmops-production/vector-db-maintenance/SKILL.md) | Manage vector database operations: index rebuilds, metadata filtering schemes, garbage collection of stale embeddings, and capacity planning. | `llmops-production/vector-db-maintenance/SKILL.md` |
+
+</details>
+
+<details><summary><strong>🤖 <code>agentic-workflows/</code> — Agentic Workflows</strong></summary>
+
+
+> Orchestrate agent teams: memory, tool validation, fallbacks, human gates, state machines, and behavior audit logs.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`agent-behavior-logger`](agentic-workflows/agent-behavior-logger/SKILL.md) | Create structured audit logs of agent thoughts, actions, and observations with correlation ids and retention policies. | `agentic-workflows/agent-behavior-logger/SKILL.md` |
+| 2 | [`agent-collaboration-protocol`](agentic-workflows/agent-collaboration-protocol/SKILL.md) | Define message formats, handoff procedures, and shared-context conventions for agents working on sequential and parallel tasks. | `agentic-workflows/agent-collaboration-protocol/SKILL.md` |
+| 3 | [`agent-cost-tracker`](agentic-workflows/agent-cost-tracker/SKILL.md) | Monitor and attribute API and compute costs to specific agent workflows, steps, and tasks with budgets and anomaly alerts. | `agentic-workflows/agent-cost-tracker/SKILL.md` |
+| 4 | [`agent-evaluation-framework`](agentic-workflows/agent-evaluation-framework/SKILL.md) | Measure agent success rates and goal completion in sandboxed environments: task-level scoring, trajectory analysis, and environment benchmarks. | `agentic-workflows/agent-evaluation-framework/SKILL.md` |
+| 5 | [`agent-fallback-designer`](agentic-workflows/agent-fallback-designer/SKILL.md) | Create graceful degradation paths for agents when tool calls fail, contexts overflow, or models error: retry ladders, alternate tools, and safe defaults. | `agentic-workflows/agent-fallback-designer/SKILL.md` |
+| 6 | [`agent-identity-manager`](agentic-workflows/agent-identity-manager/SKILL.md) | Manage API keys, service accounts, and scoped permissions for agents accessing external services with rotation and audit. | `agentic-workflows/agent-identity-manager/SKILL.md` |
+| 7 | [`agent-knowledge-retriever`](agentic-workflows/agent-knowledge-retriever/SKILL.md) | Optimize hybrid search — dense vectors, keyword BM25, and metadata filters — for agents querying large internal knowledge bases. | `agentic-workflows/agent-knowledge-retriever/SKILL.md` |
+| 8 | [`agent-memory-manager`](agentic-workflows/agent-memory-manager/SKILL.md) | Implement short-term working memory and long-term persistent memory for agents: context windows, episodic stores, and retrieval-backed recall. | `agentic-workflows/agent-memory-manager/SKILL.md` |
+| 9 | [`agent-prompt-templater`](agentic-workflows/agent-prompt-templater/SKILL.md) | Generate dynamic, context-aware system prompts for specialized agent roles with variable slots, conditional sections, and consistency checks. | `agentic-workflows/agent-prompt-templater/SKILL.md` |
+| 10 | [`agent-session-manager`](agentic-workflows/agent-session-manager/SKILL.md) | Handle concurrency, state serialization, and timeout recovery for long-running agent tasks across restarts and failures. | `agentic-workflows/agent-session-manager/SKILL.md` |
+| 11 | [`agent-state-machine-builder`](agentic-workflows/agent-state-machine-builder/SKILL.md) | Model complex agent workflows as deterministic state machines with explicit states, transitions, guards, and recovery paths. | `agentic-workflows/agent-state-machine-builder/SKILL.md` |
+| 12 | [`agentic-api-integrator`](agentic-workflows/agentic-api-integrator/SKILL.md) | Automatically generate and validate API connectors for third-party SaaS from OpenAPI specifications: client generation, auth wiring, and contract tests. | `agentic-workflows/agentic-api-integrator/SKILL.md` |
+| 13 | [`agentic-red-teaming`](agentic-workflows/agentic-red-teaming/SKILL.md) | Simulate adversarial users attacking autonomous agents: goal hijacking, context poisoning, tool abuse, and social engineering of the agent's decision loop. | `agentic-workflows/agentic-red-teaming/SKILL.md` |
+| 14 | [`agentic-workflow-visualizer`](agentic-workflows/agentic-workflow-visualizer/SKILL.md) | Generate Mermaid and Graphviz diagrams of agent decision trees, state machines, and message flows for review and documentation. | `agentic-workflows/agentic-workflow-visualizer/SKILL.md` |
+| 15 | [`code-execution-sandbox`](agentic-workflows/code-execution-sandbox/SKILL.md) | Configure secure, ephemeral Docker environments where agents can run untrusted code safely: resource limits, network policies, and filesystem isolation. | `agentic-workflows/code-execution-sandbox/SKILL.md` |
+| 16 | [`human-in-the-loop-gate`](agentic-workflows/human-in-the-loop-gate/SKILL.md) | Design approval workflows where agents pause for human verification before consequential actions: gate placement, approval UX, timeout policies, and escalation. | `agentic-workflows/human-in-the-loop-gate/SKILL.md` |
+| 17 | [`multi-agent-orchestrator`](agentic-workflows/multi-agent-orchestrator/SKILL.md) | Design communication protocols, role assignments, and coordination patterns for systems of multiple cooperating AI agents. | `agentic-workflows/multi-agent-orchestrator/SKILL.md` |
+| 18 | [`self-correcting-agent-designer`](agentic-workflows/self-correcting-agent-designer/SKILL.md) | Implement reflection loops where agents critique and revise their own outputs with verification gates that stop infinite revision cycles. | `agentic-workflows/self-correcting-agent-designer/SKILL.md` |
+| 19 | [`tool-calling-validator`](agentic-workflows/tool-calling-validator/SKILL.md) | Define and enforce strict JSON schemas for agent function calling: parameter validation, enum constraints, and safe defaults with structured error recovery. | `agentic-workflows/tool-calling-validator/SKILL.md` |
+| 20 | [`web-scraping-agent`](agentic-workflows/web-scraping-agent/SKILL.md) | Build resilient agents that navigate and extract data from dynamic web pages: session handling, anti-bot considerations, structured extraction, and change detection. | `agentic-workflows/web-scraping-agent/SKILL.md` |
+
+</details>
+
+<details><summary><strong>☁️ <code>cloud-data-architecture/</code> — Cloud Data Architecture</strong></summary>
+
+
+> Design the data platform: mesh and lakehouse patterns, streaming, contracts, CDC, observability, and cost control.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`api-gateway-designer`](cloud-data-architecture/api-gateway-designer/SKILL.md) | Design secure, rate-limited, and monitored API gateways for data products: authentication, quotas, versioning, and analytics. | `cloud-data-architecture/api-gateway-designer/SKILL.md` |
+| 2 | [`cdc-pipeline-architect`](cloud-data-architecture/cdc-pipeline-architect/SKILL.md) | Implement Change Data Capture for real-time database synchronization: log-based replication, Debezium-style connectors, ordering guarantees, and schema evolution. | `cloud-data-architecture/cdc-pipeline-architect/SKILL.md` |
+| 3 | [`cloud-cost-optimizer`](cloud-data-architecture/cloud-cost-optimizer/SKILL.md) | Analyze cloud billing data and recommend rightsizing, storage tiering, and commitment purchases with measured savings estimates. | `cloud-data-architecture/cloud-cost-optimizer/SKILL.md` |
+| 4 | [`cloud-security-posture-auditor`](cloud-data-architecture/cloud-security-posture-auditor/SKILL.md) | Audit cloud data storage configurations for public access, encryption, and least-privilege IAM with prioritized remediation. | `cloud-data-architecture/cloud-security-posture-auditor/SKILL.md` |
+| 5 | [`data-archival-strategist`](cloud-data-architecture/data-archival-strategist/SKILL.md) | Define lifecycle policies for moving cold data to cheaper storage tiers with retrieval SLAs, compliance holds, and deletion automation. | `cloud-data-architecture/data-archival-strategist/SKILL.md` |
+| 6 | [`data-contract-enforcer`](cloud-data-architecture/data-contract-enforcer/SKILL.md) | Define and validate schema and quality contracts between data producers and consumers, with breaking-change detection and compatibility gates in CI. | `cloud-data-architecture/data-contract-enforcer/SKILL.md` |
+| 7 | [`data-lakehouse-designer`](cloud-data-architecture/data-lakehouse-designer/SKILL.md) | Architect unified storage combining data lake flexibility with warehouse performance: table formats, partitioning, compaction, and ACID transactions. | `cloud-data-architecture/data-lakehouse-designer/SKILL.md` |
+| 8 | [`data-mesh-architect`](cloud-data-architecture/data-mesh-architect/SKILL.md) | Design domain-oriented, decentralized data ownership with self-serve data infrastructure and federated computational governance. | `cloud-data-architecture/data-mesh-architect/SKILL.md` |
+| 9 | [`data-migration-planner`](cloud-data-architecture/data-migration-planner/SKILL.md) | Design zero-downtime migration strategies from legacy systems to the cloud: dual-write cutover, backfill sequencing, validation, and rollback plans. | `cloud-data-architecture/data-migration-planner/SKILL.md` |
+| 10 | [`data-observability-setup`](cloud-data-architecture/data-observability-setup/SKILL.md) | Monitor data freshness, volume, schema changes, and lineage across pipelines with anomaly alerts that fire before consumers notice. | `cloud-data-architecture/data-observability-setup/SKILL.md` |
+| 11 | [`data-pipeline-orchestrator`](cloud-data-architecture/data-pipeline-orchestrator/SKILL.md) | Manage complex data pipeline DAGs with dependency resolution, retry policies, backfills, and SLA tracking in Airflow-style orchestrators. | `cloud-data-architecture/data-pipeline-orchestrator/SKILL.md` |
+| 12 | [`data-quality-anomaly-detector`](cloud-data-architecture/data-quality-anomaly-detector/SKILL.md) | Apply statistical methods that automatically flag data pipeline failures: expectation checks, distribution monitoring, and anomaly scoring with root-cause routing. | `cloud-data-architecture/data-quality-anomaly-detector/SKILL.md` |
+| 13 | [`data-vault-modeler`](cloud-data-architecture/data-vault-modeler/SKILL.md) | Apply Data Vault 2.0 modeling — hubs, links, and satellites — for scalable, auditable enterprise warehouses that survive source changes. | `cloud-data-architecture/data-vault-modeler/SKILL.md` |
+| 14 | [`data-warehouse-performance-tuner`](cloud-data-architecture/data-warehouse-performance-tuner/SKILL.md) | Optimize SQL queries, materialized views, clustering keys, and distribution in cloud data warehouses with measured before/after evidence. | `cloud-data-architecture/data-warehouse-performance-tuner/SKILL.md` |
+| 15 | [`event-sourcing-architect`](cloud-data-architecture/event-sourcing-architect/SKILL.md) | Model business state as an immutable sequence of domain events with aggregates, projections, and snapshots for replayable systems. | `cloud-data-architecture/event-sourcing-architect/SKILL.md` |
+| 16 | [`infrastructure-as-code-reviewer`](cloud-data-architecture/infrastructure-as-code-reviewer/SKILL.md) | Audit Terraform and Pulumi code for cloud data infrastructure against best practices: state management, module design, security defaults, and cost visibility. | `cloud-data-architecture/infrastructure-as-code-reviewer/SKILL.md` |
+| 17 | [`metadata-catalog-curator`](cloud-data-architecture/metadata-catalog-curator/SKILL.md) | Populate and maintain business glossaries, data dictionaries, and catalogs with ownership, lineage links, and discovery workflows. | `cloud-data-architecture/metadata-catalog-curator/SKILL.md` |
+| 18 | [`real-time-feature-engineer`](cloud-data-architecture/real-time-feature-engineer/SKILL.md) | Build low-latency feature computation pipelines for online inference: streaming aggregations, online stores, point-in-time correctness, and freshness SLOs. | `cloud-data-architecture/real-time-feature-engineer/SKILL.md` |
+| 19 | [`serverless-data-processor`](cloud-data-architecture/serverless-data-processor/SKILL.md) | Design event-driven data transformations using cloud functions: trigger wiring, idempotent handlers, cold-start budgets, and cost modeling. | `cloud-data-architecture/serverless-data-processor/SKILL.md` |
+| 20 | [`streaming-pipeline-builder`](cloud-data-architecture/streaming-pipeline-builder/SKILL.md) | Build real-time data ingestion and processing pipelines with Kafka and Flink: topic design, exactly-once semantics, watermarking, and backpressure handling. | `cloud-data-architecture/streaming-pipeline-builder/SKILL.md` |
+
+</details>
+
+<details><summary><strong>🧪 <code>software-testing-qa/</code> — Software Testing & QA</strong></summary>
+
+
+> Prove the suite works: property-based and mutation testing, contracts, load tests, flake control, and automation strategy.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`accessibility-auditor`](software-testing-qa/accessibility-auditor/SKILL.md) | Automatically scan web applications for WCAG compliance: contrast, semantic structure, ARIA correctness, and keyboard operability with prioritized remediation. | `software-testing-qa/accessibility-auditor/SKILL.md` |
+| 2 | [`api-contract-tester`](software-testing-qa/api-contract-tester/SKILL.md) | Verify that services adhere to their OpenAPI specifications with schema validation, example verification, and compatibility checks in CI. | `software-testing-qa/api-contract-tester/SKILL.md` |
+| 3 | [`chaos-engineering-experimenter`](software-testing-qa/chaos-engineering-experimenter/SKILL.md) | Design controlled failure experiments that verify system resilience: hypothesis definition, blast radius control, steady-state baselines, and automated aborts. | `software-testing-qa/chaos-engineering-experimenter/SKILL.md` |
+| 4 | [`dependency-vulnerability-scanner`](software-testing-qa/dependency-vulnerability-scanner/SKILL.md) | Continuously monitor project dependencies for known CVEs with automated PR upgrades, severity gates, and license compliance. | `software-testing-qa/dependency-vulnerability-scanner/SKILL.md` |
+| 5 | [`e2e-test-orchestrator`](software-testing-qa/e2e-test-orchestrator/SKILL.md) | Build resilient end-to-end browser tests with retry policies, stable selectors, and environment management that avoid flaky failures. | `software-testing-qa/e2e-test-orchestrator/SKILL.md` |
+| 6 | [`flaky-test-detector`](software-testing-qa/flaky-test-detector/SKILL.md) | Identify and quarantine non-deterministic tests using retry analysis, failure clustering, and quarantine workflows with restoration criteria. | `software-testing-qa/flaky-test-detector/SKILL.md` |
+| 7 | [`mock-server-builder`](software-testing-qa/mock-server-builder/SKILL.md) | Create dynamic, stateful mock APIs for isolated testing: request matching, stateful scenarios, latency and failure injection, and OpenAPI-driven generation. | `software-testing-qa/mock-server-builder/SKILL.md` |
+| 8 | [`mutation-testing-runner`](software-testing-qa/mutation-testing-runner/SKILL.md) | Introduce artificial bugs to verify the test suite actually detects them: mutant generation, equivalent-mutant handling, and survival analysis. | `software-testing-qa/mutation-testing-runner/SKILL.md` |
+| 9 | [`performance-load-tester`](software-testing-qa/performance-load-tester/SKILL.md) | Simulate high-concurrency traffic to find bottlenecks: load models, ramp profiles, bottleneck analysis, and capacity recommendations. | `software-testing-qa/performance-load-tester/SKILL.md` |
+| 10 | [`property-based-tester`](software-testing-qa/property-based-tester/SKILL.md) | Generate randomized inputs with Hypothesis-style strategies to verify code invariants instead of hand-picked examples. | `software-testing-qa/property-based-tester/SKILL.md` |
+| 11 | [`qa-automation-architect`](software-testing-qa/qa-automation-architect/SKILL.md) | Design a scalable, maintainable test automation framework: the test pyramid, framework structure, page and fixture patterns, and team adoption plans. | `software-testing-qa/qa-automation-architect/SKILL.md` |
+| 12 | [`security-sast-integrator`](software-testing-qa/security-sast-integrator/SKILL.md) | Configure static application security testing in CI: tool selection, rule tuning, false-positive management, and severity-based gates. | `software-testing-qa/security-sast-integrator/SKILL.md` |
+| 13 | [`test-coverage-analyzer`](software-testing-qa/test-coverage-analyzer/SKILL.md) | Enforce minimum coverage thresholds and identify untested paths with branch, condition, and mutation-aware analysis. | `software-testing-qa/test-coverage-analyzer/SKILL.md` |
+| 14 | [`test-data-factory`](software-testing-qa/test-data-factory/SKILL.md) | Generate realistic, anonymized synthetic data for test environments: schema-aware factories, referential integrity, and privacy safety. | `software-testing-qa/test-data-factory/SKILL.md` |
+| 15 | [`visual-regression-tester`](software-testing-qa/visual-regression-tester/SKILL.md) | Detect unintended UI changes by comparing screenshot diffs across breakpoints with baseline management and review workflows. | `software-testing-qa/visual-regression-tester/SKILL.md` |
+
+</details>
+
+<details><summary><strong>📊 <code>business-intelligence/</code> — Business Intelligence</strong></summary>
+
+
+> Turn metrics into decisions: KPI design, SQL tuning, cohorts and funnels, A/B statistics, forecasting, and root cause.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`ab-testing-statistician`](business-intelligence/ab-testing-statistician/SKILL.md) | Calculate required sample sizes, design valid experiments, and interpret A/B test results with correct statistics: power analysis, sequential testing guards, and effect-size honesty. | `business-intelligence/ab-testing-statistician/SKILL.md` |
+| 2 | [`anomaly-detection-analyst`](business-intelligence/anomaly-detection-analyst/SKILL.md) | Apply statistical methods to flag unusual metric spikes and drops with seasonality-aware baselines, alert thresholds, and investigation workflows. | `business-intelligence/anomaly-detection-analyst/SKILL.md` |
+| 3 | [`business-requirement-translator`](business-intelligence/business-requirement-translator/SKILL.md) | Convert stakeholder requests into precise data engineering tasks: requirement elicitation, acceptance criteria, and specification writing. | `business-intelligence/business-requirement-translator/SKILL.md` |
+| 4 | [`cohort-analysis-builder`](business-intelligence/cohort-analysis-builder/SKILL.md) | Track user retention, churn, and lifetime value across acquisition or behavior cohorts with proper cohort definitions and time windows. | `business-intelligence/cohort-analysis-builder/SKILL.md` |
+| 5 | [`customer-segmentation-analyst`](business-intelligence/customer-segmentation-analyst/SKILL.md) | Use clustering and rule-based methods to group customers for targeted action: feature design, cluster validation, segment stability, and actionability requirements. | `business-intelligence/customer-segmentation-analyst/SKILL.md` |
+| 6 | [`data-storyteller`](business-intelligence/data-storyteller/SKILL.md) | Convert analytical findings into narrative-driven business presentations: message hierarchy, evidence sequencing, and audience-calibrated language. | `business-intelligence/data-storyteller/SKILL.md` |
+| 7 | [`data-visualization-best-practices`](business-intelligence/data-visualization-best-practices/SKILL.md) | Apply principles of color, layout, and chart selection to build honest, readable visualizations: chart-type matching, accessible palettes, and integrity rules. | `business-intelligence/data-visualization-best-practices/SKILL.md` |
+| 8 | [`forecasting-modeler`](business-intelligence/forecasting-modeler/SKILL.md) | Build time-series forecasting models for demand and revenue planning with proper validation, uncertainty intervals, and baseline comparisons. | `business-intelligence/forecasting-modeler/SKILL.md` |
+| 9 | [`funnel-analysis-designer`](business-intelligence/funnel-analysis-designer/SKILL.md) | Identify drop-off points in user journeys with ordered funnel definitions, time windows, and segment comparisons that suggest improvements. | `business-intelligence/funnel-analysis-designer/SKILL.md` |
+| 10 | [`kpi-dashboard-designer`](business-intelligence/kpi-dashboard-designer/SKILL.md) | Translate business goals into measurable KPIs and dashboard layouts with clear definitions, targets, and drill-down paths. | `business-intelligence/kpi-dashboard-designer/SKILL.md` |
+| 11 | [`metric-definition-curator`](business-intelligence/metric-definition-curator/SKILL.md) | Maintain a single source of truth for business metric logic: governed definitions, versioned changes, and deprecation of duplicate metrics. | `business-intelligence/metric-definition-curator/SKILL.md` |
+| 12 | [`roi-calculator`](business-intelligence/roi-calculator/SKILL.md) | Quantify the financial impact of data and AI initiatives with transparent assumptions, cost models, and sensitivity analysis. | `business-intelligence/roi-calculator/SKILL.md` |
+| 13 | [`root-cause-analyzer`](business-intelligence/root-cause-analyzer/SKILL.md) | Systematically drill down into metric deviations to identify underlying causes: hypothesis trees, segment decomposition, and change attribution. | `business-intelligence/root-cause-analyzer/SKILL.md` |
+| 14 | [`self-service-analytics-enabler`](business-intelligence/self-service-analytics-enabler/SKILL.md) | Design governed data exploration tools for non-technical users: semantic layers, certified datasets, guardrails, and training that make self-service safe. | `business-intelligence/self-service-analytics-enabler/SKILL.md` |
+| 15 | [`sql-query-optimizer`](business-intelligence/sql-query-optimizer/SKILL.md) | Rewrite complex SQL queries for better execution plans: predicate structure, join order, window functions, and index alignment with measured speedups. | `business-intelligence/sql-query-optimizer/SKILL.md` |
+
+</details>
+
+<details><summary><strong>🎨 <code>frontend-ui-ux/</code> — Frontend UI/UX</strong></summary>
+
+
+> Build interfaces that work for everyone: component libraries, responsive layouts, accessibility, performance, and security.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`accessibility-implementation`](frontend-ui-ux/accessibility-implementation/SKILL.md) | Code ARIA attributes, keyboard navigation, and focus management directly into components with correct semantics and tested interactions. | `frontend-ui-ux/accessibility-implementation/SKILL.md` |
+| 2 | [`animation-micro-interaction-designer`](frontend-ui-ux/animation-micro-interaction-designer/SKILL.md) | Add purposeful, performant animations that enhance UX: motion principles, CSS and FLIP techniques, reduced-motion support, and interaction feedback. | `frontend-ui-ux/animation-micro-interaction-designer/SKILL.md` |
+| 3 | [`component-library-architect`](frontend-ui-ux/component-library-architect/SKILL.md) | Design scalable, accessible, and themeable UI component systems: API design, composition patterns, theming architecture, and versioning. | `frontend-ui-ux/component-library-architect/SKILL.md` |
+| 4 | [`cross-browser-compatibility-fixer`](frontend-ui-ux/cross-browser-compatibility-fixer/SKILL.md) | Resolve rendering and behavior inconsistencies across browsers: feature detection, progressive enhancement, polyfill strategy, and testing matrices. | `frontend-ui-ux/cross-browser-compatibility-fixer/SKILL.md` |
+| 5 | [`design-system-documenter`](frontend-ui-ux/design-system-documenter/SKILL.md) | Create comprehensive documentation for UI components and design systems: usage guidelines, props APIs, accessibility notes, and living examples. | `frontend-ui-ux/design-system-documenter/SKILL.md` |
+| 6 | [`frontend-build-optimizer`](frontend-ui-ux/frontend-build-optimizer/SKILL.md) | Configure bundlers for minimal bundle sizes and fast builds: code splitting configuration, tree shaking, dependency analysis, and build time budgets. | `frontend-ui-ux/frontend-build-optimizer/SKILL.md` |
+| 7 | [`frontend-security-hardener`](frontend-ui-ux/frontend-security-hardener/SKILL.md) | Implement Content Security Policy, prevent XSS and CSRF in web apps, and harden client-side code against injection and data exposure. | `frontend-ui-ux/frontend-security-hardener/SKILL.md` |
+| 8 | [`frontend-testing-strategist`](frontend-ui-ux/frontend-testing-strategist/SKILL.md) | Define the right mix of unit, component, integration, and E2E tests for frontend applications: what to test at each level, testing library principles, and CI wiring. | `frontend-ui-ux/frontend-testing-strategist/SKILL.md` |
+| 9 | [`internationalization-localizer`](frontend-ui-ux/internationalization-localizer/SKILL.md) | Implement i18n and l10n best practices: message extraction, pluralization, date and number formatting, RTL support, and locale testing. | `frontend-ui-ux/internationalization-localizer/SKILL.md` |
+| 10 | [`pwa-converter`](frontend-ui-ux/pwa-converter/SKILL.md) | Transform web applications into Progressive Web Apps: service worker strategy, app manifests, offline behavior, and install prompts. | `frontend-ui-ux/pwa-converter/SKILL.md` |
+| 11 | [`responsive-design-enforcer`](frontend-ui-ux/responsive-design-enforcer/SKILL.md) | Ensure layouts adapt flawlessly across device viewports: fluid grids, container queries, breakpoints, and viewport testing matrices. | `frontend-ui-ux/responsive-design-enforcer/SKILL.md` |
+| 12 | [`seo-frontend-optimizer`](frontend-ui-ux/seo-frontend-optimizer/SKILL.md) | Implement semantic HTML and structured data for search visibility: crawlability, meta and Open Graph tags, JSON-LD schema, and technical SEO for SPAs. | `frontend-ui-ux/seo-frontend-optimizer/SKILL.md` |
+| 13 | [`state-management-designer`](frontend-ui-ux/state-management-designer/SKILL.md) | Choose and implement state management appropriate to app complexity: state taxonomies, local versus server state, and migration from over-engineered stores. | `frontend-ui-ux/state-management-designer/SKILL.md` |
+| 14 | [`ui-ux-auditor`](frontend-ui-ux/ui-ux-auditor/SKILL.md) | Evaluate interfaces against heuristic principles — visibility, consistency, error handling, cognitive load — and produce prioritized, actionable improvements. | `frontend-ui-ux/ui-ux-auditor/SKILL.md` |
+| 15 | [`web-performance-optimizer`](frontend-ui-ux/web-performance-optimizer/SKILL.md) | Improve Core Web Vitals through lazy loading, code splitting, resource hints, and bundle analysis with measured field and lab data. | `frontend-ui-ux/web-performance-optimizer/SKILL.md` |
+
+</details>
+
+<details><summary><strong>🏥 <code>healthcare-ai-compliance/</code> — Healthcare AI Compliance</strong></summary>
+
+
+> Healthcare-grade AI: HIPAA data handling, DICOM pipelines, clinical NLP with negation, and FDA SaMD documentation.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`clinical-nlp-processor`](healthcare-ai-compliance/clinical-nlp-processor/SKILL.md) | Process clinical text — notes, discharge summaries, reports — with medical entity extraction, negation and temporality handling, and terminology mapping to standard code systems. | `healthcare-ai-compliance/clinical-nlp-processor/SKILL.md` |
+| 2 | [`dicom-image-processor`](healthcare-ai-compliance/dicom-image-processor/SKILL.md) | Process DICOM medical imaging data correctly: tag handling, windowing, pixel value transforms, and de-identification of identifying metadata. | `healthcare-ai-compliance/dicom-image-processor/SKILL.md` |
+| 3 | [`fda-samd-documenter`](healthcare-ai-compliance/fda-samd-documenter/SKILL.md) | Prepare documentation for FDA Software as a Medical Device (SaMD) submissions: intended use statements, risk management files per IEC 62304, clinical evaluation, and design history. | `healthcare-ai-compliance/fda-samd-documenter/SKILL.md` |
+| 4 | [`hipaa-data-handler`](healthcare-ai-compliance/hipaa-data-handler/SKILL.md) | Implement HIPAA-compliant data handling for healthcare applications: PHI identification, de-identification standards (Safe Harbor and Expert Determination), access controls, and audit logging. | `healthcare-ai-compliance/hipaa-data-handler/SKILL.md` |
+
+</details>
+
+<details><summary><strong>💳 <code>fintech-ai-security/</code> — Fintech AI Security</strong></summary>
+
+
+> Financial AI under regulation: honest backtesting, fraud detection economics, PCI DSS scoping, and explainable credit.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`algorithmic-trading-backtester`](fintech-ai-security/algorithmic-trading-backtester/SKILL.md) | Build event-driven backtesting systems for algorithmic trading strategies with realistic fill modeling, look-ahead bias prevention, and walk-forward validation. | `fintech-ai-security/algorithmic-trading-backtester/SKILL.md` |
+| 2 | [`explainable-credit-scoring-modeler`](fintech-ai-security/explainable-credit-scoring-modeler/SKILL.md) | Build credit scoring models with regulatory-grade explainability: adverse action reasons, monotonic constraints, disparate impact testing, and scorecard formats. | `fintech-ai-security/explainable-credit-scoring-modeler/SKILL.md` |
+| 3 | [`fraud-detection-pipeline-designer`](fintech-ai-security/fraud-detection-pipeline-designer/SKILL.md) | Design fraud detection pipelines with real-time scoring, rules plus ML hybrid architectures, label lag handling, and precision-recall economics. | `fintech-ai-security/fraud-detection-pipeline-designer/SKILL.md` |
+| 4 | [`pci-dss-compliance-auditor`](fintech-ai-security/pci-dss-compliance-auditor/SKILL.md) | Audit systems that handle payment card data against PCI DSS requirements: cardholder data environment scoping, encryption, network segmentation, and evidence collection. | `fintech-ai-security/pci-dss-compliance-auditor/SKILL.md` |
+
+</details>
+
+<details><summary><strong>🦾 <code>robotics-automation/</code> — Robotics & Automation</strong></summary>
+
+
+> Robots that ship: ROS 2 conventions, sensor fusion with honest math, simulation with randomization, and edge inference.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`edge-ai-model-optimizer`](robotics-automation/edge-ai-model-optimizer/SKILL.md) | Optimize AI models for edge deployment: quantization, pruning, operator fusion, and latency benchmarking on target hardware. | `robotics-automation/edge-ai-model-optimizer/SKILL.md` |
+| 2 | [`ros2-node-scaffolder`](robotics-automation/ros2-node-scaffolder/SKILL.md) | Scaffold ROS 2 nodes, packages, and launch files correctly: node structure, QoS policies, lifecycle nodes, and test wiring. | `robotics-automation/ros2-node-scaffolder/SKILL.md` |
+| 3 | [`sensor-fusion-pipeline-builder`](robotics-automation/sensor-fusion-pipeline-builder/SKILL.md) | Build multi-sensor fusion pipelines: Kalman filter families, timestamp synchronization, frame transforms, and outlier rejection for IMU, GPS, lidar, and camera data. | `robotics-automation/sensor-fusion-pipeline-builder/SKILL.md` |
+| 4 | [`simulation-environment-builder`](robotics-automation/simulation-environment-builder/SKILL.md) | Set up robotics simulation environments: Gazebo or Isaac worlds, sensor simulation, physics tuning, and domain randomization for sim-to-real transfer. | `robotics-automation/simulation-environment-builder/SKILL.md` |
+
+</details>
+
+<details><summary><strong>⚖️ <code>legal-tech-ai/</code> — Legal Tech AI</strong></summary>
+
+
+> Legal work with provenance: clause extraction, defensible e-discovery TAR, and citation verification against the source.
+
+| #  | Skill | One-Line Description | Link |
+|----|-------|----------------------|------|
+| 1 | [`contract-clause-extractor`](legal-tech-ai/contract-clause-extractor/SKILL.md) | Extract and classify clauses from legal contracts — termination, liability, indemnification, payment — with defined obligations, parties, and dates, plus confidence-flagged review workflows. | `legal-tech-ai/contract-clause-extractor/SKILL.md` |
+| 2 | [`ediscovery-document-reviewer`](legal-tech-ai/ediscovery-document-reviewer/SKILL.md) | Design technology-assisted review (TAR) workflows for e-discovery: privilege detection, responsiveness classification, and defensible sampling with documented metrics. | `legal-tech-ai/ediscovery-document-reviewer/SKILL.md` |
+| 3 | [`legal-citation-verifier`](legal-tech-ai/legal-citation-verifier/SKILL.md) | Verify legal citations: case existence, precedent status (good law versus overturned), reporter and pin cites, and quotation accuracy against source opinions. | `legal-tech-ai/legal-citation-verifier/SKILL.md` |
+
+</details>
+
 ## 🔗 Common Skill Chains
 
 Skills rarely run in isolation. These chains reflect real research workflows — load the first skill, finish its output,
@@ -658,6 +923,22 @@ then load the next.
 | `presentation-slide-builder` → `data-journalism-writer` → `infographic-crafter`                             | Slides → article → infographic         |
 | `interactive-narrative-builder` → `data-pitch-deck-builder`                                                 | Interactive → pitch deck               |
 | `narrative-arc-designer` → `visualization/publication-figure-maker` → `visualization/figure-caption-writer` | Arc → figure → caption                 |
+
+### 🆕 v0.3.0 Theme Chains
+
+| Chain | Why |
+|-------|-----|
+| `llm-threat-modeler` → `prompt-injection-fuzzer` → `ai-red-team-reporter` | Model → fuzz → report the AI attack surface |
+| `ai-bias-fairness-auditor` → `ai-compliance-mapper` → `ai-security-policy-writer` | Audit → map to frameworks → write the policy |
+| `llm-evaluation-harness` → `prompt-versioning-manager` → `llm-deployment-guardrail` | Evaluate → version → deploy safely |
+| `rag-chunking-optimizer` → `rag-retrieval-evaluator` → `vector-db-maintenance` | Tune retrieval end to end |
+| `multi-agent-orchestrator` → `tool-calling-validator` → `human-in-the-loop-gate` | Orchestrate with guardrails |
+| `data-contract-enforcer` → `data-pipeline-orchestrator` → `data-observability-setup` | Contract → run → watch the platform |
+| `property-based-tester` → `mutation-testing-runner` → `test-coverage-analyzer` | Prove the suite detects bugs |
+| `kpi-dashboard-designer` → `ab-testing-statistician` → `root-cause-analyzer` | Measure → test → explain |
+| `component-library-architect` → `accessibility-implementation` → `design-system-documenter` | Build the design system right |
+| `hipaa-data-handler` → `dicom-image-processor` → `fda-samd-documenter` | The healthcare pipeline with paperwork |
+| `contract-clause-extractor` → `legal-citation-verifier` | Extract terms and verify the authorities |
 
 ### 🌐 Cross-Theme Mega-Chains
 
@@ -873,10 +1154,10 @@ python scripts/Skill.py tags | head -10
 python scripts/Skill.py health
 
 # Sample output:
-#   Total skills: 237
+#   Total skills: 377
 #   Average lines: 109.5
-#   % with examples: 99.6% (236/237)
-#   % with references: 0.0% (0/237)
+#   % with examples: 99.7% (376/377)
+#   % with references: 6.6% (25/377)
 ```
 
 ### Other Scripts — Many Examples
@@ -891,7 +1172,7 @@ python scripts/GenerateManifest.py
 python scripts/GenerateManifest.py --check
 
 # Sample output:
-#   wrote /home/z/my-project/skills/skills.yaml (236 skills, 14 themes)
+#   wrote /home/z/my-project/skills/skills.yaml (376 skills, 25 themes)
 ```
 
 #### `LintSkills.py` — validate every SKILL.md
@@ -1013,7 +1294,7 @@ python scripts/CacheSkill.py --all
 
 | Path                   | Source                                                                   |
 |------------------------|--------------------------------------------------------------------------|
-| `skills.yaml`          | `GenerateManifest.py` — machine-readable manifest of all 236 skills     |
+| `skills.yaml`          | `GenerateManifest.py` — machine-readable manifest of all 376 skills     |
 | `docs/coverage.md`     | `CoverageReport.py` — per-skill line count, has-examples, has-references |
 | `docs/health.html`     | `SkillHealth.py` — visual dashboard                                      |
 | `docs/skill-graph.svg` | `GraphvizChains.py` — skill dependency graph                             |
@@ -1031,11 +1312,11 @@ python scripts/CacheSkill.py --all
 | `docs/coverage.md`         | Auto-generated per-skill coverage report                                  |
 | `docs/health.html`         | Auto-generated skill health dashboard                                     |
 | `docs/skill-graph.svg`     | Auto-generated skill dependency graph                                     |
-| `docs/security.md`         | Detailed security guide                                                   |
+| `docs/SECURITY.md`         | Detailed security guide                                                   |
 | `docs/data-privacy.md`     | Per-skill data flow table (what data goes where)                          |
 | `docs/threat-model.md`     | Threat model document                                                     |
-| `docs/roadmap.md`          | Public roadmap (v1.0 released, v1.1 planned, v2.0 considering)            |
-| `docs/governance.md`       | Governance model (BDFL until v2.0)                                        |
+| `docs/ROADMAP.md`          | Public roadmap (v1.0 released, v1.1 planned, v2.0 considering)            |
+| `docs/GOVERNANCE.md`       | Governance model (BDFL until v2.0)                                        |
 | `docs/use-cases.md`        | 15 user stories with skill chains                                         |
 | `docs/changelog-skills.md` | Skill-level changelog                                                     |
 | `docs/by-tag.md`           | Tag-based browse page                                                     |
@@ -1053,7 +1334,7 @@ Each theme folder has its own `README.md` mini-index (skill table with difficult
 
 ### MCP Server (`mcp-server/`)
 
-Expose all 236 skills via the Model Context Protocol so any MCP client (Claude Desktop, Cursor, etc.) can load them on
+Expose all 376 skills via the Model Context Protocol so any MCP client (Claude Desktop, Cursor, etc.) can load them on
 demand.
 
 ```bash

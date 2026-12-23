@@ -52,4 +52,4 @@ SkillStack stands on the following open-source components; this file credits eac
 
 This file was written from the repository's actual dependency metadata (`package-lock.json` license fields, installed distribution metadata, `requirements-scripts.txt`) and was scanned for other projects' names before shipping — a governance file that names anything SkillStack does not have is a defect.
 
-If you believe a credit is missing or wrong, open an issue at `https://github.com/HossamBalaha/skillstack/issues` or write to h3ossam@gmail.com.
+If you believe a credit is missing or wrong, open an issue at `https://github.com/HossamBalaha/SkillStack/issues` or write to h3ossam@gmail.com.

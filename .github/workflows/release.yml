@@ -115,9 +115,9 @@ jobs:
             step: point your agent at `maestro/SKILL.md`.
 
             **Changes in this release** — see
-            [`CHANGELOG.md`](https://github.com/HossamBalaha/skillstack/blob/main/CHANGELOG.md)
+            [`CHANGELOG.md`](https://github.com/HossamBalaha/SkillStack/blob/main/CHANGELOG.md)
             for the annotated history and
-            [`KNOWN-ISSUES.md`](https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md)
+            [`KNOWN-ISSUES.md`](https://github.com/HossamBalaha/SkillStack/blob/main/KNOWN-ISSUES.md)
             for the documented limits.
 
             **Verify your download** — check the archive against the
@@ -127,10 +127,10 @@ jobs:
             **License** — the skill content is CC BY-NC 4.0 (personal and
             academic use with attribution); the tooling is MIT. Commercial
             use of the skills needs written permission — see
-            [`IP_NOTICE.md`](https://github.com/HossamBalaha/skillstack/blob/main/IP_NOTICE.md).
+            [`IP_NOTICE.md`](https://github.com/HossamBalaha/SkillStack/blob/main/IP_NOTICE.md).
 
             **Citation** — the machine-readable entry is in
-            [`CITATION.cff`](https://github.com/HossamBalaha/skillstack/blob/main/CITATION.cff);
+            [`CITATION.cff`](https://github.com/HossamBalaha/SkillStack/blob/main/CITATION.cff);
             GitHub's "Cite this repository" dialog renders it.
           files: |
             skillstack-*.zip

@@ -6,7 +6,7 @@ How SkillStack differs from a single mega-prompt, a community skill hub, and a b
 ```
 > How SkillStack differs from Anthropic Agent Skills, SkillDB, OpenAI Evals, good-readme, and ClawHub Skills.
 >
-> 236 skills · 14 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
+> 376 skills · 25 themes · 1 maestro orchestrator · MIT License · by Hossam Magdy Balaha
 ---
 ## At a glance
 SkillStack is a **composable, self-routing skill library** for LLM agents. Its distinguishing features are: (1) a
@@ -20,7 +20,7 @@ The alternatives below each solve a different — usually narrower — problem.
 | Dimension                            | **SkillStack**                                                                                  | Anthropic Agent Skills                           | SkillDB                                          | OpenAI Evals                                 | good-readme                       | ClawHub Skills                       |
 |--------------------------------------|-------------------------------------------------------------------------------------------------|--------------------------------------------------|--------------------------------------------------|----------------------------------------------|-----------------------------------|--------------------------------------|
 | **Scope**                            | Cross-domain agent skill library (research, ML, data, AI safety, writing, tooling)              | General-purpose agent skills bundled with Claude | A registry/index of community skills             | LLM evaluation framework only                | Single-purpose: generate a README | A marketplace of installable skills  |
-| **Skill count**                      | 236 skills across 14 themes                                                                      | A small curated set (~10–20)                     | Hundreds (community-submitted, variable quality) | N/A (eval tasks, not skills)                 | 1                                 | Dozens, growing                      |
+| **Skill count**                      | 376 skills across 25 themes                                                                      | A small curated set (~10–20)                     | Hundreds (community-submitted, variable quality) | N/A (eval tasks, not skills)                 | 1                                 | Dozens, growing                      |
 | **Format**                           | Plain `SKILL.md` Markdown + YAML frontmatter + optional `references/`                           | Markdown with metadata                           | Varies (often Markdown + manifest)               | Python/YAML eval definitions                 | A single prompt/template          | Markdown + install manifests         |
 | **Self-routing maestro**             | Yes — `maestro/SKILL.md` classifies and routes every task                                       | No — agent picks                                 | No — user browses/searches                       | No — user writes eval configs                | No                                | No                                   |
 | **MIT license**                      | Yes (whole stack)                                                                               | Varies per skill                                 | Varies per entry                                 | MIT (the eval framework)                     | MIT                               | Varies per skill                     |
@@ -37,7 +37,7 @@ The alternatives below each solve a different — usually narrower — problem.
 - **Self-routing** — the maestro removes the "which skill do I load?" guesswork; the agent reads one file and gets a
   concrete route.
 - **Drop-any-theme** — non-numbered folders mean deleting a theme never breaks routing for the others.
-- **Consistency** — one author, one template, one linter, one voice across all 236 skills.
+- **Consistency** — one author, one template, one linter, one voice across all 376 skills.
 - **Cross-domain** — research, ML, data, AI safety, writing, and tooling in a single stack, so chains span themes
   without switching libraries.
 - **Original content** — written from scratch; no license or attribution tangle from aggregated third-party skills.
@@ -55,7 +55,7 @@ The alternatives below each solve a different — usually narrower — problem.
 ### SkillStack vs. Anthropic Agent Skills
 Anthropic Agent Skills ship bundled with Claude and are authored by Anthropic. They are MCP-native and high-quality but
 small in number and flat — there is no internal router that classifies a task and points at the right skill. SkillStack
-is model-agnostic (any agent that reads Markdown), ships 236 skills in 14 themed folders, and adds the maestro so the
+is model-agnostic (any agent that reads Markdown), ships 376 skills in 25 themed folders, and adds the maestro so the
 agent never guesses which skill to load. SkillStack's themes are also independently droppable, whereas Anthropic's set
 is a flat bundle. Where Anthropic optimizes for tight Claude + MCP integration, SkillStack optimizes for breadth,
 self-routing, and drop-in portability across any agent.
@@ -105,7 +105,7 @@ None of these are mutually exclusive. A common setup: use **SkillStack** as the 
 ## Summary
 SkillStack's niche is **self-routing, original, cross-domain, drop-any-theme skill composition for LLM agents**. It is
 not an eval framework, not a marketplace, and not a single-purpose generator — it is the only option here that ships a
-maestro orchestrator, 14 independently droppable themes, and 236 originally-authored skills under one MIT license.
+maestro orchestrator, 25 independently droppable themes, and 376 originally-authored skills under one MIT license.
 If your work spans research, ML, data, AI safety, and writing — and you want one consistent, linter-enforced library
 that any agent can route through — SkillStack is the fit. If you need a single capability (a README, an eval suite, one
 MCP tool), the narrower options above are lighter to adopt.

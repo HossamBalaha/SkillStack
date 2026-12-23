@@ -19,10 +19,10 @@ flowchart TD
 > propose a change, how to deprecate a theme, and how conflicts get
 > resolved.
 >
-> Companion to [`CONTRIBUTING.md`](https://github.com/HossamBalaha/skillstack/blob/main/CONTRIBUTING.md) and
-> [`CODE_OF_CONDUCT.md`](https://github.com/HossamBalaha/skillstack/blob/main/CODE_OF_CONDUCT.md).
+> Companion to [`CONTRIBUTING.md`](https://github.com/HossamBalaha/SkillStack/blob/main/CONTRIBUTING.md) and
+> [`CODE_OF_CONDUCT.md`](https://github.com/HossamBalaha/SkillStack/blob/main/CODE_OF_CONDUCT.md).
 >
-> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha.
 ---
 ## 1. Project Structure
 SkillStack is **maintainer-led**. The maintainer (Hossam Magdy Balaha) acts
@@ -69,7 +69,7 @@ Open a GitHub Discussion under the "Ideas" category. Sketch:
 - The proposed theme folder name (lowercase-kebab-case).
 - The theme's purpose in one sentence.
 - 8–20 candidate skills (names + one-line descriptions).
-- Why none of the existing 14 themes cover this scope.
+- Why none of the existing 25 themes cover this scope.
 - The expected overlaps with existing themes.
 ### Step 2 — Community Review (Days 0–30)
 The community discusses the proposal for **30 days**. The Discussion Lead
@@ -169,7 +169,7 @@ When a contributor disagrees with a maintainer's rejection:
    opening an issue labelled `escalation`.
 4. The BDFL's decision is final until v2.0.
 ### 4.4 Code Of Conduct Violations
-Reported under [`CODE_OF_CONDUCT.md`](https://github.com/HossamBalaha/skillstack/blob/main/CODE_OF_CONDUCT.md). The
+Reported under [`CODE_OF_CONDUCT.md`](https://github.com/HossamBalaha/SkillStack/blob/main/CODE_OF_CONDUCT.md). The
 maintainer team (currently just the BDFL) reviews reports within 72 hours
 and acts within 7 days. See the Code of Conduct for the full enforcement
 ladder.
@@ -196,11 +196,11 @@ Security decisions follow a stricter path:
 - Only the BDFL can add a new dependency to `requirements-scripts.txt` or
   `mcp-server/package.json`.
 - The full security review process is documented in
-  [`docs/security.md`](security.md).
+  [`docs/SECURITY.md`](SECURITY.md).
 - The threat model lives in [`docs/threat-model.md`](threat-model.md).
 ---
 ## 7. License And Attribution
-SkillStack is **MIT-licensed** (see [`LICENSE`](https://github.com/HossamBalaha/skillstack/blob/main/LICENSE)). The
+SkillStack is **MIT-licensed** (see [`LICENSE`](https://github.com/HossamBalaha/SkillStack/blob/main/LICENSE)). The
 attribution "by Hossam Magdy Balaha" appears in:
 - the root `README.md`,
 - the `CITATION.cff` (for the GitHub "Cite this repository" button),

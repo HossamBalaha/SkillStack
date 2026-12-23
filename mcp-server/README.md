@@ -19,7 +19,7 @@ having to grep the repo every time.
 
 ## How it works
 
-The server walks `../` (the repository root, where the 14 theme folders live) at startup, finds every
+The server walks `../` (the repository root, where the 25 theme folders live) at startup, finds every
 `**/SKILL.md` file (excluding `maestro/SKILL.md`, which is the router itself),
 parses the YAML frontmatter with `js-yaml`, and builds an in-memory index.
 The parser is **tolerant of malformed YAML** — if a SKILL.md has a broken
@@ -168,7 +168,7 @@ mcp-server/
 - **Author:** Hossam Magdy Balaha
 - **License:** MIT (the MCP server is code/tooling; the skill content it
   serves is CC BY-NC 4.0 — see the repository `LICENSE`).
-- **Skill count:** 236 skills across 14 themes (the MCP server excludes
+- **Skill count:** 376 skills across 25 themes (the MCP server excludes
   `maestro/SKILL.md` itself from `list_skills` because it is the router, not
   a skill to invoke).
 

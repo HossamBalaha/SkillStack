@@ -25,7 +25,7 @@ The complete YAML frontmatter schema every `SKILL.md` carries — every field, i
 ## The permission keys
 | Key | Meaning | Counted skills granting it |
 | --- | --- | --- |
-| `read_files` | The workflow reads files the user provides. | 236 |
+| `read_files` | The workflow reads files the user provides. | 376 |
 | `write_files` | The workflow writes output files. | counted by `GenerateCharts.py` |
 | `network` | The workflow calls external services (Crossref, APIs). | counted by `GenerateCharts.py` |
 | `execute_code` | The workflow runs code in the user's environment. | counted by `GenerateCharts.py` |

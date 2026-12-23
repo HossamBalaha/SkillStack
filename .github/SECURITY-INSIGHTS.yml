@@ -9,9 +9,9 @@ project:
   name: "SkillStack"
   display_name: "SkillStack"
   description: "A composable library of 236 skills across 14 themes that an LLM agent loads on demand, with a maestro orchestrator that routes any task to the correct skill."
-  logo: "https://hossambalaha.github.io/skillstack/assets/android-chrome-512x512.png"
-  website: "https://hossambalaha.github.io/skillstack/"
-  repository: "https://github.com/HossamBalaha/skillstack"
+  logo: "https://hossambalaha.github.io/SkillStack/assets/android-chrome-512x512.png"
+  website: "https://hossambalaha.github.io/SkillStack/"
+  repository: "https://github.com/HossamBalaha/SkillStack"
   license: "MIT (code and tooling); CC BY-NC 4.0 (skill content)"
   security:
     audits: []
@@ -23,11 +23,11 @@ header:
   last-updated: "2026-12-23"
 repositories:
   - name: "skillstack"
-    url: "https://github.com/HossamBalaha/skillstack"
+    url: "https://github.com/HossamBalaha/SkillStack"
     security:
-      security-policy: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
-      vulnerability-reporting: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
-      vulnerability-reporting-accepts: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
+      security-policy: "https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md"
+      vulnerability-reporting: "https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md"
+      vulnerability-reporting-accepts: "https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md"
       vulnerability-reporting-languages: [ "en" ]
       dependency-manifests:
         - "requirements-scripts.txt"
@@ -39,11 +39,11 @@ repositories:
         - "No secrets, tokens, or credentials are stored in the tree; the audit log and export trees are gitignored and never shipped."
       security-testing:
         - tool: "CodeQL"
-          url: "https://github.com/HossamBalaha/skillstack/blob/main/.github/workflows/codeql.yml"
+          url: "https://github.com/HossamBalaha/SkillStack/blob/main/.github/workflows/codeql.yml"
           checks: [ "security-extended" ]
         - tool: "Dependabot"
-          url: "https://github.com/HossamBalaha/skillstack/blob/main/.github/dependabot.yml"
+          url: "https://github.com/HossamBalaha/SkillStack/blob/main/.github/dependabot.yml"
       issue-tracker:
-        url: "https://github.com/HossamBalaha/skillstack/issues"
+        url: "https://github.com/HossamBalaha/SkillStack/issues"
         accepts: "public issues; security reports route privately per SECURITY.md"
       vulnerability-alerts: "GitHub Dependabot alerts enabled"

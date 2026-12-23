@@ -2,7 +2,7 @@
 
 > The code-first inventory: every user-facing feature mapped to the file that implements it, with the counts recomputed from the tree (never typed from memory — `scripts/CheckRepo.py` enforces the headline numbers in CI).
 >
-> 236 skills · 14 themes · 1 maestro · by Hossam Magdy Balaha.
+> 376 skills · 25 themes · 1 maestro · by Hossam Magdy Balaha.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Feature | Implementation | Counted value |
 | --- | --- | --- |
-| The skill library | `<theme>/<skill>/SKILL.md` across 14 theme folders | 236 skills |
+| The skill library | `<theme>/<skill>/SKILL.md` across 25 theme folders | 376 skills |
 | The maestro orchestrator | `maestro/SKILL.md` | 1 (plus `SKILL.ar.md`, `SKILL.zh.md`) |
 | Condensed skill variants | `<skill>/LITE.md` | 5 skills |
 | Translated skill companions | `<skill>/SKILL.ar.md` / `SKILL.zh.md` | 15 files |
@@ -27,7 +27,7 @@
 | `LintSkills.py` | Frontmatter + sections + line-count lint for every skill | CI |
 | `GenerateManifest.py` | Regenerates `skills.yaml`; `--check` fails on staleness | CI |
 | `SmokeTest.py` | Parses every skill and executes self-contained code blocks in an isolated temp dir | CI |
-| `TestMaestro.py` | The 60-case routing regression suite (all 14 themes covered) | CI |
+| `TestMaestro.py` | The 60-case routing regression suite (all 25 themes covered) | CI |
 | `CheckRepo.py` | Governance gate: files, YAML, versions, counts, banned strings, artifacts | CI + release |
 | `CheckMarkdownLinks.py` | Relative-link integrity for README + docs | CI |
 | `CheckLinks.py` | Live URL check for skills (skips fenced examples; blocked ≠ broken) | Optional (network) |
@@ -49,7 +49,7 @@
 
 | Surface | Implementation | Where it lives |
 | --- | --- | --- |
-| GitHub Pages site | `site/` (static, no build step) | https://hossambalaha.github.io/skillstack/ |
+| GitHub Pages site | `site/` (static, no build step) | https://hossambalaha.github.io/SkillStack/ |
 | Skill browser with instant search | `site/skills.html` + `site/assets/app.js` + generated `skills.json` | Same |
 | How-to cookbook | `site/how-tos.html` (20 recipes) | Same |
 | Web quickstart | `site/docs-quickstart.html` | Same |

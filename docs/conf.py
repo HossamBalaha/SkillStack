@@ -57,7 +57,7 @@ myst_enable_extensions = ["substitution"]
 # The version surfaced to every page as {{ skillstackVersion }}.
 myst_substitutions = {
   "skillstackVersion": version,
-  "skillstackSkills": "236",
+  "skillstackSkills": "376",
   "skillstackThemes": "14",
 }
 
@@ -79,7 +79,7 @@ html_css_files = ["extra.css"]
 
 # Furo's view/edit-on-GitHub buttons for every page.
 html_theme_options = {
-  "source_repository": "https://github.com/HossamBalaha/skillstack",
+  "source_repository": "https://github.com/HossamBalaha/SkillStack",
   "source_branch": "main",
   "source_directory": "docs/",
   "top_of_page_buttons": ["view", "edit"],

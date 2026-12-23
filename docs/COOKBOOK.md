@@ -17,7 +17,7 @@ flowchart LR
 > Load `maestro/SKILL.md` first, then follow the chain left-to-right, finishing each skill's declared `Outputs` before
 > loading the next.
 >
-> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha
+> 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha
 ---
 ## Table of Contents
 1. [Patient CSV → publishable classifier](#1-patient-csv--publishable-classifier) (8 skills)

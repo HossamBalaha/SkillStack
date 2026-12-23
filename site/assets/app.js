@@ -111,7 +111,7 @@
       console.error("Failed to load the site data:", err);
       var list = document.getElementById("skillList");
       if (list) {
-        list.innerHTML = '<p class="card">Failed to load the skill index. Please refresh the page, or browse the <a href="https://github.com/HossamBalaha/skillstack">repository index</a> instead.</p>';
+        list.innerHTML = '<p class="card">Failed to load the skill index. Please refresh the page, or browse the <a href="https://github.com/HossamBalaha/SkillStack">repository index</a> instead.</p>';
       }
     });
   }

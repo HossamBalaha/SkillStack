@@ -39,7 +39,9 @@ RequiredFiles = [
 ]
 
 # The canonical deployment origin every identifier must agree on.
-CanonicalOrigin = "https://hossambalaha.github.io/skillstack/"
+# GitHub Pages project-site paths are case-sensitive: the segment must match
+# the repository name (SkillStack) exactly, or the URL 404s.
+CanonicalOrigin = "https://hossambalaha.github.io/SkillStack/"
 
 # Pattern matching an attribute value in the HTML (src, href).
 AttrPattern = re.compile(r"(?:src|href)=\"([^\"#]+)\"")
@@ -123,9 +125,9 @@ def CheckSubpathSafety(siteDir: Path) -> None:
       continue
     text = p.read_text(encoding="utf-8")
     for target in AttrPattern.findall(text):
-      # A root-absolute reference (starts with / but not //) breaks under /skillstack/.
+      # A root-absolute reference (starts with / but not //) breaks under /SkillStack/.
       if (target.startswith("/") and not target.startswith("//")):
-        Check(False, f"{page} uses root-absolute reference '{target}' (breaks the /skillstack/ subpath)")
+        Check(False, f"{page} uses root-absolute reference '{target}' (breaks the /SkillStack/ subpath)")
 
 
 def CheckIndexFresh(root: Path) -> None:
