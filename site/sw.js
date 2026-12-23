@@ -5,7 +5,7 @@
 // The cache name: version-prefixed so every release gets a fresh cache namespace.
 const CACHE_NAME = "skillstack-site-v0.2.0";
 // The precache list: the real shell paths only (relative, subpath-safe).
-const PRECACHE_URLS = ["./", "./skills.html", "./how-tos.html", "./assets/styles.css", "./assets/app.js", "./assets/skills.json", "./assets/logo.svg", "./assets/favicon.ico", "./assets/favicon-32x32.png", "./assets/og-image.png", "./site.webmanifest"];
+const PRECACHE_URLS = ["./", "./skills.html", "./how-tos.html", "./assets/styles.css", "./assets/app.js", "./assets/skills.json", "./assets/logo.svg", "./assets/favicon.svg", "./assets/favicon.ico", "./assets/favicon-32x32.png", "./assets/og-image.png", "./site.webmanifest"];
 
 // Install: pre-cache the application shell (failed adds are skipped per-asset, not fatal).
 self.addEventListener("install", (event) => {

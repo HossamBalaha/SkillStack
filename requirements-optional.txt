@@ -9,7 +9,7 @@
 #                    (the Python package calls the Graphviz `dot` binary;
 #                     install that too: apt install graphviz / brew install graphviz)
 #   matplotlib       the docs figures                -> `python scripts/GenerateCharts.py`
-#   Pillow, qrcode   the favicon + QR suite          -> `python scripts/GenerateFavicons.py`
+#   Pillow           the favicon suite               -> `python scripts/GenerateFavicons.py`
 #
 # The devcontainer installs these automatically. The health dashboard
 # (SkillHealth.py) and every other gate deliberately need NONE of them.
@@ -21,4 +21,3 @@ streamlit>=1.30,<2
 graphviz>=0.20,<1
 matplotlib>=3.8,<4
 Pillow>=10.0,<12
-qrcode>=8.0,<9

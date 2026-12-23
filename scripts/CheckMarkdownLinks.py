@@ -8,6 +8,13 @@ file exists in the tree. External URLs are out of scope here (that is
 CheckLinks.py over the skills). Exits non-zero when any relative target
 is missing.
 
+A target that resolves only case-insensitively is reported as a CASE
+MISMATCH, not a generic broken link: case-only renames never land in git
+on case-insensitive systems (macOS, Windows), while Linux CI and the
+published site/docs are case-sensitive and 404 on them. Case-variant
+duplicate files among the scanned set are flagged as stale-tree
+artifacts for the same reason.
+
 CLI:
   python scripts/CheckMarkdownLinks.py
 """
@@ -67,7 +74,24 @@ def CheckFile(mdPath: Path, root: Path) -> list[str]:
     # Resolve relative to the Markdown file's directory.
     resolved = (mdPath.parent / pathPart).resolve()
     if (not resolved.exists()):
-      failures.append(f"{mdPath.relative_to(root)}: broken link '{target}'")
+      # A target that exists under a different case is not a missing file:
+      # it is a case-only rename that never landed in git. Linux CI and
+      # the published site/docs are case-sensitive and 404 on it, so say
+      # exactly that instead of a generic broken-link message.
+      caseVariant = None
+      if (resolved.parent.is_dir()):
+        for candidate in resolved.parent.iterdir():
+          if (candidate.is_file() and (candidate.name.lower() == resolved.name.lower())):
+            caseVariant = candidate
+            break
+      if (caseVariant is not None):
+        failures.append(
+            f"{mdPath.relative_to(root)}: case mismatch — link '{target}' but the tree holds "
+            f"'{caseVariant.name}'. Case-only renames need a two-step git mv on case-insensitive "
+            f"systems (or re-extract the release archive into a clean tree)."
+        )
+      else:
+        failures.append(f"{mdPath.relative_to(root)}: broken link '{target}'")
   return failures
 
 
@@ -91,9 +115,23 @@ def Main(argv: list[str] | None = None) -> int:
       continue
     scanned += 1
     failures.extend(CheckFile(mdPath, root))
+  # Flag case-variant duplicates among the scanned files: two files whose
+  # names differ only in case cannot coexist on a macOS/Windows checkout,
+  # so one of them is a stale tree artifact that Linux CI still sees.
+  byLower: dict[str, list[Path]] = {}
+  for mdPath in files:
+    if (mdPath.is_file()):
+      byLower.setdefault(mdPath.name.lower(), []).append(mdPath)
+  for _, paths in sorted(byLower.items()):
+    if (len(paths) > 1):
+      listing = ", ".join(str(p.relative_to(root)) for p in sorted(paths))
+      failures.append(
+          f"case-variant duplicate files — {listing} — remove the stale copy "
+          f"(a case-insensitive checkout hides it locally; Linux CI publishes both)."
+      )
   # Report the outcome.
   if (failures):
-    print(f"DOCS LINK CHECK: FAIL ({len(failures)} broken link(s) across {scanned} files)")
+    print(f"DOCS LINK CHECK: FAIL ({len(failures)} broken or case-mismatched link(s) across {scanned} files)")
     for failure in failures:
       print(f"  - {failure}")
     return 1

@@ -11,7 +11,7 @@ SkillStack is a composable library of **236 skills** across **14 independent the
   <a href="https://github.com/HossamBalaha/skillstack"><img alt="GitHub repo" src="https://img.shields.io/badge/GitHub-HossamBalaha%2Fskillstack-181717?logo=github"></a>
   <a href="https://github.com/HossamBalaha/skillstack/blob/main/CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/version-{{ skillstackVersion }}-blueviolet"></a>
   <a href="https://github.com/HossamBalaha/skillstack/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT_%C2%B7_CC_BY--NC_4.0-yellow"></a>
-  <a href="https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md"><img alt="Known issues" src="https://img.shields.io/badge/known_issues-18_documented-orange"></a>
+  <a href="https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md"><img alt="Known issues" src="https://img.shields.io/badge/known_issues-11_documented-orange"></a>
   <a href="https://www.buymeacoffee.com/hossammbalaha"><img alt="Buy Me A Coffee" src="https://img.shields.io/badge/Buy_Me_A_Coffee-say_thanks-FFDD00?logo=buy-me-a-coffee&logoColor=black"></a>
 </p>
 ```

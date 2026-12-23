@@ -31,7 +31,7 @@ RequiredFiles = [
   "index.html", "skills.html", "how-tos.html", "404.html", "robots.txt",
   "sitemap.xml", ".nojekyll", "site.webmanifest", "browserconfig.xml", "sw.js",
   "assets/styles.css", "assets/app.js", "assets/skills.json", "assets/site.json",
-  "assets/logo.svg", "assets/favicon.ico", "assets/og-image.png",
+  "assets/logo.svg", "assets/favicon.svg", "assets/favicon.ico", "assets/og-image.png",
   "assets/favicon-16x16.png", "assets/favicon-32x32.png", "assets/favicon-96x96.png",
   "assets/apple-touch-icon.png", "assets/android-chrome-192x192.png",
   "assets/android-chrome-512x512.png", "assets/mstile-150x150.png",

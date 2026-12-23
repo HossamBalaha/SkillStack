@@ -9,7 +9,7 @@ All notable changes to SkillStack are documented here. The format follows [Keep 
 - **GitHub Pages skill browser** (`site/`): a self-contained static site with instant client-side search across all 236 skills, theme/difficulty/tag filters, deep-linkable URL state, keyboard shortcuts (`/`, `Esc`), copyable skill paths, a how-to cookbook, and the author/featured-projects/citation sections — deployed automatically by the new Pages workflow.
 - **ReadTheDocs documentation system**: Sphinx + Furo + MyST configuration (`docs/conf.py`, `.readthedocs.yaml`, `docs/requirements.txt`) with Mermaid diagrams rendered as diagrams, TL;DR admonitions on every reference page, and the docs palette matched to the product theme.
 - **Generated documentation figures**: `scripts/GenerateCharts.py` renders script-counted charts (theme distribution, difficulty mix, permissions, top tags) into `docs/_static/` — every value is counted from the tree, never hand-typed.
-- **Favicon and Open Graph asset pipeline**: `scripts/GenerateFavicons.py` derives the full favicon suite (16/32/96/apple-touch/192/512/multi-res ICO), the Open Graph card, and the sponsor QR code from one source geometry.
+- **Favicon and Open Graph asset pipeline**: `scripts/GenerateFavicons.py` derives the full favicon suite (16/32/96/apple-touch/192/512/multi-res ICO) and the Open Graph card from one source geometry, and copies the author-supplied funding QR byte-exact.
 - **GitHub Actions suite**: `ci.yml` (lint, manifest freshness, smoke test, the 76-case trilingual maestro routing suite, governance check on a 3.10 + 3.12 matrix), `pages.yml` (validated Pages deploy with a site-bundle gate), `release.yml` (tag-gated release with the CITATION.cff version gate, a clean `skillstack-vX.Y.Z.zip` archive name, and a SHA-256 checksum sidecar), and `stale.yml` (60/14 triage with PRs marked but never auto-closed).
 - **Repository automation**: Dependabot configuration (`github-actions`, `pip`, `npm`), issue-intake templates (skill issue, skill request, docs errata), `SECURITY-INSIGHTS.yml` posture file, `CODEOWNERS`, and a pull-request template.
 - **Governance set**: `CHANGELOG.md` (this file), `KNOWN-ISSUES.md` (honest limits with reasons and workarounds), `DISCLAIMER.md`, `IP_NOTICE.md`, `ATTRIBUTION.md`, and `FEATURE-MATRIX.md`.
@@ -20,6 +20,7 @@ All notable changes to SkillStack are documented here. The format follows [Keep 
 - **Real `## References` sections on 16 skills** (from `ml-engineering/hyperparameter-tuner` to `data-engineering/data-quality-validator`): 14 verified arXiv IDs, 1 DOI, and canonical tool URLs — every entry verified live by the citation and URL gates.
 - **Five new LITE.md variants** (hyperparameter-tuner, chain-of-thought-prompter, publication-figure-maker, citation-style-converter, ai-text-humanizer) — 10 skills now ship condensed variants.
 - **A Windows entry point**: `make.bat` (the stock-Windows twin of the Makefile) and `scripts/PackRelease.py` (the portable `make zip` recipe — one archive, three platforms), plus `requirements-optional.txt` pinning the on-demand extras (streamlit, graphviz, matplotlib, favicon suite).
+- **A support surface on every artifact**: the README gained a Support-the-project section carrying the funding QR, the site landing shows the same QR inline, and the FUNDING link agrees everywhere — one author-supplied brand image (`docs/assets/support-qr.png`) that the favicon generator copies byte-exact into the site suite.
 
 ### Changed
 
@@ -33,6 +34,8 @@ All notable changes to SkillStack are documented here. The format follows [Keep 
 - **Generated reports are now checkable**: `CoverageReport.py` and `SkillHealth.py` gained `--check` (byte-identical regeneration, wired into `make ci-local`); `health.html` dropped its wall-clock footer, per-file mtime row, and its never-populated link-check row (nothing ever wrote that cache), and now renders through a single deterministic renderer.
 - **`CheckLinks.py` retries refused HEAD probes as GET** (400/401/403/405): the bot-filtered hosts that used to report as blocked now verify OK; only hosts refusing every probe remain blocked. `VerifyCitations.py`'s exit code now fails on any failed citation (its docstring always promised this; the code returned 0).
 - **The site announces new releases in-tab**: the service-worker registration listens for `updatefound`/`installed` and shows a dismissible Reload banner, so a long-lived tab never keeps serving the previous release silently; the landing page gained a no-JS fallback for the theme grid and its routing stat now reads 76.
+- **One mark everywhere**: the README header now carries the same stacked-bars S mark the Pages site uses, and the site's SVG tab icon points at the square mark (`site/assets/favicon.svg`) instead of the wordmark — the README header, the browser tab, the docs sidebar, the PWA icons, and the Open Graph card now read as one identity.
+- **The favicon suite no longer synthesizes the funding QR** with the `qrcode` package (the requirement is dropped from `requirements-optional.txt`): it copies the author-supplied master byte-exact, so the branded QR can never drift from the author's chosen design.
 
 ### Fixed
 
@@ -48,6 +51,8 @@ All notable changes to SkillStack are documented here. The format follows [Keep 
 - The authoring guide's checklist demanded "seven body sections" while the linter enforces six and no skill ships a References section — the guide now documents six required sections plus the optional References.
 - KNOWN-ISSUES.md was stale against the code: the smoke-test "SKIP" entry described behavior the harness had already replaced (it executes every fenced block in a disposable sandbox), the citation verifier promised strictness its exit code did not deliver, and seven documented limits (zero live citations, generated-report staleness, Windows-only make, unpinned optional deps, English-only routing hints, probe-refusing hosts, the stale service-worker tab) are now actually fixed — the inventory shrank from 18 to 11 entries, all still-genuine limits.
 - Every stale suite-size claim now reads 76 ("50 prompts" in the justfile comment; "60 cases" in the README, the scripts reference, the roadmap, and the site stat), and the Makefile/justfile `zip` recipes no longer require Unix `zip`/`sha256sum` binaries.
+- The docs link checker now separates true broken links from case mismatches — a case-only rename never lands in git on case-insensitive systems (macOS, Windows) while Linux CI and the published site/docs stay case-sensitive — and it flags case-variant duplicate files; each message names the exact file to rename or remove.
+- The known-issues badge and the feature matrix claimed 18 documented limits; the inventory holds 11 — both now read 11.
 
 ## [0.1.0] - 2026-11-02
 

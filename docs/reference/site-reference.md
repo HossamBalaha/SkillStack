@@ -22,8 +22,10 @@ Every page of the SkillStack project site — what it contains, how it is built,
 | `assets/site.json` | same | Any version bump (CI checks agreement with `CITATION.cff`) |
 | `sitemap.xml` | same | Every release |
 | `sw.js` | same | Every version bump (cache stamp) |
-| `assets/favicon-*.png`, `favicon.ico`, `og-image.png`, `support-qr.png` | `scripts/GenerateFavicons.py` | Logo or palette changes |
+| `assets/favicon-*.png`, `favicon.ico`, `og-image.png` | `scripts/GenerateFavicons.py` | Logo or palette changes |
+| `assets/support-qr.png` | `scripts/GenerateFavicons.py` — a verbatim copy of the author-supplied master `docs/assets/support-qr.png` | Any change to the funding QR image |
 | `assets/styles.css`, `assets/app.js` | hand-written (the only hand-maintained site files) | — |
+| `assets/logo.svg`, `assets/favicon.svg` | hand-written brand assets — the wordmark and the square mark (the README header, the tab icon, the docs sidebar, and the OG card all read from this one family) | — |
 ## The search engine
 
 ```{mermaid}

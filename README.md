@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🧱 SkillStack
+<img src="site/assets/android-chrome-512x512.png" alt="The SkillStack mark — four stacked bars forming an S on a deep-blue rounded square" width="128" height="128" />
+
+# SkillStack
 
 ### A composable skill library with a maestro orchestrator that routes any task to the correct skill.
 
@@ -1098,6 +1100,7 @@ Exports every skill to Anthropic's format (single `.md` per skill with `name` + 
 | `docs/assets/logo-dark.svg`    | Dark-mode logo variant                                |
 | `docs/assets/favicon.svg`      | 32×32 favicon                                         |
 | `docs/assets/overview.svg`     | 1200×400 overview infographic                         |
+| `docs/assets/support-qr.png`   | The author-supplied funding QR — the master copied byte-exact into the site suite by the favicon generator |
 
 ## 🪶 Lite Versions & Translations
 
@@ -1449,6 +1452,20 @@ third-party skill content is reproduced verbatim. Use under your own project's l
 Read the [LICENSE](LICENSE) file for details. If you believe any content in this repository infringes your copyright,
 please open an issue with the specific file path and the alleged source, and it will be reviewed and addressed promptly.
 
+## ☕ Support the project
+
+SkillStack is free for personal, academic, and other non-commercial use — the skill content is CC BY-NC 4.0 and the tooling is MIT ([LICENSE](LICENSE)). Sponsorship is voluntary, never paywalled, and never gates access to skills, scripts, or the maestro; [FUNDING.yml](FUNDING.yml) lists every way to say thanks.
+
+If SkillStack saved you time, you can say thanks with a coffee: [☕ buymeacoffee.com/hossammbalaha](https://www.buymeacoffee.com/hossammbalaha) — entirely optional, never required.
+
+<div align="center">
+
+<a href="https://www.buymeacoffee.com/hossammbalaha" title="Support the project — scan with a phone camera or click">
+  <img src="site/assets/support-qr.png" alt="The SkillStack support QR — scan it with a phone camera to open the author's Buy Me a Coffee page" width="140" height="140"/>
+</a>
+
+</div>
+
 ## ⚠️ Disclaimers
 
 <details>
@@ -1597,6 +1614,8 @@ run such a skill:
 <div align="center">
 
 **SkillStack** — *Drop themes. Chain skills. Ship work.*
+
+⭐ If SkillStack helps you, please star the repo — it helps others find it.
 
 Built with rigor by **Hossam Magdy Balaha** · Skills CC BY-NC 4.0 · Tooling MIT · 2026
 

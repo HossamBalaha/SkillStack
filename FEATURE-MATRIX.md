@@ -77,7 +77,7 @@
 | --- | --- |
 | `README.md` | The master index and front door |
 | `CHANGELOG.md` | Keep-a-Changelog release history |
-| `KNOWN-ISSUES.md` | Honest limits with reasons and workarounds (18 documented) |
+| `KNOWN-ISSUES.md` | Honest limits with reasons and workarounds (11 documented) |
 | `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` | Contribution process and conduct |
 | `SECURITY.md` / `docs/threat-model.md` | Security policy and model |
 | `LICENSE` / `NOTICE` / `IP_NOTICE.md` / `ATTRIBUTION.md` | Dual license, attribution, IP protection, credits |

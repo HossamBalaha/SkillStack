@@ -27,7 +27,7 @@ Every helper script under `scripts/` — what it does, its command line, and whe
 | `SkillBrowser.py` | The optional Streamlit browser (needs `pip install streamlit`). | `streamlit run scripts/SkillBrowser.py` | — |
 | `GenerateSiteIndex.py` | Generates the site search index, metadata, sitemap, and service worker — deterministic, version-stamped. | `GenerateSiteIndex.py` · `--check` | CI + Pages (`--check`) |
 | `GenerateCharts.py` | Renders the script-counted docs figures into `docs/_static/`. | `GenerateCharts.py` | — |
-| `GenerateFavicons.py` | Derives the favicon suite, OG card, and sponsor QR from the logo geometry. | `GenerateFavicons.py [--output site/assets]` | — |
+| `GenerateFavicons.py` | Derives the favicon suite and OG card from the logo geometry; copies the author-supplied funding QR (`docs/assets/support-qr.png`) byte-exact. | `GenerateFavicons.py [--output site/assets]` | — |
 | `CheckSite.py` | Site bundle gate: entrypoints, asset resolution, subpath safety, fresh index, identifier quintet. | `CheckSite.py` | CI + Pages |
 | `_SkillLib.py` | The shared library: frontmatter parsing, skill walking, URL/DOI/arXiv extraction. (Imported, not run.) | — | — |
 ## The gate flow

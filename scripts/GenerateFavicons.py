@@ -11,12 +11,15 @@ site and docs need:
     android-chrome-512x512.png
     favicon.ico              (multi-resolution 16+32+48, largest frame first)
     mstile-150x150.png       og-image.png (1200x630)
-    support-qr.png           (the funding page QR code)
+    support-qr.png           (the author-supplied funding QR, copied verbatim)
 
 The suite is generated, never hand-collected: hand-collected suites
 drift. The ICO writer receives the LARGEST frame as the base image so
 Pillow keeps every requested size (a 16 px base silently ships a
-single-frame ICO).
+single-frame ICO). The funding QR is the one brand image that is chosen,
+not drawn: the master lives at docs/assets/support-qr.png and the suite
+copies it byte-exact — a missing master fails loudly, never a silent
+resynthesis.
 
 CLI:
   python scripts/GenerateFavicons.py
@@ -59,9 +62,6 @@ PngSizes = [
 
 # The multi-resolution sizes packed into favicon.ico (largest first for the base frame).
 IcoSizes = [(48, 48), (32, 32), (16, 16)]
-
-# The funding URL encoded into the sponsor QR code.
-FundingUrl = "https://www.buymeacoffee.com/hossammbalaha"
 
 
 def DrawMark(size: int, padded: bool = False) -> Image.Image:
@@ -170,28 +170,6 @@ def LoadFont(size: int, bold: bool = True):
   return ImageFont.load_default()
 
 
-def GenerateQr(url: str, boxSize: int = 10) -> Image.Image:
-  """
-  Render the funding URL as a QR code image.
-
-  Args:
-    url (str): The URL to encode.
-    boxSize (int): Pixels per QR module.
-
-  Returns:
-    Image.Image: The QR code as an RGBA image.
-  """
-  # Import lazily so the favicon suite still generates without qrcode.
-  import qrcode
-  # Build the QR with quiet-zone defaults.
-  qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=boxSize, border=2)
-  qr.add_data(url)
-  qr.make(fit=True)
-  # Render to a PIL image and recolor to the brand palette.
-  qrImage = qr.make_image(fill_color=(15, 23, 42), back_color=(255, 255, 255)).convert("RGBA")
-  return qrImage
-
-
 def Main(argv: list[str] | None = None) -> int:
   """
   Entry point for the web asset generator.
@@ -226,12 +204,16 @@ def Main(argv: list[str] | None = None) -> int:
     print(f"warning: favicon.ico carries only {icoEntryCount} frames")
   # Generate the Open Graph card.
   DrawOgImage("SkillStack", "A composable skill library with a maestro", args.stats).convert("RGB").save(outputPath / "og-image.png")
-  # Generate the sponsor QR code.
-  try:
-    qrImage = GenerateQr(FundingUrl)
-    qrImage.save(outputPath / "support-qr.png")
-  except ImportError:
-    print("note: qrcode not installed — skipped support-qr.png (pip install qrcode)")
+  # Copy the author-supplied funding QR verbatim. It is a brand image
+  # (the styled dots-and-medallion QR), not geometry: synthesizing it
+  # drifted from the author's chosen design, so the suite treats
+  # docs/assets/support-qr.png as the master and copies it byte-exact.
+  # A missing master fails loudly; it is never silently resynthesized.
+  qrSource = SkillsRoot() / "docs" / "assets" / "support-qr.png"
+  if (not qrSource.is_file()):
+    print(f"error: the funding QR master is missing — expected {qrSource.relative_to(SkillsRoot())}")
+    return 1
+  (outputPath / "support-qr.png").write_bytes(qrSource.read_bytes())
   # Report the generated suite.
   written = sorted(p.name for p in outputPath.glob("*.png")) + (["favicon.ico"] if ((outputPath / "favicon.ico").is_file()) else [])
   print(f"wrote {len(written)} assets to {outputPath}: {', '.join(written)}")
