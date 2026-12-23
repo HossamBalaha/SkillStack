@@ -16,4 +16,4 @@
 pyyaml>=6.0,<7
 requests>=2.32,<3
 rich>=13,<15
-click>=8.1,<9
+click>=8.5.1,<9
