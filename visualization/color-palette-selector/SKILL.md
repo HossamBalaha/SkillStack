@@ -110,3 +110,8 @@ def PlotSwatch(palette, outputPath):
   fig.savefig(outputPath, format="pdf")
   plt.close(fig)
 ```
+
+## References
+
+- Okabe & Ito (2008). *Color Universal Design (CUD): how to make figures and presentations accessible*. — https://jfly.uni-koeln.de/color/.
+- The Matplotlib documentation — https://matplotlib.org.

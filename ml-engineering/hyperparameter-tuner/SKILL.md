@@ -118,3 +118,8 @@ def RunTuning(SearchSpace, TrainFunction, N_trials, Seed, OutputPath):
     json.dump(bestParams, f, indent=2)
   return bestParams
 ```
+
+## References
+
+- Akiba et al. (2019). *Optuna: A Next-generation Hyperparameter Optimization Framework*. KDD — [arXiv:1907.10902](https://arxiv.org/abs/1907.10902).
+- Bergstra & Bengio (2012). *Random Search for Hyper-Parameter Optimization*. JMLR — https://jmlr.org/papers/v13/bergstra12a.html.

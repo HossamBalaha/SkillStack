@@ -111,3 +111,7 @@ Interpretation: Perplexity is in normal range, but burstiness is in the bottom
 1%. Uniform sentence length is the only red flag here. Do not conclude AI on
 burstiness alone — pair with lexical and citation tells before concluding.
 ```
+
+## References
+
+- Mitchell et al. (2023). *DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature*. ICML — [arXiv:2301.11305](https://arxiv.org/abs/2301.11305).

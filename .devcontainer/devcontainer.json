@@ -15,12 +15,8 @@
 
 {
   "name": "SkillStack",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": ".."
-  },
-  // Fallback image when no Dockerfile is provided: a stock Python 3.11
-  // image is sufficient for SkillStack's helper scripts.
+  // A stock Python 3.11 image is sufficient for SkillStack's helper
+  // scripts (no custom Dockerfile is needed).
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
   // Mount the repo into the container at /workspace.
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",

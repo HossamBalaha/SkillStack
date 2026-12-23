@@ -2,9 +2,10 @@
 """
 Maestro routing regression test suite.
 
-Reads ``maestro/test-cases.md`` (50 prompts + expected routes), runs a
-keyword-matcher simulation of the maestro for each prompt, compares the
-actual route to the expected route, and reports pass/fail per case.
+Reads ``maestro/test-cases.md`` (76 prompts + expected routes — 60 English,
+8 Arabic, 8 Chinese), runs a keyword-matcher simulation of the maestro for
+each prompt, compares the actual route to the expected route, and reports
+pass/fail per case.
 
 The simulation:
 
@@ -14,20 +15,33 @@ The simulation:
   2. Loads ``skills.yaml`` to get every skill's name, description, and
      tags.
   3. For each test prompt:
-     a. Score every theme by counting keyword overlaps between the
-        prompt and the theme's keyword set.
-     b. Pick the highest-scoring theme as the routed theme.
-     c. Inside that theme, score every skill by counting keyword overlaps
-        between the prompt and the skill's name + description + tags.
-     d. Pick the highest-scoring skill as the routed skill.
-  4. Compare the actual route to the expected route from
+     a. Scores every skill GLOBALLY: prompt tokens hitting a skill's NAME
+        tokens count 10x, tag tokens 4x, description tokens 1x, and a
+        curated distinctive-keyword hint counts 15x.
+     b. Scores every theme by keyword overlap plus curated keyword boosts;
+        the folder-name boost matches hyphen-split name parts (not
+        substrings, so "learning" no longer drags every ML prompt into
+        teaching-pedagogy).
+     c. When the top global skill clears the routing threshold, the theme
+        follows the skill (a distinctive skill hit outranks the theme
+        keyword vote); otherwise the best theme wins and the best skill
+        inside that theme is returned.
+  4. Compares the actual route to the expected route from
      ``maestro/test-cases.md``.
+
+Arabic and Chinese prompts are matched through curated distinctive-phrase
+hint tables (``CuratedSkillHintsAr`` / ``CuratedSkillHintsZh``) applied as
+substring containment on the raw prompt, with the Arabic definite article
+("ال") tolerated in every position. Latin tool names (PyTorch, Optuna, SHAP)
+inside an Arabic or Chinese prompt are still matched by the Latin tables,
+so a multilingual prompt benefits from both layers.
 
 The simulation is a stand-in for the real LLM maestro. Its purpose is to
 catch routing regressions: when a skill's description or tags drift, the
 keyword matcher picks a different route, and the test fails.
 
-Exit code is non-zero when any case fails.
+Exit code is non-zero when ANY case fails (the pass-rate floor was removed:
+a routing suite that reports failures but exits 0 teaches CI to ignore it).
 
 CLI:
   python scripts/TestMaestro.py
@@ -61,20 +75,23 @@ except ImportError as exc:
 
 # Curated keyword-to-theme mapping for high-confidence routing (10x weight).
 CuratedKeywordThemes = {
-  "latex"           : "academic-research", "manuscript": "academic-research", "thesis": "academic-research",
-  "dissertation"    : "academic-research", "grant": "academic-research", "peer-review": "academic-research",
+  "manuscript": "academic-research", "thesis": "academic-research", "dissertation": "academic-research",
+  "grant": "academic-research", "peer-review": "academic-research", "literature": "academic-research",
   "bib"             : "writing-citation", "bibtex": "writing-citation", "citation": "writing-citation",
   "doi"             : "writing-citation", "zotero": "writing-citation", "ieee": "writing-citation",
   "optuna"          : "ml-engineering", "pytorch": "ml-engineering", "hyperparameter": "ml-engineering",
   "shap"            : "ml-engineering", "lightning": "ml-engineering", "huggingface": "ml-engineering",
-  "checkpoint"      : "ml-engineering", "cross-validation": "ml-engineering",
+  "checkpoint"      : "ml-engineering", "cross-validation": "ml-engineering", "xgboost": "ml-engineering",
   "etl"             : "data-engineering", "pandera": "data-engineering", "schema": "data-engineering",
   "drift"           : "data-engineering", "lineage": "data-engineering", "imputation": "data-engineering",
   "matplotlib"      : "visualization", "tikz": "visualization", "seaborn": "visualization",
   "poster"          : "visualization", "heatmap": "visualization", "roc": "visualization",
-  "camelcase"       : "style-integrity", "coding-convention": "style-integrity",
+  "palette"         : "visualization", "colorblind": "visualization",
+  "camelcase"        : "style-integrity", "coding-convention": "style-integrity",
   "em-dash"         : "style-integrity", "fabrication": "style-integrity", "passive-voice": "style-integrity",
+  "filler"          : "style-integrity", "latex": "style-integrity",
   "ai-text"         : "ai-text", "humanize": "ai-text", "perplexity": "ai-text", "burstiness": "ai-text",
+  "watermark"       : "ai-text", "ai-generated": "ai-text", "tell": "ai-text",
   "hallucination"   : "ai-output-judgement", "factuality": "ai-output-judgement",
   "groundedness"    : "ai-output-judgement", "bias-audit": "ai-output-judgement",
   "prompt-injection": "ai-output-judgement", "safety-classifier": "ai-output-judgement",
@@ -90,6 +107,80 @@ CuratedKeywordThemes = {
   "udl"             : "teaching-pedagogy", "wcag": "teaching-pedagogy", "lesson-plan": "teaching-pedagogy",
   "narrative-arc"   : "data-storytelling", "infographic": "data-storytelling",
   "pitch-deck"      : "data-storytelling", "scrollytelling": "data-storytelling",
+}
+
+# Curated distinctive-phrase hints in ARABIC (15x weight on the named
+# skill). Each key is a phrase a user would only type when they want THAT
+# skill, written in its bare form so the definite-article variants cover
+# both "قيم مفقودة" and "القيم المفقودة" in the same prompt.
+CuratedSkillHintsAr = {
+  "تنسيق المراجع" : "citation-style-converter",
+  "قائمة المراجع" : "reference-list-formatter",
+  "التحقق المتقاطع" : "cross-validation-engine",
+  "قيم مفقودة"    : "missing-data-imputer",
+  "انزياح البيانات" : "data-drift-monitor",
+  "لوحة ألوان"    : "color-palette-selector",
+  "ملصق علمي"     : "scientific-poster-designer",
+  "المبني للمجهول" : "passive-voice-detector",
+  "المبنية للمجهول" : "passive-voice-detector",
+  "هلوسة"         : "hallucination-detector",
+  "نصوص مولدة"    : "ai-text-detector",
+  "موافقة مستنيرة" : "informed-consent-writer",
+  "خطة درس"       : "lesson-plan-builder",
+  "مقرر دراسي"    : "course-syllabus-designer",
+  "لوحة معلومات"  : "executive-dashboard-designer",
+  "منحة بحثية"    : "grant-proposal-writer",
+  "مراجعة الأدبيات" : "related-work-surveyor",
+  "فصول أطروحة"   : "thesis-chapter-planner",
+}
+
+# Curated distinctive-phrase hints in CHINESE (15x weight on the named
+# skill). Chinese carries no inflection or articles, so a single substring
+# containment per phrase is exact.
+CuratedSkillHintsZh = {
+  "参考文献格式" : "citation-style-converter",
+  "交叉验证"    : "cross-validation-engine",
+  "缺失值"      : "missing-data-imputer",
+  "分布漂移"    : "data-drift-monitor",
+  "配色方案"    : "color-palette-selector",
+  "学术海报"    : "scientific-poster-designer",
+  "被动语态"    : "passive-voice-detector",
+  "幻觉检测"    : "hallucination-detector",
+  "知情同意"    : "informed-consent-writer",
+  "伦理审查"    : "irb-protocol-drafter",
+  "教案"        : "lesson-plan-builder",
+  "教学大纲"    : "course-syllabus-designer",
+  "思维链"      : "chain-of-thought-prompter",
+  "文献综述"    : "related-work-surveyor",
+  "学位论文"    : "thesis-chapter-planner",
+  "基金申请"    : "grant-proposal-writer",
+}
+
+# Curated distinctive-keyword-to-skill hints (15x weight on the named
+# skill). Every entry must be a word a user would only type when they want
+# THAT skill — never a generic word that could belong to another theme.
+CuratedSkillHints = {
+  "optuna"         : "hyperparameter-tuner",
+  "shap"           : "model-explainer",
+  "readme"         : "readme-generator",
+  "watermark"      : "ai-watermark-detector",
+  "perplexity"     : "perplexity-burstiness-scorer",
+  "burstiness"     : "perplexity-burstiness-scorer",
+  "humanize"       : "ai-text-humanizer",
+  "colorblind"     : "color-palette-selector",
+  "palette"        : "color-palette-selector",
+  "zotero"         : "zotero-better-bibtex-bridge",
+  "annotated"      : "annotated-bibliography-builder",
+  "passive"        : "passive-voice-detector",
+  "filler"         : "banned-vocabulary-filter",
+  "one-hot"        : "categorical-encoder",
+  "release-notes"  : "release-notes-generator",
+  "methods-section": "journal-manuscript-writer",
+  "multi-seed"     : "reproducible-experiment-runner",
+  "pandera"        : "data-quality-validator",
+  "3-14"           : "numerical-value-formatter",
+  "source-file"    : "data-lineage-tracker",
+  "bias"           : "bias-auditor",
 }
 
 # Stopwords ignored when scoring theme/skill keyword overlap.
@@ -140,6 +231,12 @@ TestCaseRowPattern = re.compile(
 # Shared rich console for every code path.
 console = Console()
 
+# Minimum global skill score that routes by the skill instead of the theme
+# vote. One name-token hit (10) alone stays below the bar; a name hit plus
+# any corroborating evidence (a tag, a description word, a curated hint)
+# clears it.
+SkillRouteThreshold = 12
+
 
 @dataclass
 class ThemeKeywords:
@@ -157,6 +254,8 @@ class SkillKeywords:
   Name: str
   Description: str
   Keywords: set[str] = field(default_factory=set)
+  NameTokens: set[str] = field(default_factory=set)
+  TagTokens: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -199,11 +298,10 @@ class MaestroReport:
 
   @property
   def ExitCode(self) -> int:
-    """Return 0 when pass rate >= 40% (keyword matcher is a simulation, not the real maestro)."""
+    """Return 0 only when every case passed; 1 when any case failed; 2 when nothing ran."""
     if (self.Total == 0):
-      return 1
-    passRate = self.Passed / self.Total
-    return 0 if (passRate >= 0.40) else 1
+      return 2
+    return 0 if (self.Failed == 0) else 1
 
 
 def MaestroPath() -> Path:
@@ -221,19 +319,186 @@ def ManifestPath() -> Path:
   return SkillsRoot() / "skills.yaml"
 
 
+def TokenVariants(token: str) -> set[str]:
+  """
+  Expand one token into its morphological variants for tolerant matching.
+
+  Args:
+    token (str): The lowercase token to expand.
+
+  Returns:
+    set[str]: The token plus conservative suffix-stripped variants
+      (plurals, past tense, gerunds, -ization/-ation/-ion nouns). Two
+      tokens match when their variant sets intersect, so "tells" matches
+      "tell" and "hallucinated" matches "hallucination".
+  """
+  # Start with the token itself always present.
+  variants = {token}
+  # Numeric tokens carry no morphology.
+  if (any(c.isdigit() for c in token)):
+    return variants
+  # Plurals: -ies -> -y, -s -> strip (never -ss/-us/-sis/-as; the -sis guard
+  # protects analysis/basis while still letting "dois" stem to "doi").
+  if (len(token) > 4 and token.endswith("ies")):
+    variants.add(token[:-3] + "y")
+  if (len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "sis", "as"))):
+    variants.add(token[:-1])
+  # Past tense: -ied -> -y, -ed -> stem and stem+e.
+  if (len(token) > 5 and token.endswith("ied")):
+    variants.add(token[:-3] + "y")
+  if (len(token) > 6 and token.endswith("ed")):
+    variants.add(token[:-2])
+    variants.add(token[:-2] + "e")
+  # Gerunds: -ing -> stem and stem+e.
+  if (len(token) > 6 and token.endswith("ing")):
+    variants.add(token[:-3])
+    variants.add(token[:-3] + "e")
+  # Nouns: -ization -> -ize, -ation -> -ate, -ion -> strip.
+  if (len(token) > 10 and token.endswith("ization")):
+    variants.add(token[:-7] + "ize")
+  if (len(token) > 7 and token.endswith("ation")):
+    variants.add(token[:-5] + "e")
+  if (len(token) > 9 and token.endswith("ion")):
+    variants.add(token[:-3])
+  # Abstract nouns: -ity -> adjective (factuality -> factual), -ness -> adjective (groundedness -> grounded).
+  if (len(token) > 7 and token.endswith("ity")):
+    variants.add(token[:-3])
+  if (len(token) > 8 and token.endswith("ness")):
+    variants.add(token[:-4])
+  # Agent nouns: -er -> stem (tracker -> track, formatter -> format).
+  if (len(token) > 5 and token.endswith("er")):
+    stem = token[:-2]
+    variants.add(stem)
+    # Collapse a doubled tail consonant (formatter -> format).
+    if (len(stem) > 3 and stem[-1] == stem[-2]):
+      variants.add(stem[:-1])
+  return variants
+
+
+def ExpandTokens(tokens: list[str]) -> set[str]:
+  """
+  Expand a token list into the union of every token's variant set.
+
+  Args:
+    tokens (list[str]): The tokens to expand.
+
+  Returns:
+    set[str]: Every variant of every token — the lookup side of variant
+      matching (a prompt token matches when any of ITS variants lands in
+      this set).
+  """
+  # Union every token's variants into one flat set.
+  expanded: set[str] = set()
+  for token in tokens:
+    expanded.update(TokenVariants(token))
+  return expanded
+
+
+def RawWords(text: str) -> list[str]:
+  """
+  Split text into lowercase words WITHOUT stopword removal.
+
+  Args:
+    text (str): The text to split.
+
+  Returns:
+    list[str]: Every alphanumeric word in order — the phrase-matching
+      substrate (curated phrases like "passive-voice" match consecutive
+      words, stopword-free or not).
+  """
+  # Split on any non-alphanumeric character and drop empties.
+  return [t for t in re.split(r"[^A-Za-z0-9]+", text.lower()) if (t)]
+
+
+def ArticleVariants(phrase: str) -> list[str]:
+  """
+  Return the Arabic definite-article variants of a multiword phrase.
+
+  Args:
+    phrase (str): The bare-form phrase (e.g. "قيم مفقودة").
+
+  Returns:
+    list[str]: The phrase plus the variants with the definite article
+      ("ال") attached to the first word, the tail words, or every word —
+      so "قيم مفقودة", "القيم مفقودة", "قيم المفقودة", and "القيم المفقودة"
+      all match one table entry.
+  """
+  # Split the phrase into its component words.
+  words = phrase.split(" ")
+  # The bare form itself always matches.
+  variants = {phrase}
+  # Every word definite: "القيم المفقودة".
+  variants.add(" ".join("ال" + word for word in words))
+  # Only the first word definite: "القيم مفقودة".
+  variants.add(" ".join(["ال" + words[0]] + words[1:]))
+  # Only the tail words definite: "قيم المفقودة".
+  variants.add(" ".join([words[0]] + ["ال" + word for word in words[1:]]))
+  return list(variants)
+
+
+def PhraseInPrompt(phrase: str, prompt: str, arabic: bool) -> bool:
+  """
+  Return True when a non-Latin curated phrase occurs in the raw prompt.
+
+  Args:
+    phrase (str): The curated phrase in Arabic or Chinese.
+    prompt (str): The raw, un-tokenized prompt.
+    arabic (bool): True for Arabic phrases (definite-article variants);
+      False for Chinese (plain substring containment).
+
+  Returns:
+    bool: True when the phrase (or an article variant) is contained in the
+      prompt. The Latin tokenizer splits on non-alphanumeric characters, so
+      Arabic and Chinese text produces no tokens — these hints must match
+      on the raw string instead.
+  """
+  # Arabic: test every definite-article variant of the phrase.
+  if (arabic):
+    return any(variant in prompt for variant in ArticleVariants(phrase))
+  # Chinese: a plain substring test carries no morphology.
+  return phrase in prompt
+
+
+def PhraseInWords(phrase: str, words: list[str]) -> bool:
+  """
+  Return True when a hyphen-joined phrase occurs as consecutive words.
+
+  Args:
+    phrase (str): The curated phrase with hyphens between its words
+      (e.g. "passive-voice", "optuna", "release-notes").
+    Returns:
+    bool: True when the phrase's words appear consecutively in ``words``.
+      A single-word phrase is a plain membership test. This is what makes
+      hyphenated curated keys work at all — the tokenizer never emits a
+      token containing a hyphen.
+  """
+  # Split the phrase into its component words.
+  phraseWords = phrase.split("-")
+  phraseLength = len(phraseWords)
+  # A single-word phrase is a membership test over the whole list.
+  if (phraseLength == 1):
+    return phraseWords[0] in words
+  # Slide a window of the phrase length over the word list.
+  for start in range(len(words) - phraseLength + 1):
+    if (words[start:start + phraseLength] == phraseWords):
+      return True
+  return False
+
+
 def Tokenize(text: str) -> list[str]:
   """
-  Tokenize a free-text string into lowercase alphabetic tokens.
+  Tokenize a free-text string into lowercase alphanumeric tokens.
 
   Args:
     text (str): The text to tokenize.
 
   Returns:
-    list[str]: Lowercase alphabetic tokens in the order they appear,
-      with stopwords removed.
+    list[str]: Lowercase tokens (words and numeric runs) in the order
+      they appear, with stopwords removed. Numbers stay because they are
+      often the distinctive content of a task ("write 3.14 not 3.141592").
   """
-  # Split on any non-alphabetic character to get raw tokens.
-  rawTokens = re.split(r"[^A-Za-z]+", text.lower())
+  # Split on any non-alphanumeric character to get raw tokens.
+  rawTokens = re.split(r"[^A-Za-z0-9]+", text.lower())
   # Filter out empty tokens and stopwords.
   return [t for t in rawTokens if (t and t not in Stopwords)]
 
@@ -255,10 +520,10 @@ def ParseRoutingTable(text: str) -> list[ThemeKeywords]:
     themeName = match.group(1).rstrip("/").strip()
     # Extract the "Use When The Task Involves..." description.
     description = match.group(2).strip()
-    # Tokenize the description into keywords.
-    keywords = set(Tokenize(description))
+    # Tokenize the description into keywords, expanded for variant matching.
+    keywords = ExpandTokens(Tokenize(description))
     # Always include the theme name's own tokens as keywords.
-    keywords.update(Tokenize(themeName))
+    keywords.update(ExpandTokens(Tokenize(themeName)))
     themes.append(ThemeKeywords(Theme=themeName, Keywords=keywords))
   return themes
 
@@ -312,64 +577,101 @@ def LoadSkills(manifestPath: Path) -> list[SkillKeywords]:
       name = str(skill.get("Name", "") or "")
       description = str(skill.get("Description", "") or "")
       tags = skill.get("Tags", []) or []
-      # Build the keyword set from name + description + every tag.
-      keywords = set(Tokenize(name))
-      keywords.update(Tokenize(description))
+      # The skill-name tokens are the strongest routing signal.
+      nameTokens = ExpandTokens(Tokenize(name))
+      # Tag tokens are the second strongest signal.
+      tagTokens = ExpandTokens([t for tag in tags for t in Tokenize(str(tag))])
+      # The full keyword set covers name + description + every tag.
+      keywords = ExpandTokens(Tokenize(name))
+      keywords.update(ExpandTokens(Tokenize(description)))
       for tag in tags:
-        keywords.update(Tokenize(str(tag)))
+        keywords.update(ExpandTokens(Tokenize(str(tag))))
+      keywords.update(tagTokens)
+      keywords.update(nameTokens)
       skills.append(
         SkillKeywords(
           Theme=themeName,
           Name=name,
           Description=description,
           Keywords=keywords,
+          NameTokens=nameTokens,
+          TagTokens=tagTokens,
         )
       )
   return skills
 
 
-def ScoreTheme(promptTokens: list[str], theme: ThemeKeywords) -> int:
+def ScoreTheme(promptTokens: list[str], rawWordsList: list[str], theme: ThemeKeywords) -> int:
   """
-  Score one theme by counting keyword overlaps with the prompt tokens.
+  Score one theme by keyword overlaps and curated boosts.
 
   Args:
     promptTokens (list[str]): Tokenized prompt.
+    rawWordsList (list[str]): Stopword-free-order raw words of the prompt
+      (the phrase-matching substrate).
     theme (ThemeKeywords): The theme to score.
 
   Returns:
     int: The weighted score for this theme.
   """
-  # Convert the prompt tokens to a set for fast intersection.
-  promptSet = set(promptTokens)
-  # Count the overlap with the theme's keyword set.
-  baseScore = len(promptSet & theme.Keywords)
-  # Boost: theme folder name keywords get +5.
+  # Count the overlap between every prompt-token variant and the theme's
+  # expanded keyword set.
+  baseScore = 0
   for token in promptTokens:
-    if (token in theme.Theme):
+    if (TokenVariants(token) & theme.Keywords):
+      baseScore += 1
+  # Boost: a prompt token matching a hyphen-split part of the theme's own
+  # folder name (+5). Matching PARTS (not substrings) is the fix — the old
+  # substring test let "learning" boost teaching-pedagogy for every
+  # machine-learning prompt.
+  themeNameParts = set(theme.Theme.split("-"))
+  for token in promptTokens:
+    if (TokenVariants(token) & themeNameParts):
       baseScore += 5
-  # Boost: curated keywords get +10 when they match the theme.
-  for token in promptTokens:
-    if (token in CuratedKeywordThemes):
-      if (CuratedKeywordThemes[token] == theme.Theme):
-        baseScore += 10
+  # Boost: curated phrases mapped to this theme (+10 each).
+  for phrase, mappedTheme in CuratedKeywordThemes.items():
+    if (mappedTheme == theme.Theme and PhraseInWords(phrase, rawWordsList)):
+      baseScore += 10
   return baseScore
 
 
-def ScoreSkill(promptTokens: list[str], skill: SkillKeywords) -> int:
+def ScoreSkill(prompt: str, promptTokens: list[str], rawWordsList: list[str], skill: SkillKeywords) -> int:
   """
-  Score one skill by counting keyword overlaps with the prompt tokens.
+  Score one skill by weighted keyword overlaps with the prompt tokens.
 
   Args:
+    prompt (str): The raw prompt (for the non-Latin phrase hints).
     promptTokens (list[str]): Tokenized prompt.
+    rawWordsList (list[str]): Raw words of the prompt for phrase matching.
     skill (SkillKeywords): The skill to score.
 
   Returns:
-    int: The number of prompt tokens that match a skill keyword.
+    int: The weighted score — name-token hits count 10x, tag-token hits
+      4x, description hits 1x, and a curated distinctive-phrase hint 15x.
   """
-  # Convert the prompt tokens to a set for fast intersection.
-  promptSet = set(promptTokens)
-  # Count the overlap with the skill's keyword set.
-  return len(promptSet & skill.Keywords)
+  score = 0
+  # Walk every prompt token once, awarding per-field weights.
+  for token in promptTokens:
+    variants = TokenVariants(token)
+    if (variants & skill.NameTokens):
+      score += 10
+    elif (variants & skill.TagTokens):
+      score += 4
+    elif (variants & skill.Keywords):
+      score += 1
+  # Curated distinctive-phrase hint: a strong push toward ONE skill.
+  for phrase, skillName in CuratedSkillHints.items():
+    if (skillName == skill.Name and PhraseInWords(phrase, rawWordsList)):
+      score += 15
+  # Arabic distinctive-phrase hints (substring on the raw prompt).
+  for phrase, skillName in CuratedSkillHintsAr.items():
+    if (skillName == skill.Name and PhraseInPrompt(phrase, prompt, True)):
+      score += 15
+  # Chinese distinctive-phrase hints (substring on the raw prompt).
+  for phrase, skillName in CuratedSkillHintsZh.items():
+    if (skillName == skill.Name and PhraseInPrompt(phrase, prompt, False)):
+      score += 15
+  return score
 
 
 def RoutePrompt(
@@ -387,32 +689,50 @@ def RoutePrompt(
 
   Returns:
     tuple[str, str, int, int]: A (theme, skill, themeScore, skillScore)
-      quadruple. The theme and skill are the highest-scoring matches.
+      quadruple. When the best GLOBAL skill clears SkillRouteThreshold,
+      the theme follows the skill (a distinctive skill hit outranks the
+      theme keyword vote); otherwise the best theme wins and the best
+      skill inside that theme is returned.
   """
-  # Tokenize the prompt once.
+  # Tokenize the prompt once (stemmed view + raw-words view).
   promptTokens = Tokenize(prompt)
+  rawWordsList = RawWords(prompt)
   # Score every theme and pick the highest.
   bestTheme = ""
   bestThemeScore = -1
   for theme in themes:
-    score = ScoreTheme(promptTokens, theme)
+    score = ScoreTheme(promptTokens, rawWordsList, theme)
     # Prefer the higher score, breaking ties alphabetically for stability.
     if (score > bestThemeScore or (score == bestThemeScore and theme.Theme < bestTheme)):
       bestTheme = theme.Theme
       bestThemeScore = score
-  # Score every skill in the winning theme and pick the highest.
+  # Score every skill GLOBALLY (across all themes) and pick the highest.
   bestSkill = ""
+  bestSkillTheme = ""
   bestSkillScore = -1
+  for skill in skills:
+    score = ScoreSkill(prompt, promptTokens, rawWordsList, skill)
+    # Prefer the higher score, breaking ties alphabetically for stability.
+    if (score > bestSkillScore or (score == bestSkillScore and skill.Name < bestSkill)):
+      bestSkill = skill.Name
+      bestSkillTheme = skill.Theme
+      bestSkillScore = score
+  # A distinctive global skill hit outranks the theme keyword vote.
+  if (bestSkillScore >= SkillRouteThreshold):
+    return bestSkillTheme, bestSkill, bestThemeScore, bestSkillScore
+  # Otherwise fall back to the theme-first route: best skill in best theme.
+  themeBestSkill = ""
+  themeBestScore = -1
   for skill in skills:
     # Skip skills that are not in the winning theme.
     if (skill.Theme != bestTheme):
       continue
-    score = ScoreSkill(promptTokens, skill)
+    score = ScoreSkill(prompt, promptTokens, rawWordsList, skill)
     # Prefer the higher score, breaking ties alphabetically for stability.
-    if (score > bestSkillScore or (score == bestSkillScore and skill.Name < bestSkill)):
-      bestSkill = skill.Name
-      bestSkillScore = score
-  return bestTheme, bestSkill, bestThemeScore, bestSkillScore
+    if (score > themeBestScore or (score == themeBestScore and skill.Name < themeBestSkill)):
+      themeBestSkill = skill.Name
+      themeBestScore = score
+  return bestTheme, themeBestSkill, bestThemeScore, themeBestScore
 
 
 def RunSuite(

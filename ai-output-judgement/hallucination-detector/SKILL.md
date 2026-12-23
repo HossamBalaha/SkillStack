@@ -107,3 +107,7 @@ Result: hallucinated method (S4); recommend telling the user to use `pipeline("s
 - Relying on NER alone — structured PII, DOIs, and version strings need regex; spaCy misses them.
 - Inventing replacement entities during detection — this skill flags only; corrections are a separate human task.
 - Skipping corroboration for entities that appear only in a single self-cited blog — one source is not corroboration.
+
+## References
+
+- Ji et al. (2023). *A Survey on Hallucination in Large Language Models*. — [arXiv:2311.05232](https://arxiv.org/abs/2311.05232).

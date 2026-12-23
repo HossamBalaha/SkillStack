@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -154,6 +155,10 @@ def ExecuteBlock(source: str, timeout: int) -> BlockResult:
   """
   Execute one Python source block in a subprocess with a timeout.
 
+  The subprocess runs inside a throwaway temporary directory so illustrative
+  snippets that write files (a figure, a CSV) can never drop artifacts into
+  the repository — a past run left output_chart.svg at the repo root.
+
   Args:
     source (str): The Python source to execute.
     timeout (int): Per-block timeout in seconds.
@@ -161,27 +166,26 @@ def ExecuteBlock(source: str, timeout: int) -> BlockResult:
   Returns:
     BlockResult: The outcome of the execution.
   """
-  # Write the source to a temporary file so the subprocess can run it.
-  with tempfile.NamedTemporaryFile(
-    mode="w",
-    suffix=".py",
-    delete=False,
-    encoding="utf-8",
-  ) as handle:
-    handle.write(source)
-    tempPath = Path(handle.name)
+  # Create a throwaway working directory for both the script and any files
+  # the block writes; everything is removed when the block finishes.
+  workDir = tempfile.mkdtemp(prefix="skillstack-smoke-")
+  # Write the source to a temporary file inside the working directory.
+  tempPath = Path(workDir) / "Block.py"
+  tempPath.write_text(source, encoding="utf-8")
   # Construct the subprocess command using the current Python interpreter.
   command = [sys.executable, "-I", str(tempPath)]
-  # Run the subprocess and capture its output.
+  # Run the subprocess with its working directory set to the sandbox and
+  # capture its output.
   try:
     completed = subprocess.run(
       command,
       timeout=timeout,
       capture_output=True,
       text=True,
+      cwd=workDir,
     )
     # Build the result for a successful (possibly non-zero) execution.
-    return BlockResult(
+    result = BlockResult(
       Index=0,
       ExitCode=completed.returncode,
       Stdout=completed.stdout or "",
@@ -191,7 +195,7 @@ def ExecuteBlock(source: str, timeout: int) -> BlockResult:
     )
   except subprocess.TimeoutExpired as exc:
     # Build the result for a timed-out execution.
-    return BlockResult(
+    result = BlockResult(
       Index=0,
       ExitCode=-1,
       Stdout=(exc.stdout or "") if (isinstance(exc.stdout, str)) else "",
@@ -201,11 +205,10 @@ def ExecuteBlock(source: str, timeout: int) -> BlockResult:
       Error=TimeoutMarker,
     )
   finally:
-    # Always remove the temporary file, even on failure.
-    try:
-      tempPath.unlink(missing_ok=True)
-    except OSError:
-      pass
+    # Always remove the whole sandbox directory — the script AND any files
+    # the block wrote into its working directory.
+    shutil.rmtree(workDir, ignore_errors=True)
+  return result
 
 
 def SmokeTestSkill(doc: SkillDoc, timeout: int) -> SkillResult:

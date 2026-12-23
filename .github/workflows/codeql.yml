@@ -1,0 +1,53 @@
+# Static security analysis with CodeQL.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — every push to the default branch, every pull request, a
+#      weekly Sunday schedule, and manual runs.
+#   2. SCAN — CodeQL analyzes the repository's Python and JavaScript
+#      surfaces (the scripts/ toolchain and the MCP server) with the
+#      security-extended query set.
+#
+# WHY THE WEEKLY SCHEDULE MATTERS — the scheduled run re-scans the code
+# against query packs that did not exist when the code was pushed: a
+# vulnerability published Monday is found Sunday, not at the next push.
+# CodeQL reads the code; the dependency-review gate ( Dependabot ) reads
+# the manifests; neither covers the other.
+name: CodeQL
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  schedule:
+    - cron: "15 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  security-events: "write"
+  contents: "read"
+
+jobs:
+  analyze:
+    name: "Analyze (${{ matrix.language }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ "python", "javascript" ]
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Initialize CodeQL"
+        uses: github/codeql-action/init@v4
+        with:
+          languages: "${{ matrix.language }}"
+          queries: "security-extended"
+
+      - name: "Perform CodeQL analysis"
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"

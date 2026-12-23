@@ -1,0 +1,138 @@
+# SkillStack release pipeline.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — pushing a `v*` tag (for example v0.2.0), or a manual run
+#      (Actions → "Release" → Run workflow). Tags are expected to match the
+#      version in CITATION.cff — the release gate below verifies this, so
+#      the machine-readable citation, the archive the reader downloads, and
+#      the release page can never drift apart.
+#   2. GATES — the governance check and the manifest freshness check run
+#      against the tagged tree; a release cut from a broken tree stops here.
+#   3. BUILD — the repository tree (minus version-control, CI internals,
+#      caches, and generated scratch) is packaged as a ZIP named after the
+#      version — `skillstack-v0.2.0.zip`, no build timestamps — plus a
+#      SHA-256 checksum sidecar so readers can verify their download.
+#   4. PUBLISH — a GitHub Release is created with the archive and the
+#      checksum attached. Attaching never auto-publishes; the draft flips to
+#      published by this same step after the files upload.
+#
+# TAGGING A RELEASE (maintainer):
+#
+#   # 1. Bump version + date-released in CITATION.cff, add the CHANGELOG.md
+#   #    entry, run the generators (manifest, site data), and commit.
+#   # 2. Tag and push:
+#   git tag -a v0.2.0 -m "SkillStack release 0.2.0"
+#   git push origin v0.2.0
+#
+#   # The workflow rejects a tag whose version does not match CITATION.cff —
+#   # bump the file and re-tag instead of forcing it.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: "write"
+
+jobs:
+  release:
+    name: "Gate, package & publish release"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Install the helper-script dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-scripts.txt
+
+      - name: "Check tag matches CITATION.cff version"
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+
+          cff = Path("CITATION.cff").read_text(encoding="utf-8")
+          match = re.search(r'^version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?', cff, re.M)
+          if not match:
+              print("::error::CITATION.cff has no parseable version field"); sys.exit(1)
+          cffVersion = match.group(1)
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+
+          print(f"CITATION.cff version: {cffVersion}")
+          print(f"Release tag:         {tag}")
+          if (cffVersion != tag):
+              print(f"::error::Tag v{tag} does not match CITATION.cff version {cffVersion}. "
+                    "Bump CITATION.cff (and CHANGELOG.md) and re-tag.")
+              sys.exit(1)
+          print("Tag and citation file agree.")
+          PY
+
+      - name: "Run the repository governance check"
+        run: python scripts/CheckRepo.py
+
+      - name: "Check the manifest is fresh"
+        run: python scripts/GenerateManifest.py --check
+
+      - name: "Check the generated site data is fresh"
+        run: python scripts/GenerateSiteIndex.py --check
+
+      - name: "Package the release archive"
+        run: |
+          # The archive name carries the version only — no build timestamps:
+          # a timestamped artifact name is unsearchable and collides in mirrors.
+          NAME="skillstack-${GITHUB_REF_NAME#v}"
+          zip -r "${NAME}.zip" . \
+            -x ".git/*" ".github/*" "__pycache__/*" "*.pyc" \
+               "mcp-server/node_modules/*" "docs/_build/*" \
+               ".cache/*" "export/*" ".audit-log.jsonl" "*.zip" "SHA256SUMS.txt"
+          sha256sum "${NAME}.zip" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: "Create the GitHub release"
+        uses: softprops/action-gh-release@v3
+        with:
+          name: "SkillStack ${{ github.ref_name }}"
+          body: |
+            Official release archive for **SkillStack — the composable skill
+            library with a maestro orchestrator**.
+
+            **What is in the archive** — the 236-skill library across 14
+            themes, the trilingual maestro, the scripts toolchain, the MCP
+            server, the docs set, and the static site sources. No install
+            step: point your agent at `maestro/SKILL.md`.
+
+            **Changes in this release** — see
+            [`CHANGELOG.md`](https://github.com/HossamBalaha/skillstack/blob/main/CHANGELOG.md)
+            for the annotated history and
+            [`KNOWN-ISSUES.md`](https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md)
+            for the documented limits.
+
+            **Verify your download** — check the archive against the
+            attached `SHA256SUMS.txt`
+            (`sha256sum -c SHA256SUMS.txt` on Linux/macOS).
+
+            **License** — the skill content is CC BY-NC 4.0 (personal and
+            academic use with attribution); the tooling is MIT. Commercial
+            use of the skills needs written permission — see
+            [`IP_NOTICE.md`](https://github.com/HossamBalaha/skillstack/blob/main/IP_NOTICE.md).
+
+            **Citation** — the machine-readable entry is in
+            [`CITATION.cff`](https://github.com/HossamBalaha/skillstack/blob/main/CITATION.cff);
+            GitHub's "Cite this repository" dialog renders it.
+          files: |
+            skillstack-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true

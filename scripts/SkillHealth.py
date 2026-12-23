@@ -7,24 +7,29 @@ Produces docs/health.html with a per-skill card showing:
   * name, theme, line count
   * has-examples (yes/no)
   * has-references (yes/no)
-  * link-check status (when a cached report is available)
-  * last-modified timestamp
+
+The report is DETERMINISTIC: no wall-clock values and no per-file mtimes
+are embedded, so regenerating against an unchanged tree reproduces the
+file byte for byte. That is what makes ``--check`` possible: the shipped
+dashboard can be verified as fresh (byte-identical to what the generator
+would produce now) instead of drifting silently after hand edits.
 
 Styling is provided by embedded CSS; no external dependencies are required.
-Uses ``jinja2`` when available, otherwise falls back to string formatting.
+There is exactly ONE renderer (plain string formatting): a jinja2 path was
+removed so the output can never depend on which optional packages happen
+to be installed in the environment.
 
 CLI:
   python scripts/SkillHealth.py
+  python scripts/SkillHealth.py --check
 """
 
 from __future__ import annotations
 
 import argparse
 import html
-import json
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from rich.console import Console
 
@@ -35,14 +40,6 @@ from _SkillLib import (
   MinLineCount,
   SkillsRoot,
 )
-
-# Attempt to import jinja2; degrade gracefully when missing.
-try:
-  import jinja2
-
-  HasJinja2 = True
-except ImportError:
-  HasJinja2 = False
 
 
 @dataclass
@@ -55,28 +52,37 @@ class HealthCard:
   HasExamples: bool
   HasReferences: bool
   UnderMinLines: bool
-  LinkCheckStatus: str
-  LastModified: str
 
 
-def LoadLinkCheckStatus(rootPath: Path) -> dict[str, str]:
+def ReadFooterStamp(rootPath: Path) -> str:
   """
-  Load the cached link-check status from ``.cache/link-check.json`` when present.
+  Build the deterministic footer stamp from CITATION.cff.
 
   Args:
-    rootPath (Path): The skills repository root.
+    rootPath (Path): The repository root (holding CITATION.cff).
 
   Returns:
-    dict[str, str]: Mapping of skill name to status string ("ok" or "broken").
+    str: A note like "from the skillstack 0.2.0 tree (released 2026-12-23)".
+      Falls back to "from the live tree" when the citation file is absent
+      or unreadable. Never a wall-clock value — the dashboard must stay
+      byte-identical across regenerations of the same tree.
   """
-  cachePath = rootPath / ".cache" / "link-check.json"
-  # Return an empty mapping when the cache file does not exist.
-  if (not cachePath.is_file()):
-    return {}
+  # Read the citation file and pull the version and release date.
+  cffPath = rootPath / "CITATION.cff"
+  if (not cffPath.is_file()):
+    return "from the live tree"
   try:
-    return json.loads(cachePath.read_text(encoding="utf-8"))
-  except (OSError, json.JSONDecodeError):
-    return {}
+    import re
+    text = cffPath.read_text(encoding="utf-8")
+    version = re.search(r'^version:\s*"?([0-9][0-9.]*)"?', text, re.MULTILINE)
+    released = re.search(r'^date-released:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2})"?', text, re.MULTILINE)
+    if (version and released):
+      return f"from the skillstack {version.group(1)} tree (released {released.group(1)})"
+    if (version):
+      return f"from the skillstack {version.group(1)} tree"
+  except OSError:
+    pass
+  return "from the live tree"
 
 
 def BuildCards(rootPath: Path) -> list[HealthCard]:
@@ -89,15 +95,8 @@ def BuildCards(rootPath: Path) -> list[HealthCard]:
   Returns:
     list[HealthCard]: Cards sorted by theme then name.
   """
-  # Load any cached link-check status by skill name.
-  linkStatus = LoadLinkCheckStatus(rootPath)
   cards = []
   for doc in IterateSkills(rootPath):
-    # Compute the last-modified timestamp from the file's mtime.
-    mtime = doc.SkillPath.stat().st_mtime
-    lastModified = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
-    # Look up the cached link-check status, defaulting to "unknown".
-    status = linkStatus.get(doc.Name, "unknown")
     cards.append(HealthCard(
       Theme=doc.Theme,
       Name=doc.Name or doc.SkillPath.parent.name,
@@ -105,8 +104,6 @@ def BuildCards(rootPath: Path) -> list[HealthCard]:
       HasExamples=doc.HasExamples,
       HasReferences=doc.HasReferences,
       UnderMinLines=(doc.LineCount < MinLineCount),
-      LinkCheckStatus=status,
-      LastModified=lastModified,
     ))
   # Sort cards by theme then name for stable dashboard layout.
   cards.sort(key=lambda c: (c.Theme, c.Name))
@@ -178,43 +175,18 @@ header p {
   margin-left: 0.25rem;
 }
 .badge.ok { background: #c8f0d4; color: #1c6332; }
-.badge.broken { background: #ffd6d6; color: #8d1f1f; }
-.badge.unknown { background: #e4e7eb; color: #52606d; }
-.badge.yes { background: #c8f0d4; color: #1c6332; }
 .badge.no { background: #ffd6d6; color: #8d1f1f; }
 .badge.warn { background: #fff1c8; color: #6b4f00; }
 """
 
 
-def RenderWithJinja(cards: list[HealthCard], generatedAt: str) -> str:
+def RenderWithString(cards: list[HealthCard], footerNote: str) -> str:
   """
-  Render the dashboard HTML using jinja2.
+  Render the dashboard HTML (the single deterministic renderer).
 
   Args:
     cards (list[HealthCard]): Cards to render.
-    generatedAt (str): ISO timestamp for the generated-at footer.
-
-  Returns:
-    str: HTML document string.
-  """
-  # Build a jinja2 environment with a string template loader.
-  env = jinja2.Environment(autoescape=True, loader=jinja2.BaseLoader())
-  template = env.from_string(HTML_TEMPLATE)
-  # Group cards by theme for sectioned rendering.
-  byTheme: dict[str, list[HealthCard]] = {}
-  for card in cards:
-    byTheme.setdefault(card.Theme, []).append(card)
-  themes = sorted(byTheme.keys())
-  return template.render(Css=EmbeddedCss, GeneratedAt=generatedAt, Themes=themes, ByTheme=byTheme)
-
-
-def RenderWithString(cards: list[HealthCard], generatedAt: str) -> str:
-  """
-  Render the dashboard HTML using plain string formatting (fallback path).
-
-  Args:
-    cards (list[HealthCard]): Cards to render.
-    generatedAt (str): ISO timestamp for the generated-at footer.
+    footerNote (str): Deterministic stamp for the generated-from footer.
 
   Returns:
     str: HTML document string.
@@ -239,7 +211,7 @@ def RenderWithString(cards: list[HealthCard], generatedAt: str) -> str:
   parts.append("<body>")
   parts.append("<header>")
   parts.append("<h1>SkillStack Health Dashboard</h1>")
-  parts.append(f"<p>Generated {html.escape(generatedAt)} | {len(cards)} skills</p>")
+  parts.append(f"<p>Generated {html.escape(footerNote)} | {len(themes)} themes, {len(cards)} skills</p>")
   parts.append("</header>")
   # Render each theme as its own block of cards.
   for theme in themes:
@@ -269,13 +241,9 @@ def RenderCardHtml(card: HealthCard) -> str:
   examplesBadge = "yes" if (card.HasExamples) else "no"
   referencesBadge = "yes" if (card.HasReferences) else "no"
   lineBadge = "warn" if (card.UnderMinLines) else "ok"
-  # Normalize the link-check status into a known badge class.
-  statusClass = card.LinkCheckStatus if (card.LinkCheckStatus in ("ok", "broken")) else "unknown"
   # Escape all user-controlled text to prevent HTML injection.
   safeName = html.escape(card.Name)
   safeTheme = html.escape(card.Theme)
-  safeModified = html.escape(card.LastModified)
-  safeStatus = html.escape(card.LinkCheckStatus or "unknown")
   return (
     f"<div class=\"card\">"
     f"<h3>{safeName}</h3>"
@@ -283,65 +251,23 @@ def RenderCardHtml(card: HealthCard) -> str:
     f"<div class=\"row\"><span class=\"label\">Lines</span><span class=\"value\">{card.LineCount} <span class=\"badge {lineBadge}\">{('short' if card.UnderMinLines else 'ok')}</span></span></div>"
     f"<div class=\"row\"><span class=\"label\">Examples</span><span class=\"value\"><span class=\"badge {examplesBadge}\">{('yes' if card.HasExamples else 'no')}</span></span></div>"
     f"<div class=\"row\"><span class=\"label\">References</span><span class=\"value\"><span class=\"badge {referencesBadge}\">{('yes' if card.HasReferences else 'no')}</span></span></div>"
-    f"<div class=\"row\"><span class=\"label\">Link check</span><span class=\"value\"><span class=\"badge {statusClass}\">{safeStatus}</span></span></div>"
-    f"<div class=\"row\"><span class=\"label\">Modified</span><span class=\"value\">{safeModified}</span></div>"
     f"</div>"
   )
 
 
-# Jinja2 template used when jinja2 is available. The structure mirrors the
-# string-formatting fallback so both renderers produce equivalent HTML.
-HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillStack Health Dashboard</title>
-<style>{{ Css|safe }}</style>
-</head>
-<body>
-<header>
-<h1>SkillStack Health Dashboard</h1>
-<p>Generated {{ GeneratedAt }} | {{ Themes | length }} themes</p>
-</header>
-{% for theme in Themes %}
-<section class="theme-block">
-<h2>{{ theme }} ({{ ByTheme[theme] | length }} skills)</h2>
-<div class="cards">
-{% for card in ByTheme[theme] %}
-<div class="card">
-<h3>{{ card.Name }}</h3>
-<div class="row"><span class="label">Theme</span><span class="value">{{ card.Theme }}</span></div>
-<div class="row"><span class="label">Lines</span><span class="value">{{ card.LineCount }} <span class="badge {{ 'warn' if card.UnderMinLines else 'ok' }}">{{ 'short' if card.UnderMinLines else 'ok' }}</span></span></div>
-<div class="row"><span class="label">Examples</span><span class="value"><span class="badge {{ 'yes' if card.HasExamples else 'no' }}">{{ 'yes' if card.HasExamples else 'no' }}</span></span></div>
-<div class="row"><span class="label">References</span><span class="value"><span class="badge {{ 'yes' if card.HasReferences else 'no' }}">{{ 'yes' if card.HasReferences else 'no' }}</span></span></div>
-<div class="row"><span class="label">Link check</span><span class="value"><span class="badge {{ card.LinkCheckStatus if card.LinkCheckStatus in ('ok', 'broken') else 'unknown' }}">{{ card.LinkCheckStatus }}</span></span></div>
-<div class="row"><span class="label">Modified</span><span class="value">{{ card.LastModified }}</span></div>
-</div>
-{% endfor %}
-</div>
-</section>
-{% endfor %}
-</body>
-</html>
-"""
-
-
-def RenderHtml(cards: list[HealthCard], generatedAt: str) -> str:
+def RenderHtml(cards: list[HealthCard], footerNote: str) -> str:
   """
-  Render the dashboard HTML using jinja2 when available, else string formatting.
+  Render the dashboard HTML (single deterministic renderer).
 
   Args:
     cards (list[HealthCard]): Cards to render.
-    generatedAt (str): ISO timestamp for the generated-at footer.
+    footerNote (str): Deterministic stamp for the generated-from footer.
 
   Returns:
     str: HTML document string.
   """
-  # Pick the renderer based on jinja2 availability.
-  if (HasJinja2):
-    return RenderWithJinja(cards, generatedAt)
-  return RenderWithString(cards, generatedAt)
+  # The string renderer is the only path: one output, every environment.
+  return RenderWithString(cards, footerNote)
 
 
 def ParseArgs(argv: list[str] | None = None) -> argparse.Namespace:
@@ -359,6 +285,14 @@ def ParseArgs(argv: list[str] | None = None) -> argparse.Namespace:
     default=str(SkillsRoot() / "docs" / "health.html"),
     help="Destination HTML path (default: <root>/docs/health.html).",
   )
+  parser.add_argument(
+    "--check",
+    action="store_true",
+    help=(
+      "Compare the tree against the existing dashboard instead of writing: "
+      "exit 1 when the dashboard is stale or missing, 0 when fresh."
+    ),
+  )
   return parser.parse_args(argv)
 
 
@@ -370,7 +304,8 @@ def Main(argv: list[str] | None = None) -> int:
     argv (list[str] | None): Optional argv override for tests.
 
   Returns:
-    int: Process exit code; always zero on success.
+    int: Process exit code; zero on success (including a fresh --check),
+      one when --check finds a stale dashboard, two on a bad invocation.
   """
   args = ParseArgs(argv)
   rootPath = Path(args.root).resolve()
@@ -378,15 +313,25 @@ def Main(argv: list[str] | None = None) -> int:
   console = Console()
   # Build the per-skill cards from the parsed skills.
   cards = BuildCards(rootPath)
-  # Render the dashboard HTML.
-  generatedAt = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-  htmlText = RenderHtml(cards, generatedAt)
-  # Ensure the parent directory exists before opening the file.
+  # Build the deterministic footer stamp and render the dashboard HTML.
+  footerNote = ReadFooterStamp(rootPath)
+  htmlText = RenderHtml(cards, footerNote)
+  # Check mode: compare the rendered dashboard against the file on disk.
+  if (args.check):
+    if (not outputPath.is_file()):
+      console.print(f"[red]stale:[/red] {outputPath} does not exist (run SkillHealth.py)")
+      return 1
+    current = outputPath.read_text(encoding="utf-8")
+    if (current == htmlText):
+      console.print(f"[green]fresh:[/green] {outputPath} matches the tree ({len(cards)} skills)")
+      return 0
+    console.print(f"[red]stale:[/red] {outputPath} does not match the tree (run SkillHealth.py)")
+    return 1
+  # Write mode: render and write the dashboard to disk.
   EnsureDir(outputPath.parent)
   outputPath.write_text(htmlText, encoding="utf-8")
-  # Print a one-line summary using the active renderer name.
-  renderer = "jinja2" if (HasJinja2) else "string-format"
-  console.print(f"[green]wrote[/green] {outputPath} ({len(cards)} skills, renderer={renderer})")
+  # Print a one-line summary (the single renderer keeps the output stable).
+  console.print(f"[green]wrote[/green] {outputPath} ({len(cards)} skills)")
   return 0
 
 

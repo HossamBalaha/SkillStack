@@ -1,0 +1,128 @@
+# SkillStack continuous integration.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — every push to the default branch (main and master are both
+#      listed so a rename can never silently disable CI), every pull request,
+#      and any manual run (Actions → "CI" → Run workflow).
+#   2. GATES — the repository's own tooling, in the dependency order:
+#      syntax compile of every script, the skill linter (all 237 SKILL.md
+#      files), manifest freshness (skills.yaml vs the tree), the smoke test
+#      harness, the 60-case maestro routing suite, the governance check
+#      (files, versions, counts, banned strings), the docs link check, the
+#      site bundle check, and a Node syntax check of the MCP server.
+#   3. MATRIX — the gates run on Python 3.10 and 3.12 so a version-specific
+#      break is caught before release; every job is timeout-capped.
+#
+# The network-dependent gates (CheckLinks, VerifyCitations) are deliberately
+# NOT here: CI must stay deterministic and offline.
+name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: "read"
+
+jobs:
+  gates:
+    name: "Lint, manifest, smoke, routing, governance"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [ "3.10", "3.12" ]
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python ${{ matrix.python-version }}"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "${{ matrix.python-version }}"
+
+      - name: "Install the helper-script dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-scripts.txt
+
+      - name: "Compile-check every helper script"
+        run: python -m compileall -q scripts
+
+      - name: "Lint every SKILL.md"
+        run: python scripts/LintSkills.py
+
+      - name: "Check the manifest is fresh"
+        run: python scripts/GenerateManifest.py --check
+
+      - name: "Run the smoke test harness"
+        run: python scripts/SmokeTest.py
+
+      - name: "Run the maestro routing suite (60 cases)"
+        run: python scripts/TestMaestro.py
+
+      - name: "Run the repository governance check"
+        run: python scripts/CheckRepo.py
+
+      - name: "Check the documentation links"
+        run: python scripts/CheckMarkdownLinks.py
+
+  site:
+    name: "Site data and bundle"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Install the helper-script dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-scripts.txt
+
+      - name: "Check the generated site data is fresh"
+        run: python scripts/GenerateSiteIndex.py --check
+
+      - name: "Validate the site bundle"
+        run: python scripts/CheckSite.py
+
+  mcp:
+    name: "MCP server syntax"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Node"
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: "Syntax-check the MCP server"
+        run: node --check mcp-server/index.js
+
+      - name: "Install the MCP server dependencies"
+        working-directory: mcp-server
+        run: npm ci
+
+      - name: "Boot the MCP server and list tools"
+        working-directory: mcp-server
+        run: |
+          timeout 20 node -e "
+            import('./index.js').then(async () => {
+              // The server prints its tool list to stderr on startup and exits
+              // when the parent closes stdin; a clean import is the gate.
+              process.exit(0);
+            }).catch((error) => { console.error(error); process.exit(1); });
+          "

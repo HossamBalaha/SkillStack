@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill browser — search all 236 SkillStack skills</title>
+  <meta name="description" content="Search and filter every SkillStack skill: instant keyword search across names, descriptions, and tags, with theme, difficulty, and tag filters. Copy a skill path and load it into your agent.">
+  <meta name="author" content="Hossam Magdy Balaha">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.shields.io data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+  <link rel="canonical" href="https://hossambalaha.github.io/skillstack/skills.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillStack">
+  <meta property="og:title" content="Skill browser — search all 236 SkillStack skills">
+  <meta property="og:description" content="Instant search across every SkillStack skill with theme, difficulty, and tag filters.">
+  <meta property="og:url" content="https://hossambalaha.github.io/skillstack/skills.html">
+  <meta property="og:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skill browser — search all 236 SkillStack skills">
+  <meta name="twitter:description" content="Instant search across every SkillStack skill with theme, difficulty, and tag filters.">
+  <meta name="twitter:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <link rel="preconnect" href="https://plausible.io">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the color theme BEFORE first paint (no flash of wrong theme).
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("skillstack-theme");
+        if (saved === "dark" || saved === "light") { theme = saved; }
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { theme = "dark"; }
+      } catch (err) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+    // Frame-buster: this site may not be framed (clickjacking protection).
+    if (window.top !== window.self) { window.top.location = window.self.location; }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./" aria-label="SkillStack home">
+        <img src="assets/android-chrome-192x192.png" alt="" width="30" height="30"> Skill<span class="accent">Stack</span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a href="skills.html" aria-current="page">Skills</a>
+        <a href="how-tos.html">How-tos</a>
+        <a href="docs-quickstart.html">Quickstart</a>
+        <a href="https://hossambalaha.github.io/skillstack-docs/">Docs ↗</a>
+        <a href="https://github.com/HossamBalaha/skillstack">GitHub ↗</a>
+        <button type="button" id="themeToggle" aria-label="Switch theme">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="searchbar">
+      <div class="inner">
+        <div class="search-field">
+          <span class="icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="Search skills — try &quot;bootstrap CI&quot;, &quot;watermark&quot;, or &quot;rubric&quot;…" aria-label="Search skills by name, description, or tag" autocomplete="off" spellcheck="false">
+          <span class="kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filters">
+          <select id="diffSelect" class="chip" aria-label="Filter by difficulty">
+            <option value="">Any difficulty</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <select id="sortSelect" class="chip" aria-label="Sort results">
+            <option value="relevance">Sort: relevance</option>
+            <option value="name">Sort: name A→Z</option>
+            <option value="theme">Sort: theme</option>
+            <option value="difficulty">Sort: difficulty</option>
+            <option value="tokens">Sort: token cost</option>
+          </select>
+          <button type="button" class="chip" id="activeTag" style="display:none" aria-label="Clear the tag filter">tag ✕</button>
+          <button type="button" class="chip" id="clearFilters">✕ Reset</button>
+        </div>
+      </div>
+      <div class="inner" style="padding-top:0.55rem">
+        <div class="filter-row" id="themeChips" role="group" aria-label="Filter by theme">
+          <span class="skeleton-row w60" style="width:220px"></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="result-meta" id="resultMeta" role="status" aria-live="polite">Loading the skill index…</p>
+    <div class="skill-list" id="skillList" aria-label="Skill results">
+      <div class="skeleton-card" role="status" aria-label="Loading skills"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+      <div class="skeleton-card" role="presentation"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+      <div class="skeleton-card" role="presentation"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+      <div class="skeleton-card" role="presentation"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+      <div class="skeleton-card" role="presentation"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+      <div class="skeleton-card" role="presentation"><div class="skeleton-row w35"></div><div class="skeleton-row"></div><div class="skeleton-row w80"></div><div class="skeleton-row w60"></div></div>
+    </div>
+    <noscript>
+      <div class="card" style="margin-top:1rem">
+        <p><strong>The interactive search needs JavaScript.</strong> Without it you can still find any skill:</p>
+        <ul>
+          <li>Read the <a href="docs-quickstart.html">quickstart</a> and let the maestro route your task.</li>
+          <li>Browse the <a href="https://github.com/HossamBalaha/skillstack#-master-index--all-236-skills">master index on GitHub</a> — every skill grouped by theme.</li>
+          <li>From a checkout: <code>python scripts/Skill.py search "your query"</code></li>
+        </ul>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <h4>SkillStack</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="how-tos.html">How-tos</a></li>
+          <li><a href="docs-quickstart.html">Quickstart</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="https://hossambalaha.github.io/skillstack-docs/">ReadTheDocs</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md">Known issues</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tips</h4>
+        <ul>
+          <li>Press <code>/</code> to focus the search</li>
+          <li>Press <code>Esc</code> to clear it</li>
+          <li>Click a tag to filter by it</li>
+          <li>Every filter is shareable via the URL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner fineprint">
+      <span>SkillStack <span data-version-stamp>v0.2.0</span></span>
+      <span class="dot">·</span>
+      <span>© 2026 Hossam Magdy Balaha</span>
+      <span class="dot">·</span>
+      <span>Skills CC BY-NC 4.0 · Tooling MIT</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+  <script>
+    // Privacy-friendly analytics (Plausible): loaded only over http(s), never on file://.
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      (function () {
+        var script = document.createElement("script");
+        script.defer = true;
+        script.dataset.domain = "hossambalaha.github.io";
+        script.src = "https://plausible.io/js/script.js";
+        document.head.appendChild(script);
+      })();
+    }
+  </script>
+</body>
+</html>

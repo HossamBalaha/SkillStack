@@ -109,3 +109,7 @@ def CompileFewShotPrompt(Template, Exemplars, TestInput):
   # Join all blocks and return the compiled prompt.
   return "\n\n".join(Blocks) + "\n\n" + TestBlock
 ```
+
+## References
+
+- Brown et al. (2020). *Language Models are Few-Shot Learners*. NeurIPS — [arXiv:2005.14165](https://arxiv.org/abs/2005.14165).

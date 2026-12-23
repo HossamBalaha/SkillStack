@@ -1,0 +1,8 @@
+# The SkillStack documentation toolchain, pinned for reproducible builds.
+# The mermaid pin must stay >= 1.0 (2.1.1 verified warning-free with Sphinx
+# 9.1.1): the 0.9.x line imports ExtensionError from sphinx.util, which
+# Sphinx 9.0 removed — a 0.9.x pin fails the docs build at extension load.
+sphinx==9.1.1
+furo==2025.12.19
+myst-parser==5.2.0
+sphinxcontrib-mermaid==2.1.1

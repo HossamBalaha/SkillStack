@@ -69,8 +69,10 @@ class CitationReport:
 
   @property
   def ExitCode(self) -> int:
-    """Return 0 always when References are removed (no citations to verify)."""
-    return 0
+    """Return 1 when any citation failed, 2 when nothing was collected, else 0."""
+    if (self.Total == 0):
+      return 2
+    return 1 if (self.Failed > 0) else 0
 
 
 def IssueGet(url: str, timeout: int, retries: int) -> tuple[int, str]:

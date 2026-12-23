@@ -1,0 +1,49 @@
+/* SkillStack docs palette — the manual wears the product's theme.
+   Tokens mirror the site palette: deep blue #1e3a8a + orange #f97316. */
+
+:root {
+  --color-brand-primary: #1e3a8a;
+  --color-brand-content: #f97316;
+  --color-brand-visited: #16295f;
+}
+
+/* Brand the sidebar headers and links with the product blue. */
+.sidebar-brand-text {
+  font-weight: 700;
+}
+
+body {
+  --color-link: var(--color-brand-primary);
+  --color-link--visited: var(--color-brand-visited);
+}
+
+/* The admonition blocks carry the brand accent on their left border. */
+.admonition {
+  border-left: 3px solid var(--color-brand-primary);
+}
+
+.admonition.tip,
+.admonition.hint {
+  border-left-color: var(--color-brand-content);
+}
+
+/* Mermaid diagrams sit on a quiet card so they read as figures. */
+.mermaid {
+  background: #f8fafd;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+/* Tables get roomier cells for scanning. */
+table.docutils {
+  font-size: 0.92em;
+}
+
+/* Skill path inline code carries the brand tint. */
+code.literal {
+  background: rgba(30, 58, 138, 0.06);
+  border-radius: 4px;
+  padding: 0.08em 0.3em;
+}

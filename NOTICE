@@ -1,8 +1,18 @@
 SkillStack — NOTICE
 ====================
 
-Copyright (c) 2026 Hossam Magdy Balaha. Licensed under the MIT License
-(see `LICENSE`).
+Copyright (c) 2026 Hossam Magdy Balaha. Dual-licensed (see `LICENSE`):
+the skill content (every `SKILL.md` and its variants, including the
+maestro) under CC BY-NC 4.0; the code and tooling under the MIT License.
+
+Attribution Requirement For The Skill Content
+----------------------------------------------
+
+When you share or adapt any skill from this library, credit
+"Hossam Magdy Balaha — SkillStack", link the repository
+(https://github.com/HossamBalaha/skillstack), state the CC BY-NC 4.0
+license, and indicate what you changed. Commercial use of the skill
+content requires written permission — see `IP_NOTICE.md`.
 
 Originality & Provenance
 ------------------------
@@ -12,6 +22,9 @@ and any auxiliary `references/` files) was written from scratch by the
 author with the assistance of AI tools (large language models) and
 external web searches. No third-party skill content, prompt library
 text, or proprietary playbook material is reproduced verbatim.
+
+Derivative works of the skill content must carry this notice and the
+CC BY-NC 4.0 attribution (see `IP_NOTICE.md` §5).
 
 Some skills may resemble other public skill collections, style guides,
 or best-practice documents in topic, structure, or naming. This is

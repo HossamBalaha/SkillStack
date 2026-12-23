@@ -2,17 +2,19 @@ cff-version: 1.2.0
 message: "If you use SkillStack in your research, please cite it as below."
 title: "SkillStack"
 abstract: >-
-  SkillStack is a composable library of 168 skills, organized into 9
+  SkillStack is a composable library of 236 skills, organized into 14
   independent theme folders, that an LLM agent loads on demand to execute
-  research, ML, data, writing, and AI-safety tasks. A maestro orchestrator at
+  research, ML, data, writing, AI-safety, prompt-engineering, ethics,
+  DevOps, teaching, and data-storytelling tasks. A maestro orchestrator at
   the root classifies any incoming task and routes it to the correct theme and
   skill. Themes are non-numbered so any can be dropped, swapped, or renamed
-  without renumbering the others. MIT-licensed.
+  without renumbering the others. Code is MIT-licensed; the skill content is
+  licensed CC BY-NC 4.0.
 authors:
   - given-names: "Hossam Magdy"
     family-names: "Balaha"
     email: h3ossam@gmail.com
-    orcid: "https://orcid.org/0000-0003-0000-0000"
+    orcid: "https://orcid.org/0000-0002-0686-4411"
 keywords:
   - llm-skills
   - composability
@@ -27,23 +29,23 @@ keywords:
   - project-tooling
   - style-integrity
 type: software
-version: "1.0.0"
-date-released: "2026-11-02"
+version: "0.2.0"
+date-released: "2026-12-23"
 license: MIT
 license-url: "https://opensource.org/license/mit"
 repository-code: "https://github.com/HossamBalaha/skillstack"
-repository-artifact: "https://github.com/HossamBalaha/skillstack/releases/tag/v1.0.0"
+repository-artifact: "https://github.com/HossamBalaha/skillstack/releases/tag/v0.2.0"
 url: "https://github.com/HossamBalaha/skillstack"
 preferred-citation:
   type: software
-  title: "SkillStack: A composable 168-skill library with a maestro orchestrator"
+  title: "SkillStack: A composable 236-skill library with a maestro orchestrator"
   authors:
     - given-names: "Hossam Magdy"
       family-names: "Balaha"
       email: h3ossam@gmail.com
   year: 2026
-  version: "1.0.0"
-  date-released: "2026-11-02"
+  version: "0.2.0"
+  date-released: "2026-12-23"
   license: MIT
   url: "https://github.com/HossamBalaha/skillstack"
   repository-code: "https://github.com/HossamBalaha/skillstack"

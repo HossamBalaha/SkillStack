@@ -1,7 +1,7 @@
 {
   "name": "skillstack-mcp",
-  "version": "1.0.0",
-  "description": "MCP server exposing the SkillStack 168-skill library: list_skills, search_skills, get_skill, route_task.",
+  "version": "0.2.0",
+  "description": "MCP server exposing the SkillStack 236-skill library: list_skills, search_skills, get_skill, route_task.",
   "type": "module",
   "main": "index.js",
   "bin": {

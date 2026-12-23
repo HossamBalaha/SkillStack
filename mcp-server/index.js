@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SkillStack MCP Server
-// Exposes the SkillStack 168-skill library over the Model Context Protocol (stdio transport).
+// Exposes the SkillStack 236-skill library over the Model Context Protocol (stdio transport).
 //
 // Tools:
 //   - list_skills()                     -> [{theme, name, description, tags, path}, ...]
@@ -21,7 +21,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 // ---------------------------------------------------------------------------
-// Path setup — skills/ is the parent directory of this script.
+// Path setup — the repository root (with the theme folders) is the parent of this script.
 // ---------------------------------------------------------------------------
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -666,7 +666,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "list_skills",
       description:
-        "List every SkillStack skill (168 total across 9 themes). Returns a JSON array with {theme, name, description, tags, path} for each. Use this first to discover what is available before calling get_skill.",
+        "List every SkillStack skill (236 across 14 themes). Returns a JSON array with {theme, name, description, tags, path} for each. Use this first to discover what is available before calling get_skill.",
       inputSchema: {
         type: "object",
         properties: {},
@@ -715,7 +715,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "route_task",
       description:
-        "Given a natural-language task description, suggest 1-3 SkillStack skills to load. Uses the maestro keyword router: classifies the task into one of the 9 themes by keyword overlap, then picks the top skills inside that theme by token overlap with the task. Always returns a 'top_theme' and a 'suggestions' array. This mirrors the maestro/SKILL.md routing table.",
+        "Given a natural-language task description, suggest 1-3 SkillStack skills to load. Uses the maestro keyword router: classifies the task into one of the 14 themes by keyword overlap, then picks the top skills inside that theme by token overlap with the task. Always returns a 'top_theme' and a 'suggestions' array. This mirrors the maestro/SKILL.md routing table.",
       inputSchema: {
         type: "object",
         properties: {

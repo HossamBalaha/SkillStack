@@ -1,0 +1,9 @@
+# Issue intake configuration for SkillStack.
+blank_issues_enabled: false
+contact_links:
+  - name: Security reports
+    url: https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md
+    about: Security vulnerabilities are reported privately per SECURITY.md — never as a public issue.
+  - name: Questions & discussions
+    url: https://github.com/HossamBalaha/skillstack/discussions
+    about: Ask how to use or chain skills in Discussions, not in issues.

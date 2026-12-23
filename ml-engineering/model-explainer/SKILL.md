@@ -113,3 +113,8 @@ def ExplainPyTorchModel(Model, Background, Evaluation, OutputDir):
   shapValues = explainer.shap_values(Evaluation)
   return shapValues
 ```
+
+## References
+
+- Lundberg & Lee (2017). *A Unified Approach to Interpreting Model Predictions*. NeurIPS — [arXiv:1705.07874](https://arxiv.org/abs/1705.07874).
+- Ribeiro, Singh, & Guestrin (2016). *"Why Should I Trust You?": Explaining the Predictions of Any Classifier*. KDD — [arXiv:1602.04938](https://arxiv.org/abs/1602.04938).

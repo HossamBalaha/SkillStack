@@ -103,3 +103,8 @@ def AssertUniqueness(df, primaryKey):
   if (duplicateCount > 0):
     raise ValueError(f"{duplicateCount} duplicate {primaryKey} rows")
 ```
+
+## References
+
+- The Pandera documentation — https://pandera.readthedocs.io.
+- The pandas documentation — https://pandas.pydata.org.

@@ -1,0 +1,60 @@
+# Issue and pull-request triage hygiene.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — daily at 03:30 UTC, plus manual runs.
+#   2. MARK — issues with no activity for 60 days get a stale label and a
+#      friendly nudge comment; pull requests with no activity for 60 days
+#      get the same label and nudge, but PRs are NEVER auto-closed —
+#      closing someone's in-progress work silently deletes review context.
+#   3. CLOSE — issues with no further activity for 14 days after the nudge
+#      are closed with a reopen protocol (reopening with fresh details is
+#      always welcome and is the correct next step).
+#
+# EXEMPTIONS — pinned issues, security-labeled issues, roadmap items, and
+# everything carrying the "dependencies" label (Dependabot PRs wait for the
+# review lane by design) never go stale. Assignee-owned work is exempt too.
+name: Triage stale issues
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: "write"
+  pull-requests: "write"
+
+jobs:
+  stale:
+    name: "Mark and close stale work"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Mark stale issues and pull requests"
+        uses: actions/stale@v10
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          # Pull requests are marked but never auto-closed.
+          days-before-pr-close: -1
+          stale-issue-label: "stale"
+          stale-pr-label: "stale"
+          exempt-issue-labels: "pinned,security,roadmap,dependencies"
+          exempt-pr-labels: "pinned,security,roadmap,dependencies"
+          exempt-all-assignees: true
+          stale-issue-message: >
+            This issue has been inactive for 60 days. If it still matters,
+            add a comment with any new details and the stale label will be
+            removed; otherwise it will be closed in 14 days. Closing is not
+            a verdict — reopened issues with fresh information are always
+            welcome.
+          stale-pr-message: >
+            This pull request has been inactive for 60 days. It stays open —
+            pull requests are never auto-closed — but a status comment helps
+            reviewers pick it back up. If it is abandoned, closing it
+            yourself keeps the queue honest.
+          close-issue-message: >
+            Closed after 14 days of inactivity following the stale notice.
+            If this still matters, please reopen the issue with updated
+            details — that is the correct protocol, not a nuisance.

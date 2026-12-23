@@ -6,8 +6,8 @@ metadata:
   version: "1.0"
   theme: ai-text
 tags: [humanization, rhythm, prose, ai-text]
-related: [ai-text/ai-text-humanizer, ai-text/ai-text-detector, ai-text/ai-tell-catalog]
-prerequisites: [ai-text/ai-tell-catalog]
+related: [ai-text/ai-text-humanizer, ai-text/ai-text-detector, ai-text/ai-tell-catalogue]
+prerequisites: [ai-text/ai-tell-catalogue]
 outputs: [markdown]
 difficulty: intermediate
 estimated_tokens: 2200

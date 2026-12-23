@@ -4,8 +4,10 @@
 # (https://github.com/HossamBalaha/skillstack). Each key below enables one
 # sponsor platform link on the repo sidebar.
 #
-# SkillStack is MIT-licensed and free for everyone. Sponsorship is voluntary,
-# never paywalled, and never gates access to skills, scripts, or the maestro.
+# SkillStack is free for personal, academic, and other non-commercial use
+# (skill content CC BY-NC 4.0; tooling MIT — see LICENSE). Sponsorship is
+# voluntary, never paywalled, and never gates access to skills, scripts,
+# or the maestro.
 
 # GitHub Sponsors profile.
 github: [ HossamBalaha ]

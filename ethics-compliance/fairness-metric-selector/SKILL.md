@@ -117,3 +117,7 @@ def report(y_true, y_pred, sensitive):
         "eo_diff": equalized_odds_difference(y_true, y_pred, sensitive_features=sensitive),
     }
 ```
+
+## References
+
+- Buolamwini & Gebru (2018). *Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification*. PMLR — https://proceedings.mlr.press/v81/buolamwini18a.html.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart — SkillStack in five minutes</title>
+  <meta name="description" content="Start using SkillStack: load the maestro, route a sample task, chain skills, and search from the terminal. No install, no daemon, no API key.">
+  <meta name="author" content="Hossam Magdy Balaha">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.shields.io data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+  <link rel="canonical" href="https://hossambalaha.github.io/skillstack/docs-quickstart.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillStack">
+  <meta property="og:title" content="Quickstart — SkillStack in five minutes">
+  <meta property="og:description" content="Load the maestro, route a sample task, chain skills, and search from the terminal.">
+  <meta property="og:url" content="https://hossambalaha.github.io/skillstack/docs-quickstart.html">
+  <meta property="og:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quickstart — SkillStack in five minutes">
+  <meta name="twitter:description" content="Load the maestro, route a sample task, chain skills, and search from the terminal.">
+  <meta name="twitter:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <link rel="preconnect" href="https://plausible.io">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the color theme BEFORE first paint (no flash of wrong theme).
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("skillstack-theme");
+        if (saved === "dark" || saved === "light") { theme = saved; }
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { theme = "dark"; }
+      } catch (err) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+    if (window.top !== window.self) { window.top.location = window.self.location; }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./" aria-label="SkillStack home">
+        <img src="assets/android-chrome-192x192.png" alt="" width="30" height="30"> Skill<span class="accent">Stack</span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a href="skills.html">Skills</a>
+        <a href="how-tos.html">How-tos</a>
+        <a href="docs-quickstart.html" aria-current="page">Quickstart</a>
+        <a href="https://hossambalaha.github.io/skillstack-docs/">Docs ↗</a>
+        <a href="https://github.com/HossamBalaha/skillstack">GitHub ↗</a>
+        <button type="button" id="themeToggle" aria-label="Switch theme">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc-body">
+    <h1 style="margin:0 0 0.4rem;font-size:2rem">The five-minute quickstart</h1>
+    <p class="goal" style="font-size:1.05rem;color:var(--muted);max-width:60ch">Drop any theme. Chain any skills. Ship the work. There is no install, no daemon, and no API key — the skills are Markdown your agent reads on demand.</p>
+
+    <h2>What is SkillStack?</h2>
+    <p>SkillStack is a composable library of <strong>236 skills</strong> organized into <strong>14 independent theme folders</strong> that an LLM agent loads on demand to execute research, ML, data, writing, and AI-safety tasks. A <strong>maestro orchestrator</strong> at the root classifies any incoming task and routes it to the correct theme and skill — you never guess which skill to load.</p>
+    <p>The themes are non-numbered and self-contained: drop, swap, or rename any of them and the rest still routes correctly, because the maestro routes by folder name, not by ordinal.</p>
+    <table>
+      <thead><tr><th>Step</th><th>What you do</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Point your agent at <code>maestro/SKILL.md</code></td><td>10 seconds</td></tr>
+        <tr><td>2</td><td>Describe the task in plain language</td><td>10 seconds</td></tr>
+        <tr><td>3</td><td>The maestro names the theme and skill to load</td><td>instant</td></tr>
+        <tr><td>4</td><td>Your agent loads that skill's <code>SKILL.md</code> and follows it</td><td>the rest</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Route a sample task</h2>
+    <p>Open <code>maestro/SKILL.md</code> first. It is the front door to the entire stack and the only file the agent must read before any task. That is the whole setup.</p>
+    <h3>Example 1 — Academic publishing</h3>
+    <p>"Draft the methods section of my paper in LaTeX" → the maestro routes to <code>academic-research/journal-manuscript-writer</code>.</p>
+    <h3>Example 2 — Citation integrity</h3>
+    <p>"Verify every DOI in my bibliography is real" → <code>writing-citation/doi-verifier</code> queries Crossref and matches titles, authors, and journals.</p>
+    <h3>Example 3 — AI safety</h3>
+    <p>"Check if this LLM response contains hallucinated facts" → <code>ai-output-judgement/hallucination-detector</code>.</p>
+
+    <h2>Chain skills for bigger jobs</h2>
+    <p>When a task spans multiple themes, the maestro returns an ordered chain: the primary artifact's skill first, then prerequisites and follow-ups. The <a href="how-tos.html">how-tos page</a> lists twenty complete chains — from "patient CSV to publishable classifier" to "verify a RAG system is grounded".</p>
+
+    <h2>Search from the terminal</h2>
+    <p>From a checkout of the repository:</p>
+    <pre><code># List every skill, grouped by theme.
+python scripts/Skill.py list
+
+# Search by keyword (names, descriptions, tags).
+python scripts/Skill.py search "bootstrap CI"
+
+# Print a skill's full workflow.
+python scripts/Skill.py show ml-engineering/hyperparameter-tuner</code></pre>
+    <p>Prefer a UI? Use the <a href="skills.html">searchable skill browser</a> on this site, or the optional MCP server for Claude Desktop and Cursor (see <code>mcp-server/README.md</code>).</p>
+
+    <h2>Where to go next</h2>
+    <table>
+      <thead><tr><th>You want to…</th><th>Go to</th></tr></thead>
+      <tbody>
+        <tr><td>Find one skill fast</td><td><a href="skills.html">The skill browser</a></td></tr>
+        <tr><td>Follow a complete recipe</td><td><a href="how-tos.html">The how-tos</a></td></tr>
+        <tr><td>Read the full manuals</td><td><a href="https://hossambalaha.github.io/skillstack-docs/">The documentation</a></td></tr>
+        <tr><td>Author a new skill</td><td><a href="https://github.com/HossamBalaha/skillstack/blob/main/docs/AUTHORING_GUIDE.md">The authoring guide</a></td></tr>
+        <tr><td>Report a bug or request a skill</td><td><a href="https://github.com/HossamBalaha/skillstack/issues">GitHub issues</a></td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <h4>SkillStack</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="skills.html">Skill browser</a></li>
+          <li><a href="how-tos.html">How-tos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="https://hossambalaha.github.io/skillstack-docs/">ReadTheDocs</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/docs/QUICKSTART.md">This guide in the repo</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md">Known issues</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/HossamBalaha/skillstack">GitHub repository</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/LICENSE">License</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner fineprint">
+      <span>SkillStack <span data-version-stamp>v0.2.0</span></span>
+      <span class="dot">·</span>
+      <span>© 2026 Hossam Magdy Balaha</span>
+      <span class="dot">·</span>
+      <span>Skills CC BY-NC 4.0 · Tooling MIT</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+  <script>
+    // Privacy-friendly analytics (Plausible): loaded only over http(s), never on file://.
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      (function () {
+        var script = document.createElement("script");
+        script.defer = true;
+        script.dataset.domain = "hossambalaha.github.io";
+        script.src = "https://plausible.io/js/script.js";
+        document.head.appendChild(script);
+      })();
+    }
+  </script>
+</body>
+</html>

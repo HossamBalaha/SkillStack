@@ -1,0 +1,78 @@
+{
+  "DateReleased": "2026-12-23",
+  "Themes": [
+    {
+      "Name": "academic-research",
+      "SkillCount": 20,
+      "Summary": "Research planning and writing: studies, manuscripts, theses, grants, peer review."
+    },
+    {
+      "Name": "ai-output-judgement",
+      "SkillCount": 18,
+      "Summary": "Judging AI outputs: factuality, hallucination, bias, safety, groundedness."
+    },
+    {
+      "Name": "ai-text",
+      "SkillCount": 15,
+      "Summary": "Detecting and humanizing AI-generated text; perplexity and burstiness."
+    },
+    {
+      "Name": "data-engineering",
+      "SkillCount": 18,
+      "Summary": "ETL, data quality, schema enforcement, feature stores, dataset cards."
+    },
+    {
+      "Name": "data-storytelling",
+      "SkillCount": 11,
+      "Summary": "Narrative visualization, executive dashboards, infographics, pitch decks."
+    },
+    {
+      "Name": "devops",
+      "SkillCount": 18,
+      "Summary": "Kubernetes, Helm, Terraform, Prometheus/Grafana, SRE runbooks, GitOps."
+    },
+    {
+      "Name": "ethics-compliance",
+      "SkillCount": 12,
+      "Summary": "IRB protocols, informed consent, GDPR/HIPAA/CCPA, dual-use review, audits."
+    },
+    {
+      "Name": "ml-engineering",
+      "SkillCount": 22,
+      "Summary": "PyTorch, training, tuning, explaining, and validating ML models."
+    },
+    {
+      "Name": "project-tooling",
+      "SkillCount": 20,
+      "Summary": "Packaging, Docker, CI/CD, pytest, docs, READMEs, Makefiles."
+    },
+    {
+      "Name": "prompt-engineering",
+      "SkillCount": 15,
+      "Summary": "Prompt patterns (CoT, ReAct, RAG, ToT), templates, testing, injection defense."
+    },
+    {
+      "Name": "style-integrity",
+      "SkillCount": 18,
+      "Summary": "LaTeX, prose, and coding style rules with zero-fabrication discipline."
+    },
+    {
+      "Name": "teaching-pedagogy",
+      "SkillCount": 13,
+      "Summary": "Course design, Bloom objectives, rubrics, lesson plans, WCAG, UDL."
+    },
+    {
+      "Name": "visualization",
+      "SkillCount": 18,
+      "Summary": "Publication figures, TikZ diagrams, posters, tables, dashboards."
+    },
+    {
+      "Name": "writing-citation",
+      "SkillCount": 18,
+      "Summary": "BibTeX, citations, abstracts, IMRaD, English editing, paraphrasing."
+    }
+  ],
+  "TotalSkills": 236,
+  "TotalThemes": 14,
+  "Version": "0.2.0"
+}

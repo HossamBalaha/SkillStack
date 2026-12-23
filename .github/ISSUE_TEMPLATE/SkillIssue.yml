@@ -1,0 +1,47 @@
+name: Skill issue
+description: A skill behaves wrong, routes wrong, or documents wrong.
+labels: [ "skill" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a skill issue. The more of this form you fill, the faster the fix.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      description: The theme/skill path, e.g. ml-engineering/hyperparameter-tuner.
+      placeholder: theme/skill-name
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What the skill produced or routed, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How do you reproduce it?
+      description: The task description you gave the agent, and the skill it loaded (if routed by the maestro).
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Wrong route (the maestro picked the wrong skill)
+        - Wrong output (the skill's workflow misbehaved)
+        - Unclear instructions (the skill is ambiguous)
+        - Documentation mismatch (the docs disagree with the skill)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Your agent/model, environment, or links that help.

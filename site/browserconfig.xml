@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SkillStack browser configuration for Windows tiles. -->
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square150x150logo src="assets/mstile-150x150.png"/>
+      <TileColor>#1e3a8a</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>

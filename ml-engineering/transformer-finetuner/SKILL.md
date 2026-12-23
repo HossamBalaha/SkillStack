@@ -138,3 +138,8 @@ def BuildTrainer(Model, Tokenizer, TrainDataset, EvalDataset, Config, OutputDir)
     compute_metrics=ComputeMetrics
   )
 ```
+
+## References
+
+- Devlin, Chang, Lee, & Toutanova (2019). *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*. NAACL — [arXiv:1810.04805](https://arxiv.org/abs/1810.04805).
+- The Hugging Face Transformers documentation — https://huggingface.co/docs/transformers.

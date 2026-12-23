@@ -97,3 +97,8 @@ def BuildSelfConsistencySampler(PromptTemplate, Question, SampleCount, Temperatu
   # Return the most frequent answer as the consensus.
   return MostCommon(Answers)
 ```
+
+## References
+
+- Wei et al. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*. NeurIPS — [arXiv:2201.11903](https://arxiv.org/abs/2201.11903).
+- Wang et al. (2023). *Self-Consistency Improves Chain of Thought Reasoning in Language Models*. ICLR — [arXiv:2203.11171](https://arxiv.org/abs/2203.11171).

@@ -1,11 +1,11 @@
 ---
 name: maestro
-description: Top-level orchestrator for the SkillStack 237-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
+description: Top-level orchestrator for the SkillStack 236-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
   role: orchestrator
-  skill_count: 237
+  skill_count: 236
   theme_count: 14
   repo_name: SkillStack
 tags: [orchestrator, routing, classification, themes, skillstack]
@@ -26,11 +26,11 @@ language: zh
 
 ## 目的
 
-本技能是一个由 168 个可组合技能构成的库的前门，组织成 9
+本技能是一个由 236 个可组合技能构成的库的前门，组织成 14
 个独立的主题文件夹。各主题是独立模块——任意一个都可以被删除、替换或重命名，而堆栈的其余部分仍能正常工作。当收到一个任务时，不要猜测加载哪个技能，而是：
 
 1. 阅读任务描述。
-2. 将其匹配到下方 9 个主题中的**一个**。
+2. 将其匹配到下方 14 个主题中的**一个**。
 3. 在该主题文件夹中，找到名称和描述最匹配的技能。
 4. 加载该技能的 `SKILL.md` 并遵循它。
 
@@ -39,7 +39,7 @@ language: zh
 ```
 skillstack/
 ├── maestro/SKILL.md                          ← 你在这里
-├── README.md                                 ← 主索引（全部 168 个技能）
+├── README.md                                 ← 主索引（全部 236 个技能）
 ├── academic-research/    (20 个技能)         ← 研究规划与写作
 ├── style-integrity/      (18 个技能)         ← LaTeX、正文、编码规范
 ├── ml-engineering/        (22 个技能)         ← PyTorch、训练、验证
@@ -48,7 +48,12 @@ skillstack/
 ├── writing-citation/      (18 个技能)         ← BibTeX、引用、编辑
 ├── ai-text/               (15 个技能)         ← 检测并拟人化 AI 文本
 ├── ai-output-judgement/   (18 个技能)         ← 评判并验证 AI 输出
-└── project-tooling/       (20 个技能)         ← 打包、Docker、CI/CD
+├── project-tooling/       (20 个技能)         ← 打包、Docker、CI/CD
+├── prompt-engineering/    (15 个技能)         ← 提示模式与测试
+├── ethics-compliance/      (12 个技能)         ← IRB、GDPR、HIPAA、双重用途
+├── devops/                 (18 个技能)         ← K8s、Terraform、可观测性
+├── teaching-pedagogy/      (13 个技能)         ← 课程设计、评分量规、UDL
+└── data-storytelling/      (11 个技能)         ← 叙事、仪表盘、路演
 ```
 
 每个主题子文件夹为每个技能包含一个文件夹，每个技能文件夹内有一个 `SKILL.md`（部分还包含一个 `references/` 子文件夹，带有更深的规则）。
@@ -66,6 +71,11 @@ skillstack/
 | `ai-text/`             | 检测 AI 生成的文本、拟人化 AI 文本、困惑度/突发性、水印检测                              | 15       |
 | `ai-output-judgement/` | 评判 AI 输出的事实性、幻觉、偏差、安全性、扎根度、忠实度、对齐、代码正确性，构建评估框架 | 18       |
 | `project-tooling/`     | 打包、Docker、CI/CD、pytest、文档、README、pyproject.toml、Makefile                      | 20       |
+| `prompt-engineering/`  | 设计提示（CoT、ReAct、RAG、ToT）、少样本模板、系统提示、提示测试、提示注入防御                                     | 15       |
+| `ethics-compliance/`   | IRB 协议、知情同意、GDPR/HIPAA/CCPA 合规、双重用途审查、AI 影响评估、公平性指标、算法审计                          | 12       |
+| `devops/`              | Kubernetes、Helm、Terraform、Prometheus/Grafana、OpenTelemetry、SRE 运行手册、事件响应、GitOps、服务网格、灾难恢复 | 18       |
+| `teaching-pedagogy/`   | 课程设计、学习目标（Bloom）、评估、评分量规、教案、无障碍（WCAG）、UDL、主动学习、学习分析                        | 13       |
+| `data-storytelling/`   | 叙事可视化、高管仪表盘、演示幻灯片、数据新闻、信息图、交互叙事、路演幻灯片                                         | 11       |
 
 ## 如何路由
 
@@ -95,7 +105,7 @@ skillstack/
 | "用 LaTeX 起草方法章节"                                         | academic-research   | journal-manuscript-writer      |
 | "在我的 Python 中执行 2 空格缩进、CamelCase、句末注释"          | style-integrity     | coding-conventions-enforcer    |
 | "检查我的 LaTeX 是否缺少 `% ====== %` 分隔符"                   | style-integrity     | latex-style-guard              |
-| "验证我参考文献中的每个 DOI 都是真实的"                         | style-integrity     | zero-fabrication-guard         |
+| "验证我参考文献中的每个 DOI 都是真实的"                         | writing-citation    | doi-verifier                   |
 | "运行多随机种子的训练循环并在每个 nn.Module 上调用 .to(device)" | ml-engineering      | reproducible-experiment-runner |
 | "用 Optuna TPE 进行贝叶斯超参搜索"                              | ml-engineering      | hyperparameter-tuner           |
 | "生成 SHAP 摘要 + 依赖图"                                       | ml-engineering      | model-explainer                |
@@ -118,6 +128,61 @@ skillstack/
 | "把我的仓库打包成 zip，排除 results/ 和 .git/"                  | project-tooling     | project-zip-packager           |
 | "为可复现研究编写 Dockerfile"                                   | project-tooling     | docker-research-container      |
 | "为我的 Python 包生成 README.md"                                | project-tooling     | readme-generator               |
+| "为数学应用题设计思维链提示"                                   | prompt-engineering  | chain-of-thought-prompter     |
+| "为问卷调查研究起草 IRB 协议"                                   | ethics-compliance   | irb-protocol-drafter          |
+| "为我的训练任务部署编写 Helm chart"                             | devops              | helm-chart-author             |
+| "用 Bloom 分类法撰写学习目标"                                   | teaching-pedagogy   | learning-objective-writer     |
+| "把季度业绩转化为滚动叙事页面"                                   | data-storytelling   | interactive-narrative-builder |
+
+## 多主题路由
+
+当任务跨越 2 个以上主题时，返回**有序技能链**而非只路由到一个技能。识别用户想要的主要产物（最终需要的文件或输出），先路由到该技能，再链式调用前置与后续技能。
+
+| 任务模式                    | 链                                                                                                                                                                              |
+|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "写论文并生成其图表"        | `academic-research/journal-manuscript-writer` → `visualization/publication-figure-maker` → `visualization/figure-caption-writer`                                                   |
+| "调优模型并解释它"          | `ml-engineering/hyperparameter-tuner` → `ml-engineering/model-explainer`                                                                                                           |
+| "构建 RAG 管道并检查幻觉"  | `data-engineering/etl-pipeline-builder` → `ml-engineering/inference-pipeline-builder` → `ai-output-judgement/groundedness-verifier` → `ai-output-judgement/hallucination-detector` |
+| "审计我的代码风格并 lint"  | `style-integrity/coding-conventions-enforcer` → `project-tooling/pre-commit-hook-builder`                                                                                          |
+
+当主要产物不明确时，在路由前向用户提出一个澄清问题（最多 3 个选项）。
+
+## 置信度评分
+
+当多个技能看似都匹配时，为它们打分并给出前 3 名：
+
+- **高（≥0.8）**：技能名称 + 描述直接匹配任务关键词。立即路由。
+- **中（0.4-0.8）**：技能覆盖任务的一部分。给出前 3 名并请用户确认。
+- **低（<0.4）**：没有好的匹配。告知用户，建议最接近的技能，并请求澄清。
+
+评分启发式：统计任务与每个技能 `description` + `tags` 前置元数据字段之间的关键词重叠数，再按总关键词数归一化。
+
+## 回退链
+
+如果首次加载的技能输出不完整（例如它引用了缺失的文件、抛出未处理的错误，或用户报告输出错误）：
+
+1. **停止**当前技能。
+2. 从置信度评分前 3 名中**加载次优匹配**。
+3. 如果 3 个全部失败，**请用户**澄清或补充输入。
+4. 绝不静默地用相同输入重试同一技能超过一次。
+
+## 技能冲突消解器
+
+当两个技能似乎都适用时，使用此决策树（最常见的重叠）：
+
+| 重叠                                                                                | 消解办法                                                                                                                                                             |
+|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `writing-citation/doi-verifier` vs `ai-output-judgement/reference-accuracy-checker` | 人工输入的 `.bib` 文件用 `doi-verifier`；AI 生成的参考文献用 `reference-accuracy-checker`（幻觉风险更高）。                                                           |
+| `style-integrity/zero-fabrication-guard` vs `ai-output-judgement/factuality-checker` | `zero-fabrication-guard` 面向稿件（验证引用/DOI）；`factuality-checker` 面向 LLM 输出（通过网络搜索验证原子声明）。                                                    |
+| `style-integrity/coding-conventions-enforcer` vs `ml-engineering/modular-ml-architect` | `coding-conventions-enforcer` 是规则集（linter）；`modular-ml-architect` 是架构师（决定目录结构）。先加载 `coding-conventions-enforcer`，再加载 `modular-ml-architect`。 |
+| `visualization/publication-figure-maker` vs `visualization/academic-plotting-pipeline` | `publication-figure-maker` 用于单张成品图；`academic-plotting-pipeline` 用于从原始数据选择图表类型。                                                                   |
+| `ml-engineering/hyperparameter-tuner` vs `ml-engineering/learning-rate-finder`      | `learning-rate-finder` 是训练前的一次性学习率范围测试；`hyperparameter-tuner` 是完整的 Optuna 搜索。                                                                  |
+| `project-tooling/requirements-pinner` vs `project-tooling/environment-yaml-builder` | 仅 pip 用 `requirements-pinner`；conda 环境用 `environment-yaml-builder`。                                                                                            |
+| `ai-text/ai-text-detector` vs `ai-output-judgement/hallucination-detector`          | `ai-text-detector` 检查文本是否像 AI 写的；`hallucination-detector` 检查 AI 输出是否包含捏造的事实。                                                                  |
+| `writing-citation/bibtex-citation-manager` vs `writing-citation/citation-style-converter` | `bibtex-citation-manager` 管理 `.bib` 文件（引用键、去重）；`citation-style-converter` 在 IEEE/APA/Chicago 之间重排格式。                                              |
+| `data-engineering/data-quality-validator` vs `data-engineering/data-schema-enforcer` | `data-schema-enforcer` 拒绝违反模式的行；`data-quality-validator` 运行更宽泛的检查（空值、重复、离群值、漂移）。                                                       |
+| `project-tooling/sphinx-docs-builder` vs `project-tooling/readme-generator`         | 仓库门面用 `readme-generator`；完整 API 文档用 `sphinx-docs-builder`。                                                                                                 |
+| `visualization/infographic-summarizer` vs `data-storytelling/infographic-crafter`   | `infographic-summarizer` 把已有的密集文档/报告/问卷压缩成一页；`infographic-crafter` 从一条核心信息及其统计数据设计全新的单要点信息图。                                 |
 
 ## 编码规范技能（特别说明）
 

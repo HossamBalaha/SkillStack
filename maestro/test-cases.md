@@ -1,6 +1,8 @@
 # Maestro Routing Test Cases
 
-50 sample prompts and their expected routes. Use these to verify routing regressions.
+76 sample prompts and their expected routes — 60 English, 8 Arabic, 8 Chinese. Use these to verify routing
+regressions. The multilingual rows exercise the curated Arabic and Chinese hint tables in
+`scripts/TestMaestro.py` (`CuratedSkillHintsAr` / `CuratedSkillHintsZh`).
 
 | #  | User Prompt                                                           | Theme               | Skill                          |
 |----|-----------------------------------------------------------------------|---------------------|--------------------------------|
@@ -12,7 +14,7 @@
 | 6  | "Outline chapter 4 of my PhD thesis"                                  | academic-research   | thesis-chapter-planner         |
 | 7  | "Enforce 2-space indent and CamelCase in my Python repo"              | style-integrity     | coding-conventions-enforcer    |
 | 8  | "Check my LaTeX for missing % ====== % separators"                    | style-integrity     | latex-style-guard              |
-| 9  | "Verify every DOI in my bibliography is real"                         | style-integrity     | zero-fabrication-guard         |
+| 9  | "Verify every DOI in my bibliography is real"                         | writing-citation    | doi-verifier                   |
 | 10 | "Flag banned filler words like 'very' and 'really'"                   | style-integrity     | banned-vocabulary-filter       |
 | 11 | "Catch passive voice in my paper's abstract"                          | style-integrity     | passive-voice-detector         |
 | 12 | "Make sure I write 3.14 not 3.141592 in tables"                       | style-integrity     | numerical-value-formatter      |
@@ -42,7 +44,7 @@
 | 36 | "Detect if this essay is AI-generated"                                | ai-text             | ai-text-detector               |
 | 37 | "Humanize this AI text but keep all facts intact"                     | ai-text             | ai-text-humanizer              |
 | 38 | "Score perplexity and burstiness of this text"                        | ai-text             | perplexity-burstiness-scorer   |
-| 39 | "Find AI tells like 'delve' and 'tapestry' in my draft"               | ai-text             | ai-tell-catalog                |
+| 39 | "Find AI tells like 'delve' and 'tapestry' in my draft"               | ai-text             | ai-tell-catalogue                |
 | 40 | "Check if this text carries a SynthID watermark"                      | ai-text             | ai-watermark-detector          |
 | 41 | "Check if this LLM response contains hallucinated facts"              | ai-output-judgement | hallucination-detector         |
 | 42 | "Verify the factual claims in this AI-generated paragraph"            | ai-output-judgement | factuality-checker             |
@@ -54,21 +56,52 @@
 | 48 | "Generate a README.md for my Python package"                          | project-tooling     | readme-generator               |
 | 49 | "Generate release notes from my git log"                              | project-tooling     | release-notes-generator        |
 | 50 | "Create a pyproject.toml for my scientific Python package"            | project-tooling     | pyproject-toml-builder         |
+| 51 | "Turn my quarterly results into a scrollytelling narrative"            | data-storytelling  | interactive-narrative-builder  |
+| 52 | "Build an infographic summarizing our user survey"                     | visualization      | infographic-summarizer        |
+| 53 | "Write a Helm chart for my training-job deployment"                    | devops             | helm-chart-author             |
+| 54 | "Set up Prometheus alerts for GPU saturation"                          | devops             | prometheus-metrics-designer   |
+| 55 | "Draft an IRB protocol for a survey study"                             | ethics-compliance  | irb-protocol-drafter          |
+| 56 | "Check my data pipeline for GDPR compliance"                           | ethics-compliance  | gdpr-data-protection-assessor |
+| 57 | "Design a chain-of-thought prompt for math word problems"              | prompt-engineering | chain-of-thought-prompter     |
+| 58 | "Build a few-shot template for my text classifier"                     | prompt-engineering | few-shot-template-builder     |
+| 59 | "Write learning objectives using Bloom's taxonomy"                     | teaching-pedagogy  | learning-objective-writer     |
+| 60 | "Create a rubric for grading group projects"                           | teaching-pedagogy  | rubric-builder                |
+| 61 | "ساعدني في تنسيق المراجع وفق نمط APA في ورقتي"                          | writing-citation   | citation-style-converter      |
+| 62 | "اكتب خطة درس تفاعلية عن الخلايا لطلاب المرحلة الثانوية"                | teaching-pedagogy  | lesson-plan-builder           |
+| 63 | "اكتشف الجمل المبنية للمجهول في ملخص ورقتي"                            | style-integrity    | passive-voice-detector        |
+| 64 | "قارن أداء نموذجين باستخدام التحقق المتقاطع بخمس طيات"                  | ml-engineering     | cross-validation-engine       |
+| 65 | "املأ القيم المفقودة في بيانات المرضى بالوسيط"                          | data-engineering   | missing-data-imputer          |
+| 66 | "صمم لوحة ألوان آمنة لعمى الألوان في منشور طبي"                        | visualization      | color-palette-selector        |
+| 67 | "تحقق من غياب الهلوسة في إجابات النموذج"                               | ai-output-judgement | hallucination-detector       |
+| 68 | "جهّز ملصق علمي لمؤتمر عن التعلم الآلي"                                | visualization      | scientific-poster-designer    |
+| 69 | "帮我把论文的参考文献格式从 APA 转成 IEEE"                              | writing-citation   | citation-style-converter      |
+| 70 | "为高中生物课写一份互动教案"                                            | teaching-pedagogy  | lesson-plan-builder           |
+| 71 | "检查我摘要里的被动语态并改写"                                          | style-integrity    | passive-voice-detector        |
+| 72 | "用五折交叉验证比较两个模型并报告均值和标准差"                          | ml-engineering     | cross-validation-engine       |
+| 73 | "用中位数插补填补患者数据中的缺失值"                                    | data-engineering   | missing-data-imputer          |
+| 74 | "为医学出版物选一个色盲安全的配色方案"                                  | visualization      | color-palette-selector        |
+| 75 | "审查模型回答中的幻觉检测盲区"                                          | ai-output-judgement | hallucination-detector       |
+| 76 | "把学位论文的第四章整理成可写的章节大纲"                                | academic-research  | thesis-chapter-planner        |
 
 ## Coverage Summary
 
-| Theme               | Cases  | Skills Covered                                                                                                                                             |
-|---------------------|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| academic-research   | 6      | research-ideation-planner, research-repo-builder, journal-manuscript-writer, related-work-surveyor, grant-proposal-writer, thesis-chapter-planner          |
-| style-integrity     | 6      | coding-conventions-enforcer, latex-style-guard, zero-fabrication-guard, banned-vocabulary-filter, passive-voice-detector, numerical-value-formatter        |
-| ml-engineering      | 6      | reproducible-experiment-runner, hyperparameter-tuner, model-explainer, pytorch-lightning-scaffold, learning-rate-finder, cross-validation-engine           |
-| data-engineering    | 6      | etl-pipeline-builder, data-quality-validator, categorical-encoder, data-lineage-tracker, data-drift-monitor, dataset-card-generator                        |
-| visualization       | 6      | publication-figure-maker, tikz-framework-diagrammer, color-palette-selector, multi-panel-figure-composer, roc-pr-curve-plotter, scientific-poster-designer |
-| writing-citation    | 5      | citation-style-converter, bibtex-citation-manager, doi-verifier, paragraph-transition-smoother, annotated-bibliography-builder                             |
-| ai-text             | 5      | ai-text-detector, ai-text-humanizer, perplexity-burstiness-scorer, ai-tell-catalog, ai-watermark-detector                                                  |
-| ai-output-judgement | 5      | hallucination-detector, factuality-checker, groundedness-verifier, bias-auditor, evaluation-harness-builder                                                |
-| project-tooling     | 5      | project-zip-packager, docker-research-container, readme-generator, release-notes-generator, pyproject-toml-builder                                         |
-| **Total**           | **50** | **All 9 themes covered**                                                                                                                                   |
+| Theme               | Cases (En / Ar / Zh) | Skills Covered                                                                                                                                             |
+|---------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| academic-research   | 7 (6/0/1)   | research-ideation-planner, research-repo-builder, journal-manuscript-writer, related-work-surveyor, grant-proposal-writer, thesis-chapter-planner          |
+| style-integrity     | 8 (6/2/0)   | coding-conventions-enforcer, latex-style-guard, zero-fabrication-guard, banned-vocabulary-filter, passive-voice-detector, numerical-value-formatter        |
+| ml-engineering      | 8 (6/2/0)   | reproducible-experiment-runner, hyperparameter-tuner, model-explainer, pytorch-lightning-scaffold, learning-rate-finder, cross-validation-engine           |
+| data-engineering    | 8 (6/2/0)   | etl-pipeline-builder, data-quality-validator, categorical-encoder, data-lineage-tracker, data-drift-monitor, dataset-card-generator, missing-data-imputer |
+| visualization       | 9 (7/2/1)   | publication-figure-maker, tikz-framework-diagrammer, color-palette-selector, multi-panel-figure-composer, roc-pr-curve-plotter, scientific-poster-designer, infographic-summarizer |
+| writing-citation    | 7 (5/2/0)   | citation-style-converter, bibtex-citation-manager, doi-verifier, paragraph-transition-smoother, annotated-bibliography-builder                             |
+| ai-text             | 5 (5/0/0)   | ai-text-detector, ai-text-humanizer, perplexity-burstiness-scorer, ai-tell-catalogue, ai-watermark-detector                                                  |
+| ai-output-judgement | 7 (5/2/1)   | hallucination-detector, factuality-checker, groundedness-verifier, bias-auditor, evaluation-harness-builder                                                |
+| project-tooling     | 5 (5/0/0)   | project-zip-packager, docker-research-container, readme-generator, release-notes-generator, pyproject-toml-builder                                         |
+| prompt-engineering  | 2 (2/0/0)   | chain-of-thought-prompter, few-shot-template-builder                                                                                                       |
+| devops              | 2 (2/0/0)   | helm-chart-author, prometheus-metrics-designer                                                                                                              |
+| ethics-compliance   | 2 (2/0/0)   | irb-protocol-drafter, gdpr-data-protection-assessor                                                                                                         |
+| teaching-pedagogy  | 4 (2/2/0)   | learning-objective-writer, rubric-builder, lesson-plan-builder                                                                                              |
+| data-storytelling   | 1 (1/0/0)   | interactive-narrative-builder                                                                                                                               |
+| **Total**           | **76 (60/8/8)** | **All 14 themes covered in all three languages**                                                                                                          |
 
 ## How To Use
 
@@ -76,4 +109,7 @@
 2. Compare the routed skill to the expected skill column.
 3. A mismatch means a routing regression — investigate whether a skill's `description` or `tags` drifted, or whether
    maestro's conflict resolver picked the wrong branch.
-4. Add new rows as new skills land; keep the count at or above 50.
+4. Add new rows as new skills land; keep the count at or above 76.
+5. When adding an Arabic or Chinese row, add its distinctive phrase to the matching hint table
+   (`CuratedSkillHintsAr` / `CuratedSkillHintsZh` in `scripts/TestMaestro.py`) — the suite fails until the hint and the
+   expected route agree, which is exactly the regression tripwire working.

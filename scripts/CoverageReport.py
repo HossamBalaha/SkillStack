@@ -4,7 +4,7 @@ Generate the SkillStack coverage report.
 
 Walks every skill, computes per-skill metrics (line count, has-examples,
 has-references, under-80-lines, missing-required-sections), and writes a
-Markdown report to docs/Coverage.md. Skills are sorted by theme then name.
+Markdown report to docs/coverage.md. Skills are sorted by theme then name.
 A summary block at the top records total skills, average line count,
 percentage with examples, and percentage with references.
 
@@ -198,7 +198,7 @@ def WriteReport(reportPath: Path, rows: list[SkillRow]) -> None:
 def ParseArgs(argv: list[str] | None = None) -> argparse.Namespace:
   """Parse command-line arguments."""
   parser = argparse.ArgumentParser(
-    description="Generate docs/Coverage.md with per-skill coverage metrics.",
+    description="Generate docs/coverage.md with per-skill coverage metrics.",
   )
   parser.add_argument(
     "--root",
@@ -207,8 +207,16 @@ def ParseArgs(argv: list[str] | None = None) -> argparse.Namespace:
   )
   parser.add_argument(
     "--output",
-    default=str(SkillsRoot() / "docs" / "Coverage.md"),
-    help="Destination report path (default: <root>/docs/Coverage.md).",
+    default=str(SkillsRoot() / "docs" / "coverage.md"),
+    help="Destination report path (default: <root>/docs/coverage.md).",
+  )
+  parser.add_argument(
+    "--check",
+    action="store_true",
+    help=(
+      "Compare the tree against the existing report instead of writing: "
+      "exit 1 when the report is stale or missing, 0 when fresh."
+    ),
   )
   return parser.parse_args(argv)
 
@@ -221,7 +229,8 @@ def Main(argv: list[str] | None = None) -> int:
     argv (list[str] | None): Optional argv override for tests.
 
   Returns:
-    int: Process exit code; always zero on success.
+    int: Process exit code; zero on success (including a fresh --check),
+      one when --check finds a stale report, two on a bad invocation.
   """
   args = ParseArgs(argv)
   rootPath = Path(args.root).resolve()
@@ -229,7 +238,19 @@ def Main(argv: list[str] | None = None) -> int:
   console = Console()
   # Collect and sort coverage rows from every skill.
   rows = CollectRows(rootPath)
-  # Write the rendered report to disk.
+  # Check mode: compare the rendered report against the file on disk.
+  if (args.check):
+    if (not reportPath.is_file()):
+      console.print(f"[red]stale:[/red] {reportPath} does not exist (run CoverageReport.py)")
+      return 1
+    current = reportPath.read_text(encoding="utf-8")
+    rendered = RenderMarkdown(rows)
+    if (current == rendered):
+      console.print(f"[green]fresh:[/green] {reportPath} matches the tree ({len(rows)} skills)")
+      return 0
+    console.print(f"[red]stale:[/red] {reportPath} does not match the tree (run `make coverage`)")
+    return 1
+  # Write mode: render the report and write it to disk.
   WriteReport(reportPath, rows)
   # Print a one-line summary so the user knows the report was written.
   console.print(f"[green]wrote[/green] {reportPath} ({len(rows)} skills)")

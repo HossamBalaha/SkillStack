@@ -1,0 +1,57 @@
+name: Skill request
+description: Propose a new skill or a new theme.
+labels: [ "enhancement" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A good skill request names the task, the trigger, and the boundary against the nearest existing skill.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      description: Hyphenated, verb- or noun-style, matching the library's naming (e.g. bootstrap-ci-reporter).
+      placeholder: my-new-skill
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Which theme does it belong to?
+      options:
+        - academic-research
+        - ai-output-judgement
+        - ai-text
+        - data-engineering
+        - data-storytelling
+        - devops
+        - ethics-compliance
+        - ml-engineering
+        - project-tooling
+        - prompt-engineering
+        - style-integrity
+        - teaching-pedagogy
+        - visualization
+        - writing-citation
+        - A NEW theme (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: When would a user trigger it?
+      description: One or two example prompts a user would type.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Why is it not covered by an existing skill?
+      description: Name the nearest existing skills and the boundary that separates the proposed one.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Sketch the workflow (optional)
+      description: A rough numbered workflow — the steps the skill would instruct.

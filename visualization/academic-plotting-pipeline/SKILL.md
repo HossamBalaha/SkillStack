@@ -98,3 +98,8 @@ def RenderDataFigure(dataArray, outputPath):
   fig.savefig(outputPath, format="pdf")
   plt.close(fig)
 ```
+
+## References
+
+- Hunter (2007). *Matplotlib: A 2D Graphics Environment*. Computing in Science & Engineering — DOI 10.1109/MCSE.2007.55.
+- The Matplotlib documentation — https://matplotlib.org.

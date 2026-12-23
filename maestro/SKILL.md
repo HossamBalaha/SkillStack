@@ -1,11 +1,11 @@
 ---
 name: maestro
-description: Top-level orchestrator for the SkillStack 237-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
+description: Top-level orchestrator for the SkillStack 236-skill composable toolkit. When a task arrives, classify it into one of 14 themes (academic-research, style-integrity, ml-engineering, data-engineering, visualization, writing-citation, ai-text, ai-output-judgement, project-tooling, prompt-engineering, ethics-compliance, devops, teaching-pedagogy, data-storytelling) and point the agent at the correct skill folder and skill name. Themes are non-numbered so any can be dropped, swapped, or renamed without renumbering — removing a theme never breaks routing for the others. Use this FIRST whenever the agent needs to find a skill, before loading any individual skill.
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
   role: orchestrator
-  skill_count: 237
+  skill_count: 236
   theme_count: 14
   repo_name: SkillStack
 tags: [orchestrator, routing, classification, themes, skillstack]
@@ -28,7 +28,7 @@ verified_against: []
 
 ## Purpose
 
-This skill is the front door to a 168-skill composable library organized into 9 independent theme folders. Themes are
+This skill is the front door to a 236-skill composable library organized into 14 independent theme folders. Themes are
 independent modules — drop, swap, or rename any of them and the rest of the stack still works. When you receive a task,
 do NOT guess which skill to load. Instead:
 
@@ -42,7 +42,7 @@ do NOT guess which skill to load. Instead:
 ```
 skillstack/
 ├── maestro/SKILL.md                          ← YOU ARE HERE
-├── README.md                                 ← Master index (all 237 skills)
+├── README.md                                 ← Master index (all 236 skills)
 ├── academic-research/    (20 skills)         ← research planning & writing
 ├── style-integrity/      (18 skills)         ← LaTeX, prose, coding conventions
 ├── ml-engineering/        (22 skills)         ← PyTorch, training, validation
@@ -59,8 +59,9 @@ skillstack/
 └── data-storytelling/      (11 skills)         ← narratives, dashboards, pitches
 ```
 
-Each theme subfolder contains one folder per skill, and each skill folder has a `SKILL.md` (some also have a
-`references/` subfolder with deeper rules).
+Each theme subfolder contains one folder per skill, and each skill folder has a `SKILL.md`. A few skills also ship a
+`LITE.md` (a condensed variant) or translated `SKILL.ar.md` / `SKILL.zh.md` companions; an optional `references/`
+subfolder is supported by the conventions but no skill currently ships one.
 
 ## Theme Routing Table
 
@@ -112,7 +113,7 @@ finish the first skill's output before loading the next.
 | "Draft the methods section in LaTeX"                                    | academic-research   | journal-manuscript-writer      |
 | "Enforce 2-space indent, CamelCase, period-ended comments in my Python" | style-integrity     | coding-conventions-enforcer    |
 | "Check my LaTeX for missing % ====== % separators"                      | style-integrity     | latex-style-guard              |
-| "Verify every DOI in my bibliography is real"                           | style-integrity     | zero-fabrication-guard         |
+| "Verify every DOI in my bibliography is real"                           | writing-citation    | doi-verifier                   |
 | "Run a multi-seed training loop with .to(device) on every nn.Module"    | ml-engineering      | reproducible-experiment-runner |
 | "Bayesian hyperparameter search with Optuna TPE"                        | ml-engineering      | hyperparameter-tuner           |
 | "Generate SHAP summary + dependence plots"                              | ml-engineering      | model-explainer                |
@@ -188,6 +189,7 @@ When two skills seem to apply, use this decision tree (top 10 most common overla
 | `writing-citation/bibtex-citation-manager` vs `writing-citation/citation-style-converter` | `bibtex-citation-manager` manages the `.bib` file (citekeys, dedup); `citation-style-converter` reformats between IEEE/APA/Chicago.                                                                    |
 | `data-engineering/data-quality-validator` vs `data-engineering/data-schema-enforcer`      | `data-schema-enforcer` rejects rows violating schema; `data-quality-validator` runs broader checks (nulls, duplicates, outliers, drift).                                                               |
 | `project-tooling/sphinx-docs-builder` vs `project-tooling/readme-generator`               | `readme-generator` for the repo front door; `sphinx-docs-builder` for full API docs.                                                                                                                   |
+| `visualization/infographic-summarizer` vs `data-storytelling/infographic-crafter`        | `infographic-summarizer` compresses an EXISTING dense document/report/survey into one page; `infographic-crafter` designs a new single-takeaway infographic from a message and its stats. |
 
 ## The Coding-Conventions Skill (Special Note)
 

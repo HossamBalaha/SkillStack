@@ -34,7 +34,7 @@ manifest:
 health:
     python scripts/SkillHealth.py
 
-# Generate docs/Coverage.md from every skill's metrics.
+# Generate docs/coverage.md from every skill's metrics.
 coverage:
     python scripts/CoverageReport.py
 
@@ -66,15 +66,19 @@ export-anthropic:
 smoke-test:
     python scripts/SmokeTest.py
 
-# Run the 50-prompt maestro routing regression suite.
+# Run the 76-case trilingual maestro routing regression suite.
 test-maestro:
     python scripts/TestMaestro.py
 
-# Build a release zip excluding node_modules and __pycache__.
+# Build the clean, version-named release archive with a SHA-256 sidecar.
 zip:
-    python scripts/Skill.py list > /dev/null
-    zip -r skillstack.zip . -x "*/node_modules/*" "*/__pycache__/*"
+    python scripts/PackRelease.py
 
-# Run the full local CI gate (lint, smoke, maestro) before pushing.
-ci-local: lint smoke-test test-maestro
+# Run the full local CI gate (lint, manifest, smoke, maestro, governance) before pushing.
+ci-local: lint manifest smoke-test test-maestro
+    python scripts/CheckRepo.py
+    python scripts/CheckMarkdownLinks.py
+    python scripts/CheckSite.py
+    python scripts/CoverageReport.py --check
+    python scripts/SkillHealth.py --check
     @echo "Local CI gate passed."

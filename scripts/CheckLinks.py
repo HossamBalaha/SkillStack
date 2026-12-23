@@ -3,9 +3,16 @@
 Check every URL referenced by any SKILL.md in the SkillStack repository.
 
 Walks all skills, extracts every ``https?://`` URL, skips GitHub badge
-URLs hosted at ``img.shields.io``, and HEAD-requests each remaining URL
-with retries and a per-request timeout. Prints a summary of total/OK/broken
+URLs hosted at ``img.shields.io``, skips instructional example URLs inside
+fenced code blocks and placeholder/template hosts, and HEAD-requests each
+remaining URL with retries and a per-request timeout. Hosts that answer a
+bare HEAD probe with 400/401/403/405 are retried as GET (streamed and closed
+immediately, so no body is downloaded); hosts that still refuse every probe
+are reported as blocked, not broken. Prints a summary of total/OK/broken
 URLs and a list of broken URLs. Exits non-zero when any URL is broken.
+
+Exit codes: 0 = no broken URLs, 1 = at least one broken URL, 2 = no URLs
+collected at all (the tree changed shape and the checker saw nothing).
 
 CLI:
   python scripts/CheckLinks.py
@@ -15,6 +22,7 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import re
 import requests
 import sys
 from dataclasses import dataclass, field
@@ -37,6 +45,17 @@ MaxRetries = 3
 DefaultTimeout = 5
 # User-Agent string sent on every HEAD request.
 UserAgent = "SkillStack-LinkChecker/1.0"
+# Status codes that prove the server answered but refused a bare probe.
+# An API endpoint replying 400/401/405 to a parameterless HEAD exists; a
+# missing endpoint answers 404/410 or fails DNS. These are NOT broken.
+RefusedStatusCodes = {400, 401, 403, 405, 429}
+# Status codes that trigger a GET retry before the URL is classified.
+# 405 is the classic "method not allowed"; 400/401/403 are how
+# bot-filtered hosts answer a bare HEAD — a streamed GET (closed
+# immediately, no body downloaded) usually recovers them.
+GetFallbackStatusCodes = {400, 401, 403, 405}
+# Pattern matching an opening or closing fenced code block line.
+FencePattern = re.compile(r"^\s*(```|~~~)")
 
 
 @dataclass
@@ -49,6 +68,11 @@ class UrlResult:
   StatusCode: int
   Ok: bool
   Error: str = ""
+
+  @property
+  def Blocked(self) -> bool:
+    """Return True when the server refused the bare probe but the URL exists."""
+    return (not self.Ok) and (self.StatusCode in RefusedStatusCodes)
 
 
 @dataclass
@@ -64,8 +88,10 @@ class CheckReport:
 
   @property
   def ExitCode(self) -> int:
-    """Return 0 always — link checker is informational, not a build gate."""
-    return 0
+    """Return 1 when any URL is broken, 2 when nothing was checked, else 0."""
+    if (self.Total == 0):
+      return 2
+    return 1 if (self.Broken > 0) else 0
 
 
 def CheckOneUrl(url: str, timeout: int, retries: int) -> tuple[int, str]:
@@ -84,13 +110,16 @@ def CheckOneUrl(url: str, timeout: int, retries: int) -> tuple[int, str]:
   # Build request headers with a descriptive user agent.
   headers = {"User-Agent": UserAgent}
   lastError = ""
+  lastStatusCode = 0
   # Try up to ``retries`` times to elicit a usable HTTP response.
   for attempt in range(1, retries + 1):
     try:
       # Issue a HEAD request first to save bandwidth.
       response = requests.head(url, headers=headers, timeout=timeout, allow_redirects=True)
-      # Some servers reject HEAD with 405; retry as GET in that case.
-      if (response.status_code == 405):
+      # Hosts that refuse a bare HEAD probe (405 method not allowed, or
+      # 400/401/403 bot filtering) are retried as a streamed GET that is
+      # closed immediately — no body is ever downloaded.
+      if (response.status_code in GetFallbackStatusCodes):
         response = requests.get(url, headers=headers, timeout=timeout, stream=True, allow_redirects=True)
         # Close the streaming connection immediately to free the socket.
         response.close()
@@ -98,12 +127,15 @@ def CheckOneUrl(url: str, timeout: int, retries: int) -> tuple[int, str]:
       if (200 <= response.status_code < 400):
         return response.status_code, ""
       # Otherwise record the status code and try again.
+      lastStatusCode = response.status_code
       lastError = f"HTTP {response.status_code}"
     except requests.RequestException as exc:
       # Capture the request exception message for the final report.
+      lastStatusCode = 0
       lastError = f"{type(exc).__name__}: {exc}"
-  # All attempts failed; return zero status with the captured error.
-  return 0, lastError
+  # All attempts failed; return the last observed status code (zero only
+  # when every attempt raised an exception instead of answering HTTP).
+  return lastStatusCode, lastError
 
 
 def CollectUrls(rootPath: Path) -> list[tuple[str, str, str]]:
@@ -122,15 +154,27 @@ def CollectUrls(rootPath: Path) -> list[tuple[str, str, str]]:
     "example.org", "example.com", "grafana.example.com",
     "kubernetes.default.svc", "otel-collector",
     "github.com/org/", "github.com/owner/", "github.com/.../",
-    "github.com/example/",
+    "github.com/example/", "github.com/user/", "github.com/username/",
+    "your-domain.com", "yourdomain.com", "localhost",
   ]
   seen = set()
   collected = []
   # Walk every skill and harvest URLs from its raw file content.
   for doc in IterateSkills(rootPath):
     rawText = doc.SkillPath.read_text(encoding="utf-8")
+    # URLs inside fenced code blocks are instructional examples, not live
+    # references; strip every fenced block before extracting URLs.
+    unfencedLines = []
+    insideFence = False
+    for line in rawText.splitlines():
+      if (FencePattern.match(line)):
+        insideFence = (not insideFence)
+        continue
+      if (not insideFence):
+        unfencedLines.append(line)
+    unfencedText = "\n".join(unfencedLines)
     skillPath = RelativeToSkills(doc.SkillPath)
-    for url in ExtractUrls(rawText):
+    for url in ExtractUrls(unfencedText):
       # Skip GitHub badge URLs that always return 200 and carry no signal.
       if (IsGithubBadgeUrl(url)):
         continue
@@ -143,8 +187,8 @@ def CollectUrls(rootPath: Path) -> list[tuple[str, str, str]]:
       lowerUrl = cleanedUrl.lower()
       if (any(ph in lowerUrl for ph in placeholderHosts)):
         continue
-      # Skip template URLs with {placeholder} tokens.
-      if ("{" in cleanedUrl and "}" in cleanedUrl):
+      # Skip template URLs carrying any {placeholder} token, open or closed.
+      if ("{" in cleanedUrl):
         continue
       # Skip internal service names (http:// without a dot in hostname).
       if (cleanedUrl.startswith("http://") and "." not in cleanedUrl.split("//")[1].split("/")[0].split(":")[0]):
@@ -191,7 +235,7 @@ def RunChecks(rootPath: Path, timeout: int, console: Console) -> CheckReport:
     report.Results.append(result)
     if (isOk):
       report.Ok += 1
-    elif (statusCode in (403, 429)):
+    elif (statusCode in RefusedStatusCodes):
       report.RateLimited += 1
     elif (statusCode == 0 and ("NameResolution" in error or "ConnectionError" in error or "getaddrinfo" in error)):
       report.RateLimited += 1
@@ -226,10 +270,12 @@ def RenderReport(report: CheckReport, console: Console) -> None:
   table.add_column("Status", style="yellow")
   table.add_column("Error", style="white", overflow="fold")
   for r in report.Results:
-    if (not r.Ok):
-      # Show zero status codes as a hyphen for readability.
-      statusText = str(r.StatusCode) if (r.StatusCode) else "-"
-      table.add_row(r.Url, r.SkillName, statusText, r.Error)
+    # Blocked URLs (bot-filtered endpoints) are not broken; skip them.
+    if (r.Ok or r.Blocked):
+      continue
+    # Show zero status codes as a hyphen for readability.
+    statusText = str(r.StatusCode) if (r.StatusCode) else "-"
+    table.add_row(r.Url, r.SkillName, statusText, r.Error)
   console.print(table)
 
 
@@ -260,7 +306,8 @@ def Main(argv: list[str] | None = None) -> int:
     argv (list[str] | None): Optional argv override for tests.
 
   Returns:
-    int: Process exit code; non-zero when any URL is broken.
+    int: Process exit code; 1 when any URL is broken, 2 when nothing was
+      checked, 0 otherwise.
   """
   args = ParseArgs(argv)
   rootPath = Path(args.root).resolve()

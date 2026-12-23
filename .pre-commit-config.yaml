@@ -63,7 +63,21 @@ repos:
         stages: [ pre-commit ]
       - id: skillstack-manifest-check
         name: SkillStack manifest freshness check
-        entry: bash -c 'python scripts/GenerateManifest.py --output skills.yaml.next && git diff --no-color --exit-code skills.yaml skills.yaml.next'
+        entry: bash -c 'python scripts/GenerateManifest.py --output skills.yaml.next && git diff --no-color --exit-code skills.yaml skills.yaml.next && rm -f skills.yaml.next'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [ pre-commit ]
+      - id: skillstack-site-data-check
+        name: SkillStack site data freshness check
+        entry: python scripts/GenerateSiteIndex.py --check
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [ pre-commit ]
+      - id: skillstack-docs-links
+        name: SkillStack documentation link check
+        entry: python scripts/CheckMarkdownLinks.py
         language: system
         pass_filenames: false
         always_run: true

@@ -4,12 +4,14 @@
 
 ### A composable skill library with a maestro orchestrator that routes any task to the correct skill.
 
-[![Skills](https://img.shields.io/badge/Skills-237-blue)]()
-[![Themes](https://img.shields.io/badge/Themes-14-green)]()
-[![Maestro](https://img.shields.io/badge/Maestro-Orchestrator-orange)]()
-[![Status](https://img.shields.io/badge/Status-Under%20Review-ee4c2c)]()
-[![Version](https://img.shields.io/badge/Version-1.0-blue)]()
-[![License](https://img.shields.io/badge/License-MIT-yellow)]()
+[![Skills](https://img.shields.io/badge/Skills-236-blue)](#-master-index--all-236-skills)
+[![Themes](https://img.shields.io/badge/Themes-14-green)](#-master-index--all-236-skills)
+[![Maestro](https://img.shields.io/badge/Maestro-Orchestrator-orange)](maestro/SKILL.md)
+[![Site](https://img.shields.io/badge/Site-searchable_browser-1e3a8a?logo=github)](https://hossambalaha.github.io/skillstack/)
+[![Docs](https://img.shields.io/badge/Docs-ReadTheDocs-8ca1af?logo=readthedocs)](https://skillstack.readthedocs.io/)
+[![CI](https://img.shields.io/badge/CI-gates-green?logo=githubactions)](.github/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/Version-0.2.0-blueviolet)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/License-MIT_%C2%B7_CC_BY--NC_4.0-yellow)](LICENSE)
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)](https://www.python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Lightning-ee4c2c?logo=pytorch&logoColor=white)](https://lightning.ai)
@@ -34,7 +36,7 @@
 
 ## 📖 Overview
 
-SkillStack is a composable library of 237 skills, organized into 14 independent theme folders. Each skill lives in its
+SkillStack is a composable library of 236 skills, organized into 14 independent theme folders, plus the maestro orchestrator (237 `SKILL.md` files in total). Each skill lives in its own folder and is described by a `SKILL.md` file the agent loads on demand. The maestro at the root classifies any incoming task and routes it to the correct theme and skill. Prefer a search box over routing? The [project site](https://hossambalaha.github.io/skillstack/) browses every skill with instant search and filters
 own folder and is described by a `SKILL.md` file the agent loads on demand. A maestro orchestrator at the root
 classifies any incoming task and routes it to the correct theme and skill.
 
@@ -43,9 +45,7 @@ rest of the stack still works. The maestro routes by folder name, not by ordinal
 routing for the others. Add your own themes, fork the ones you want, or trim the stack down to a single theme — the
 maestro, the conventions, and the routing pattern all keep working.
 
-Each skill ships with a concrete workflow (When To Use → Workflow → Inputs → Outputs → Key Rules → Examples →
-References) and is written from scratch in the author's own words based on publicly documented best practices. No
-third-party skill content is reproduced verbatim.
+Each skill ships with a concrete workflow (When To Use → Workflow → Inputs → Outputs → Key Rules → Examples) and is written from scratch in the author's own words based on publicly documented best practices. No third-party skill content is reproduced verbatim.
 
 ## 🚀 Start Here
 
@@ -56,6 +56,26 @@ guess — route through the maestro.
 # Load maestro, then the routed skill
 maestro/SKILL.md → <theme>/<skill-name>/SKILL.md
 ```
+
+```mermaid
+flowchart LR
+    A["User task"] --> B["maestro/SKILL.md"]
+    B --> C{"Classify into<br/>one of 14 themes"}
+    C --> D["theme/skill/SKILL.md"]
+    D --> E["Agent follows<br/>the skill workflow"]
+    E --> F{"Another artifact<br/>needed?"}
+    F -- "yes" --> B
+    F -- "no" --> G["Deliverable"]
+```
+
+### The project surfaces
+
+| Surface | What it gives you | Where |
+| --- | --- | --- |
+| 🌐 **Project site** | The searchable skill browser, the how-tos, and the quickstart | [hossambalaha.github.io/skillstack](https://hossambalaha.github.io/skillstack/) |
+| 📖 **Documentation** | The full manuals with diagrams and reference catalogs | [skillstack.readthedocs.io](https://skillstack.readthedocs.io/) |
+| 🧠 **The library** | The 236 skills + maestro — plain Markdown, no install | This repository |
+| 🔌 **MCP server** | `list_skills`, `search_skills`, `get_skill`, `route_task` | [`mcp-server/`](mcp-server/) |
 
 ## 📁 Repo Layout
 
@@ -103,7 +123,7 @@ Some skills also have a `references/` subfolder with deeper rule files.
 - Inside the folder: one `SKILL.md`.
 - Optional `references/` subfolder for auxiliary rule files referenced by the main skill.
 
-## 📚 Master Index — All 237 Skills
+## 📚 Master Index — All 236 Skills
 
 <details><summary><strong>🛡️ <code>style-integrity/</code> — LaTeX, Prose & Coding Conventions</strong></summary>
 
@@ -143,7 +163,7 @@ Some skills also have a `references/` subfolder with deeper rule files.
 | 1  | [`modular-ml-architect`](ml-engineering/modular-ml-architect/SKILL.md)                     | Enforce modular Python conventions: 2-space indent, CamelCase, period-ended comments.    | `ml-engineering/modular-ml-architect/SKILL.md`           |
 | 2  | [`reproducible-experiment-runner`](ml-engineering/reproducible-experiment-runner/SKILL.md) | Setup reproducible experiments: device resolution, seeds, dual logging, 4-split folders. | `ml-engineering/reproducible-experiment-runner/SKILL.md` |
 | 3  | [`data-leakage-guard`](ml-engineering/data-leakage-guard/SKILL.md)                         | Enforce train/val/test isolation; fit preprocessing on train only.                       | `ml-engineering/data-leakage-guard/SKILL.md`             |
-| 4  | [`statistical-validation-rigor`](ml-engineering/statistical-validation-rigor/SKILL.md)     | Bootstrap CIs, paired t-test/Wilcoxon/McNemar, AUC branching.                            | `ml-engineering/statistical-validation-rigor/SKILL.md`   |
+| 4  | [`statistical-validation-rigour`](ml-engineering/statistical-validation-rigour/SKILL.md)     | Bootstrap CIs, paired t-test/Wilcoxon/McNemar, AUC branching.                            | `ml-engineering/statistical-validation-rigour/SKILL.md`   |
 | 5  | [`hyperparameter-tuner`](ml-engineering/hyperparameter-tuner/SKILL.md)                     | Optuna Bayesian optimization (TPE, median pruner, multi-fidelity).                       | `ml-engineering/hyperparameter-tuner/SKILL.md`           |
 | 6  | [`model-explainer`](ml-engineering/model-explainer/SKILL.md)                               | SHAP/LIME/Integrated-Gradients explanations and plots.                                   | `ml-engineering/model-explainer/SKILL.md`                |
 | 7  | [`pytorch-lightning-scaffold`](ml-engineering/pytorch-lightning-scaffold/SKILL.md)         | Scaffold LightningModule, DataModule, Callbacks, Loggers.                                | `ml-engineering/pytorch-lightning-scaffold/SKILL.md`     |
@@ -259,7 +279,7 @@ Some skills also have a `references/` subfolder with deeper rule files.
 | 1  | [`ai-text-detector`](ai-text/ai-text-detector/SKILL.md)                               | Detect AI text using 6-category tells with S1-S4 severity.    | `ai-text/ai-text-detector/SKILL.md`                |
 | 2  | [`ai-text-humanizer`](ai-text/ai-text-humanizer/SKILL.md)                             | Rewrite AI text to restore natural voice, preserving facts.   | `ai-text/ai-text-humanizer/SKILL.md`               |
 | 3  | [`perplexity-burstiness-scorer`](ai-text/perplexity-burstiness-scorer/SKILL.md)       | Compute perplexity and burstiness statistics for a text.      | `ai-text/perplexity-burstiness-scorer/SKILL.md`    |
-| 4  | [`ai-tell-catalog`](ai-text/ai-tell-catalog/SKILL.md)                                 | Reference catalog of 26 AI tells organized by category.       | `ai-text/ai-tell-catalog/SKILL.md`                 |
+| 4  | [`ai-tell-catalogue`](ai-text/ai-tell-catalogue/SKILL.md)                                 | Reference catalog of 26 AI tells organized by category.       | `ai-text/ai-tell-catalogue/SKILL.md`                 |
 | 5  | [`severity-classifier`](ai-text/severity-classifier/SKILL.md)                         | Classify detected tells into S1/S2/S3/S4 severity.            | `ai-text/severity-classifier/SKILL.md`             |
 | 6  | [`voice-profile-matcher`](ai-text/voice-profile-matcher/SKILL.md)                     | Match a target author voice profile (vocabulary, rhythm).     | `ai-text/voice-profile-matcher/SKILL.md`           |
 | 7  | [`chatbot-residue-cleaner`](ai-text/chatbot-residue-cleaner/SKILL.md)                 | Remove "I hope this helps", "Great question!" residue.        | `ai-text/chatbot-residue-cleaner/SKILL.md`         |
@@ -518,9 +538,9 @@ then load the next.
 | `train-val-test-splitter` → `data-leakage-guard` → `seed-and-device-resolver` → `experiment-folder-organizer`                                      | Split → isolate → seed → folder           |
 | `dataset-adapter-builder` → `image-dataset-loader` → `data-leakage-guard` → `modular-ml-architect`                                                 | Adapter → loader → isolation → code style |
 | `pytorch-lightning-scaffold` → `mixed-precision-trainer` → `early-stopping-configurator` → `model-checkpoint-manager`                              | Lightning → AMP → early stop → checkpoint |
-| `hyperparameter-tuner` → `early-stopping-configurator` → `model-checkpoint-manager` → `metrics-computation-suite` → `statistical-validation-rigor` | Tune → stop → save → metrics → stats      |
+| `hyperparameter-tuner` → `early-stopping-configurator` → `model-checkpoint-manager` → `metrics-computation-suite` → `statistical-validation-rigour` | Tune → stop → save → metrics → stats      |
 | `transformer-finetuner` → `model-explainer` → `ablation-study-runner` → `cross-validation-engine`                                                  | Train → explain → ablate → CV             |
-| `baseline-model-zoo` → `metrics-computation-suite` → `statistical-validation-rigor` → `ablation-study-runner`                                      | Baselines → metrics → stats → ablations   |
+| `baseline-model-zoo` → `metrics-computation-suite` → `statistical-validation-rigour` → `ablation-study-runner`                                      | Baselines → metrics → stats → ablations   |
 | `inference-pipeline-builder` → `model-checkpoint-manager` → `metrics-computation-suite`                                                            | Deploy → load → evaluate                  |
 
 ### 🔬 Data Engineering Chains
@@ -559,7 +579,7 @@ then load the next.
 
 | Chain                                                                                                                                                   | Why                                                          |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
-| `ai-text-detector` → `severity-classifier` → `ai-tell-catalog` → `ai-text-humanizer` → `grace-degradation-protocol` → `multi-engine-verification`       | Detect → classify → catalog → humanize → degrade → re-verify |
+| `ai-text-detector` → `severity-classifier` → `ai-tell-catalogue` → `ai-text-humanizer` → `grace-degradation-protocol` → `multi-engine-verification`       | Detect → classify → catalog → humanize → degrade → re-verify |
 | `ai-text-detector` → `citation-hallucination-detector` → `ai-watermark-detector` → `perplexity-burstiness-scorer` → `multi-engine-verification`         | Multi-signal detection suite                                 |
 | `ai-text-humanizer` → `chatbot-residue-cleaner` → `inflation-stripper` → `staging-tell-remover` → `rhythm-by-rule-fixer` → `formatting-by-rule-cleaner` | Humanizer sub-skills in sequence                             |
 | `voice-profile-matcher` → `ai-text-humanizer` → `multi-engine-verification`                                                                             | Match voice → humanize → verify                              |
@@ -641,9 +661,9 @@ then load the next.
 
 | Chain                                                                                                                                                                                                                                                                                                                      | Why                                                                                                                         |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| `research-ideation-planner` → `research-repo-builder` → `coding-conventions-enforcer` → `reproducible-experiment-runner` → `statistical-validation-rigor` → `journal-manuscript-writer` → `latex-style-guard` → `bibtex-citation-manager` → `zero-fabrication-guard` → `publication-figure-maker` → `project-zip-packager` | Idea → repo → code → experiments → stats → manuscript → LaTeX → BibTeX → verify → figures → ZIP                             |
+| `research-ideation-planner` → `research-repo-builder` → `coding-conventions-enforcer` → `reproducible-experiment-runner` → `statistical-validation-rigour` → `journal-manuscript-writer` → `latex-style-guard` → `bibtex-citation-manager` → `zero-fabrication-guard` → `publication-figure-maker` → `project-zip-packager` | Idea → repo → code → experiments → stats → manuscript → LaTeX → BibTeX → verify → figures → ZIP                             |
 | `peer-review-simulator` → `claim-source-tracer` → `zero-fabrication-guard` → `cross-reference-validator` → `bibtex-citation-manager` → `doi-verifier`                                                                                                                                                                      | Review → trace → verify → cross-ref → BibTeX → DOI                                                                          |
-| `etl-pipeline-builder` → `data-quality-validator` → `feature-engineering-toolkit` → `train-val-test-splitter` → `data-leakage-guard` → `hyperparameter-tuner` → `model-explainer` → `ablation-study-runner` → `metrics-computation-suite` → `statistical-validation-rigor`                                                 | Full ML pipeline from raw data to validated metrics                                                                         |
+| `etl-pipeline-builder` → `data-quality-validator` → `feature-engineering-toolkit` → `train-val-test-splitter` → `data-leakage-guard` → `hyperparameter-tuner` → `model-explainer` → `ablation-study-runner` → `metrics-computation-suite` → `statistical-validation-rigour`                                                 | Full ML pipeline from raw data to validated metrics                                                                         |
 | `inference-pipeline-builder` → `response-quality-scorer` → `groundedness-verifier` → `factuality-checker` → `hallucination-detector` → `safety-classifier` → `pii-leak-detector` → `bias-auditor` → `alignment-evaluator`                                                                                                  | Deploy LLM → judge output quality → verify grounding → check facts → catch hallucinations → safety → PII → bias → alignment |
 | `evaluation-harness-builder` → `llm-as-judge-evaluator` → `response-quality-scorer` → `consistency-checker` → `factuality-checker` → `reference-accuracy-checker` → `numeric-accuracy-verifier` → `code-output-validator`                                                                                                  | Build eval suite → judge → score → consistency → factuality → references → numerics → code                                  |
 
@@ -693,41 +713,58 @@ Framework-mandated lowercase (`forward`, `backward`, `training_step`, `validatio
 
 | File                              | Purpose                                                           |
 |-----------------------------------|-------------------------------------------------------------------|
-| `LICENSE`                         | MIT License (2026, Hossam Magdy Balaha)                           |
+| `LICENSE`                         | Dual license: MIT (code/tooling) · CC BY-NC 4.0 (skill content)  |
+| `CHANGELOG.md`                    | Keep-a-Changelog release history                                 |
+| `KNOWN-ISSUES.md`                 | Documented limits with reasons and workarounds                   |
+| `IP_NOTICE.md`                    | Intellectual-property protection notice for the skill content    |
+| `ATTRIBUTION.md`                  | Third-party component credits (from actual dependency metadata)  |
+| `DISCLAIMER.md`                   | Liability, AI-content, and no-professional-advice disclaimers    |
+| `FEATURE-MATRIX.md`               | The code-first feature inventory                                 |
 | `.gitignore`                      | Python + Data + IDE patterns                                      |
 | `NOTICE`                          | Defensive attribution (original work, paraphrased best practices) |
 | `CONTRIBUTING.md`                 | How to report bugs, suggest changes, author new skills            |
 | `CODE_OF_CONDUCT.md`              | Contributor Covenant v2.1                                         |
 | `.pre-commit-config.yaml`         | Auto-run linter + ruff on every commit                            |
 | `requirements-scripts.txt`        | Pinned deps for the `scripts/` utilities                          |
+| `requirements-optional.txt`       | On-demand extras (streamlit, graphviz, matplotlib, favicon suite)  |
 | `SECURITY.md`                     | GitHub security policy (vulnerability reporting)                  |
 | `FUNDING.yml`                     | GitHub Sponsors / Ko-fi config                                    |
 | `CITATION.cff`                    | Citation File Format for "Cite this repository" button            |
 | `Makefile`                        | `make lint`, `make manifest`, `make health`, etc.                 |
 | `justfile`                        | Modern alternative to Makefile                                    |
+| `make.bat`                        | Stock-Windows twin of the Makefile (`make.bat lint`, `make.bat zip`) |
 | `.devcontainer/devcontainer.json` | VS Code Dev Container config                                      |
 
 ### Python Utility Scripts (`scripts/`)
 
 All scripts follow the repo's strict coding conventions. Install deps: `pip install -r requirements-scripts.txt`.
+Optional extras (the Streamlit browser, the Graphviz renderer, the docs figures, the favicon suite) live in
+`requirements-optional.txt` — the core gates never need them.
 
 | Script                | Purpose                                                      | CLI                                                            |
 |-----------------------|--------------------------------------------------------------|----------------------------------------------------------------|
 | `GenerateManifest.py` | Walk all skills, write `skills.yaml` manifest                | `python scripts/GenerateManifest.py [--check]`                 |
 | `LintSkills.py`       | Validate every SKILL.md (frontmatter, sections, line count)  | `python scripts/LintSkills.py [skill-path]`                    |
-| `CheckLinks.py`       | HEAD-request every URL in every skill's References           | `python scripts/CheckLinks.py [--timeout 5]`                   |
-| `VerifyCitations.py`  | Verify arXiv IDs and DOIs cited in skills                    | `python scripts/VerifyCitations.py`                            |
-| `CoverageReport.py`   | Generate `docs/Coverage.md` (per-skill stats)                | `python scripts/CoverageReport.py`                             |
+| `CheckLinks.py`       | Live-check every URL referenced by a skill (HEAD with a GET fallback)           | `python scripts/CheckLinks.py [--timeout 5]`                   |
+| `VerifyCitations.py`  | Verify arXiv IDs and DOIs cited in skills (14 live citations)                    | `python scripts/VerifyCitations.py`                            |
+| `CoverageReport.py`   | Generate `docs/coverage.md` (per-skill stats)                | `python scripts/CoverageReport.py [--check]`                             |
 | `Skill.py`            | Skill CLI: list, search, show, validate, graph, tags, health | `python scripts/Skill.py <command>`                            |
 | `Audit.py`            | Log skill invocations to `.audit-log.jsonl`                  | `python scripts/Audit.py log <skill> [--input f] [--output f]` |
 | `CacheSkill.py`       | Concatenate SKILL.md + references/ into one context blob     | `python scripts/CacheSkill.py <skill-name> [--all]`            |
-| `SkillHealth.py`      | Generate `docs/health.html` dashboard                        | `python scripts/SkillHealth.py`                                |
+| `SkillHealth.py`      | Generate `docs/health.html` dashboard                        | `python scripts/SkillHealth.py [--check]`                                |
 | `GraphvizChains.py`   | Generate `docs/skill-graph.svg` dependency graph             | `python scripts/GraphvizChains.py`                             |
 | `ExportAnthropic.py`  | Export to Anthropic Agent Skills format                      | `python scripts/ExportAnthropic.py [--out export/anthropic]`   |
 | `SkillBrowser.py`     | Streamlit app for browsing skills in a browser               | `streamlit run scripts/SkillBrowser.py`                        |
 | `ExportCollection.py` | Export all cited papers as BibTeX `.bib`                     | `python scripts/ExportCollection.py`                           |
-| `SmokeTest.py`        | Smoke test harness (parse + execute fenced code)             | `python scripts/SmokeTest.py`                                  |
-| `TestMaestro.py`      | Maestro routing test suite (50 cases)                        | `python scripts/TestMaestro.py`                                |
+| `SmokeTest.py`        | Smoke test harness (parse + run fenced code in an isolated temp dir) | `python scripts/SmokeTest.py`                           |
+| `TestMaestro.py`      | Maestro routing test suite (76 cases: 60 en, 8 ar, 8 zh)         | `python scripts/TestMaestro.py`                                |
+| `CheckRepo.py`        | Governance gate: files, versions, counts, banned strings     | `python scripts/CheckRepo.py`                                  |
+| `PackRelease.py`     | Build the version-named release archive (portable `make zip`) | `python scripts/PackRelease.py`                                |
+| `CheckMarkdownLinks.py` | Verify relative links in README + docs                      | `python scripts/CheckMarkdownLinks.py`                         |
+| `GenerateSiteIndex.py` | Generate the site search index, sitemap, and service worker | `python scripts/GenerateSiteIndex.py [--check]`                |
+| `GenerateCharts.py`   | Render the script-counted docs figures                       | `python scripts/GenerateCharts.py`                             |
+| `GenerateFavicons.py` | Generate the favicon suite, OG card, and QR                  | `python scripts/GenerateFavicons.py`                           |
+| `CheckSite.py`        | Validate the site bundle before deploy                       | `python scripts/CheckSite.py`                                  |
 
 ### Skill CLI — Many Examples
 
@@ -837,7 +874,7 @@ python scripts/Skill.py health
 #   Total skills: 237
 #   Average lines: 109.5
 #   % with examples: 99.6% (236/237)
-#   % with references: 99.6% (236/237)
+#   % with references: 0.0% (0/237)
 ```
 
 ### Other Scripts — Many Examples
@@ -901,13 +938,13 @@ python scripts/VerifyCitations.py
 #   Failures: 0
 ```
 
-#### `CoverageReport.py` — generate `docs/Coverage.md`
+#### `CoverageReport.py` — generate `docs/coverage.md`
 
 ```bash
 # Generate the per-skill coverage report.
 python scripts/CoverageReport.py
 
-# Output: docs/Coverage.md (Markdown table with line count, has-examples, has-references per skill).
+# Output: docs/coverage.md (Markdown table with line count, has-examples, has-references per skill).
 ```
 
 #### `SkillHealth.py` — generate `docs/health.html` dashboard
@@ -974,8 +1011,8 @@ python scripts/CacheSkill.py --all
 
 | Path                   | Source                                                                   |
 |------------------------|--------------------------------------------------------------------------|
-| `skills.yaml`          | `GenerateManifest.py` — machine-readable manifest of all 237+ skills     |
-| `docs/Coverage.md`     | `CoverageReport.py` — per-skill line count, has-examples, has-references |
+| `skills.yaml`          | `GenerateManifest.py` — machine-readable manifest of all 236 skills     |
+| `docs/coverage.md`     | `CoverageReport.py` — per-skill line count, has-examples, has-references |
 | `docs/health.html`     | `SkillHealth.py` — visual dashboard                                      |
 | `docs/skill-graph.svg` | `GraphvizChains.py` — skill dependency graph                             |
 | `export/anthropic/`    | `ExportAnthropic.py` — Anthropic-format export                           |
@@ -984,22 +1021,22 @@ python scripts/CacheSkill.py --all
 
 | File                       | Purpose                                                                   |
 |----------------------------|---------------------------------------------------------------------------|
-| `docs/QUICKSTART.md`       | 5-minute quickstart (load maestro → route → ship)                         |
-| `docs/COOKBOOK.md`         | 20 concrete scenarios → ordered skill chains                              |
-| `docs/FAQ.md`              | 28 Q&A pairs (adding themes, disabling skills, MCP, etc.)                 |
-| `docs/COMPARISON.md`       | How SkillStack differs from Anthropic skills, SkillDB, OpenAI Evals, etc. |
-| `docs/AUTHORING_GUIDE.md`  | Canonical template + rules for writing a new skill                        |
-| `docs/Coverage.md`         | Auto-generated per-skill coverage report                                  |
+| `docs/quickstart.md`       | 5-minute quickstart (load maestro → route → ship)                         |
+| `docs/cookbook.md`         | 20 concrete scenarios → ordered skill chains                              |
+| `docs/faq.md`              | 28 Q&A pairs (adding themes, disabling skills, MCP, etc.)                 |
+| `docs/comparison.md`       | How SkillStack differs from Anthropic skills, SkillDB, OpenAI Evals, etc. |
+| `docs/authoring-guide.md`  | Canonical template + rules for writing a new skill                        |
+| `docs/coverage.md`         | Auto-generated per-skill coverage report                                  |
 | `docs/health.html`         | Auto-generated skill health dashboard                                     |
 | `docs/skill-graph.svg`     | Auto-generated skill dependency graph                                     |
-| `docs/SECURITY.md`         | Detailed security guide                                                   |
-| `docs/DATA_PRIVACY.md`     | Per-skill data flow table (what data goes where)                          |
-| `docs/THREAT_MODEL.md`     | Threat model document                                                     |
-| `docs/ROADMAP.md`          | Public roadmap (v1.0 released, v1.1 planned, v2.0 considering)            |
-| `docs/GOVERNANCE.md`       | Governance model (BDFL until v2.0)                                        |
-| `docs/USE_CASES.md`        | 15 user stories with skill chains                                         |
-| `docs/CHANGELOG_SKILLS.md` | Skill-level changelog                                                     |
-| `docs/BY_TAG.md`           | Tag-based browse page                                                     |
+| `docs/security.md`         | Detailed security guide                                                   |
+| `docs/data-privacy.md`     | Per-skill data flow table (what data goes where)                          |
+| `docs/threat-model.md`     | Threat model document                                                     |
+| `docs/roadmap.md`          | Public roadmap (v1.0 released, v1.1 planned, v2.0 considering)            |
+| `docs/governance.md`       | Governance model (BDFL until v2.0)                                        |
+| `docs/use-cases.md`        | 15 user stories with skill chains                                         |
+| `docs/changelog-skills.md` | Skill-level changelog                                                     |
+| `docs/by-tag.md`           | Tag-based browse page                                                     |
 
 ### Per-Theme READMEs
 
@@ -1014,7 +1051,7 @@ Each theme folder has its own `README.md` mini-index (skill table with difficult
 
 ### MCP Server (`mcp-server/`)
 
-Expose all 237 skills via the Model Context Protocol so any MCP client (Claude Desktop, Cursor, etc.) can load them on
+Expose all 236 skills via the Model Context Protocol so any MCP client (Claude Desktop, Cursor, etc.) can load them on
 demand.
 
 ```bash
@@ -1490,7 +1527,7 @@ SkillStack provides tools; it does **not** guarantee:
 - 🏥 **Clinical, legal, or financial safety**: No skill in this repository provides medical, legal, or financial advice.
   Outputs from these skills must not be used to make clinical, legal, or financial decisions without independent expert
   review.
-- 🔬 **Scientific validity**: Using `statistical-validation-rigor` or `reproducible-experiment-runner` does not
+- 🔬 **Scientific validity**: Using `statistical-validation-rigour` or `reproducible-experiment-runner` does not
   guarantee your study is methodologically sound or its conclusions are correct. These skills enforce procedural
   discipline, not scientific truth.
 
@@ -1550,6 +1587,10 @@ run such a skill:
 
 </details>
 
+> The full legal text of every clause above lives in [`DISCLAIMER.md`](DISCLAIMER.md), the license terms in
+> [`LICENSE`](LICENSE) (MIT for code and tooling · CC BY-NC 4.0 for the skill content), the author's reserved rights in
+> [`IP_NOTICE.md`](IP_NOTICE.md), and the third-party credits in [`ATTRIBUTION.md`](ATTRIBUTION.md). Documented
+> platform limits live in [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md).
 
 ---
 
@@ -1557,6 +1598,6 @@ run such a skill:
 
 **SkillStack** — *Drop themes. Chain skills. Ship work.*
 
-Built with rigor by **Hossam Magdy Balaha** · MIT License · 2026
+Built with rigor by **Hossam Magdy Balaha** · Skills CC BY-NC 4.0 · Tooling MIT · 2026
 
 </div>

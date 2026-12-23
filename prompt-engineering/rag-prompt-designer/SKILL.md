@@ -118,3 +118,7 @@ def BuildRagPrompt(Question, Chunks, SystemTemplate):
   # Substitute the question and context into the system template.
   return SystemTemplate.replace("{{Question}}", Question).replace("{{Context}}", WrappedContext)
 ```
+
+## References
+
+- Lewis et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. NeurIPS — [arXiv:2005.11401](https://arxiv.org/abs/2005.11401).

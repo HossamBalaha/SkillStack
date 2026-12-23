@@ -1,0 +1,26 @@
+name: Docs errata
+description: Something in the docs, the site, or the README is wrong.
+labels: [ "documentation" ]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the error?
+      description: The file and section, or the site page — e.g. docs/QUICKSTART.md → "Route a sample task", or site/how-tos.html.
+      placeholder: docs/FILE.md → section
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What is wrong, and what should it say?
+      description: Quote the wrong text and state the correction.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know?
+      description: The code, script output, or count that contradicts the docs.
+    validations:
+      required: true

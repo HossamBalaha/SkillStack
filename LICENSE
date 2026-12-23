@@ -1,6 +1,68 @@
-MIT License
+SkillStack — Dual License
+==========================
 
 Copyright (c) 2026 Hossam Magdy Balaha
+
+SkillStack is dual-licensed. The license that applies to a file depends on
+what the file is, as follows:
+
+| File class | Files covered | License |
+| --- | --- | --- |
+| Skill content (the library itself) | Every `SKILL.md`, `LITE.md`, `SKILL.ar.md`, and `SKILL.zh.md` under the 14 theme folders and under `maestro/` | **CC BY-NC 4.0** (see §A) |
+| Code and tooling | `scripts/`, `mcp-server/`, `docs/`, `site/`, `Makefile`, `justfile`, `.github/`, `.devcontainer/`, configuration files, and every other file in the repository | **MIT** (see §B) |
+
+In plain language: the skills themselves — the workflows, key rules,
+examples, and routing tables that make SkillStack valuable — may be used,
+shared, and adapted freely for personal, academic, and other
+non-commercial purposes with attribution, but they are NOT free for
+commercial use. The surrounding tooling (linters, generators, the MCP
+server, the docs system, the site) is permissively licensed MIT so it can
+be reused without friction.
+
+If you want to use the skill content commercially — in a product, a
+service, a paid course, or a derivative work — you need separate written
+permission from the author (see `IP_NOTICE.md` §8 for the contact path).
+
+---
+
+§A — Creative Commons Attribution-NonCommercial 4.0 International
+------------------------------------------------------------------
+
+The skill content is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+You are free to:
+
+  * Share — copy and redistribute the skill content in any medium or
+    format.
+  * Adapt — remix, transform, and build upon the skill content.
+
+Under the following terms:
+
+  * Attribution — you must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the author
+    endorses you or your use.
+  * NonCommercial — you may NOT use the skill content for commercial
+    purposes.
+  * No additional restrictions — you may not apply legal terms or
+    technological measures that legally restrict others from doing
+    anything the license permits.
+
+To view the full legal code of this license, visit:
+
+    https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The full legal text is the authoritative version; the summary above is
+provided for readability only. The notice in `NOTICE` governs
+attribution requirements for the skill content.
+
+---
+
+§B — MIT License
+-----------------
+
+The code and tooling are licensed under the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

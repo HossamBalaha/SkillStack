@@ -1,0 +1,49 @@
+# Security Insights — SkillStack.
+#
+# The OSSF Security Insights posture summary. GitHub surfaces this file on
+# the repository's Security tab once it validates. Every value below states
+# what the code ACTUALLY enforces — aspirational bullets are structured
+# misinformation and are not used here.
+version: 0.0.1
+project:
+  name: "SkillStack"
+  display_name: "SkillStack"
+  description: "A composable library of 236 skills across 14 themes that an LLM agent loads on demand, with a maestro orchestrator that routes any task to the correct skill."
+  logo: "https://hossambalaha.github.io/skillstack/assets/android-chrome-512x512.png"
+  website: "https://hossambalaha.github.io/skillstack/"
+  repository: "https://github.com/HossamBalaha/skillstack"
+  license: "MIT (code and tooling); CC BY-NC 4.0 (skill content)"
+  security:
+    audits: []
+    assessments: []
+    scanners: []
+header:
+  schema-url: "https://raw.githubusercontent.com/ossf/security-insights-spec/main/schema/v0.0.1/schema.json"
+  schema-version: "0.0.1"
+  last-updated: "2026-12-23"
+repositories:
+  - name: "skillstack"
+    url: "https://github.com/HossamBalaha/skillstack"
+    security:
+      security-policy: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
+      vulnerability-reporting: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
+      vulnerability-reporting-accepts: "https://github.com/HossamBalaha/skillstack/blob/main/SECURITY.md"
+      vulnerability-reporting-languages: [ "en" ]
+      dependency-manifests:
+        - "requirements-scripts.txt"
+        - "mcp-server/package.json"
+      security-features:
+        - "CI gates on every push and pull request: the skill linter, the manifest freshness check, the smoke test, the 60-case maestro routing suite, and a governance check that fails on banned strings, stale versions, and forbidden artifacts."
+        - "The site ships a restrictive Content-Security-Policy, a Permissions-Policy, a frame-buster, and a strict-origin referrer policy on every page."
+        - "The MCP server validates skill frontmatter at startup and refuses malformed YAML rather than loading it."
+        - "No secrets, tokens, or credentials are stored in the tree; the audit log and export trees are gitignored and never shipped."
+      security-testing:
+        - tool: "CodeQL"
+          url: "https://github.com/HossamBalaha/skillstack/blob/main/.github/workflows/codeql.yml"
+          checks: [ "security-extended" ]
+        - tool: "Dependabot"
+          url: "https://github.com/HossamBalaha/skillstack/blob/main/.github/dependabot.yml"
+      issue-tracker:
+        url: "https://github.com/HossamBalaha/skillstack/issues"
+        accepts: "public issues; security reports route privately per SECURITY.md"
+      vulnerability-alerts: "GitHub Dependabot alerts enabled"

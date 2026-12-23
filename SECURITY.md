@@ -102,7 +102,7 @@ In return, we will:
 
 - Acknowledge your report in the fix release notes (unless you prefer to remain
   anonymous).
-- Credit you in `docs/CHANGELOG_SKILLS.md` under the relevant version.
+- Credit you in `docs/changelog-skills.md` under the relevant version.
 - Coordinate public disclosure timing with you.
 
 ## Security Review Process
@@ -137,4 +137,4 @@ The sole security contact is the project maintainer:
 - GitHub: [@HossamBalaha](https://github.com/HossamBalaha)
 
 A backup contact will be added if and when a co-maintainer is appointed (see
-`docs/GOVERNANCE.md` for the maintainer-succession plan).
+`docs/governance.md` for the maintainer-succession plan).

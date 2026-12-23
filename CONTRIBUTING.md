@@ -2,9 +2,10 @@
 
 First off — thank you for taking the time to contribute to **SkillStack**. 🧱
 
-SkillStack is a composable library of 168 skills across 9 independent theme
+SkillStack is a composable library of 236 skills across 14 independent theme
 folders. The project is authored and maintained by **Hossam Magdy Balaha** and
-released under the MIT License. This document explains how to file bugs,
+dual-licensed (code and tooling under MIT; skill content under CC BY-NC 4.0 —
+see [`LICENSE`](./LICENSE)). This document explains how to file bugs,
 propose changes, set up a local dev environment, and author brand-new skills
 that fit the existing stack.
 
@@ -12,7 +13,7 @@ that fit the existing stack.
 > Lint before you push with `python scripts/LintSkills.py`. Follow the
 > five-rule Python style in
 > [`style-integrity/coding-conventions-enforcer/SKILL.md`](./style-integrity/coding-conventions-enforcer/SKILL.md).
-> Read [`docs/AUTHORING_GUIDE.md`](./docs/AUTHORING_GUIDE.md) before writing a
+> Read [`docs/authoring-guide.md`](./docs/authoring-guide.md) before writing a
 > new skill.
 
 ---
@@ -102,9 +103,12 @@ pre-commit install
 # 5. Run the linter to confirm the local tree is clean.
 python scripts/LintSkills.py
 
-# 6. (Optional) Re-run the manifest generator and link checker.
+# 6. Re-run the generators after any skill change.
 python scripts/GenerateManifest.py
-python scripts/CheckLinks.py
+python scripts/GenerateSiteIndex.py
+
+# 7. Run the full local CI gate (what CI runs on every push).
+make ci-local
 ```
 
 That's it. There is no package to build and no compiled artifact — every
@@ -244,7 +248,7 @@ the pre-commit hooks pass.
 
 ## Authoring a New Skill
 
-Read the full guide at [`docs/AUTHORING_GUIDE.md`](./docs/AUTHORING_GUIDE.md)
+Read the full guide at [`docs/authoring-guide.md`](./docs/authoring-guide.md)
 before you start. The short version:
 
 1. **Pick the theme.** SkillStack has 9 theme folders. Pick exactly one. If
@@ -286,11 +290,14 @@ rename, or remove a skill:
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the
-[MIT License](./LICENSE) that covers this repository. You also confirm that
+By contributing, you agree that your contributions are licensed under the
+repository's [dual license](./LICENSE): **code and tooling** (scripts, the MCP
+server, the docs system, the site) under the MIT License, and **skill content**
+(every `SKILL.md` and its variants) under CC BY-NC 4.0. You also confirm that
 your contributions are your own original work, written in your own words, and
 do not reproduce third-party proprietary content verbatim. See
-[`NOTICE`](./NOTICE) for the project's attribution and provenance statement.
+[`NOTICE`](./NOTICE) for the attribution statement and [`IP_NOTICE.md`](./IP_NOTICE.md)
+for the rights the author reserves over the skill content.
 
 ---
 

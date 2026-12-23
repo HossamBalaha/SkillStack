@@ -1,0 +1,106 @@
+# Publish the SkillStack site to GitHub Pages.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — every push to the default branch that touches the site
+#      (site/** — the pages, the generated data, the service worker), the
+#      skills or the maestro (they feed the generated search index), the
+#      generator scripts, or this workflow file — plus a manual run.
+#   2. GATE — the site bundle is validated before anything uploads: the
+#      entrypoints exist, every referenced local asset resolves, no
+#      root-absolute URL breaks the /skillstack/ subpath, the generated
+#      search index is fresh against the tree, and the identifier quintet
+#      (canonical, og:url, sitemap, robots) agrees. A broken page fails
+#      the deploy loudly instead of shipping.
+#   3. DEPLOY — the bundle is uploaded as the Pages artifact and deployed
+#      through the official Pages actions; the URL updates in about a
+#      minute. No gh-pages branch is ever created.
+#
+# ONE-TIME SETUP — Settings → Pages → Build and deployment → Source:
+# "GitHub Actions" (the configure-pages step tries to set this
+# automatically; restricted accounts may need the one manual flip).
+name: Publish the site to GitHub Pages
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - "site/**"
+      - "academic-research/**"
+      - "ai-output-judgement/**"
+      - "ai-text/**"
+      - "data-engineering/**"
+      - "data-storytelling/**"
+      - "devops/**"
+      - "ethics-compliance/**"
+      - "ml-engineering/**"
+      - "project-tooling/**"
+      - "prompt-engineering/**"
+      - "style-integrity/**"
+      - "teaching-pedagogy/**"
+      - "visualization/**"
+      - "writing-citation/**"
+      - "maestro/**"
+      - "scripts/**"
+      - "CITATION.cff"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Grant the workflow the permissions Pages deployment needs.
+permissions:
+  contents: "read"
+  pages: "write"
+  id-token: "write"
+
+# Ensure only one deployment runs at a time.
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: "Validate & bundle the site"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Install the helper-script dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-scripts.txt
+
+      - name: "Regenerate the site data from the tree"
+        run: python scripts/GenerateSiteIndex.py
+
+      - name: "Validate the site bundle"
+        run: python scripts/CheckSite.py
+
+      - name: "Configure GitHub Pages"
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: "Upload Pages artifact"
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "site"
+
+  deploy:
+    name: "Deploy to GitHub Pages"
+    needs: "build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: "github-pages"
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      - name: "Deploy to GitHub Pages"
+        id: "deployment"
+        uses: actions/deploy-pages@v5

@@ -1,7 +1,7 @@
 # SkillStack MCP Server
 
 A Model Context Protocol (MCP) server that exposes the
-[SkillStack](../README.md) **168-skill / 9-theme** library to any MCP-aware
+[SkillStack](../README.md) **236-skill / 14-theme** library to any MCP-aware
 client (Claude Desktop, Cursor, Cline, Continue, ...).
 
 It lets the agent answer questions like *"which skill should I load for this
@@ -19,7 +19,7 @@ having to grep the repo every time.
 
 ## How it works
 
-The server walks `../` (the `skills/` directory) at startup, finds every
+The server walks `../` (the repository root, where the 14 theme folders live) at startup, finds every
 `**/SKILL.md` file (excluding `maestro/SKILL.md`, which is the router itself),
 parses the YAML frontmatter with `js-yaml`, and builds an in-memory index.
 The parser is **tolerant of malformed YAML** — if a SKILL.md has a broken
@@ -33,7 +33,7 @@ the most frequent terms.
 ## Install
 
 ```bash
-cd /home/z/my-project/skills/mcp-server
+cd /home/z/my-project/skillstack/mcp-server
 npm install
 ```
 
@@ -70,7 +70,7 @@ If you want a true end-to-end test, install the
 and point it at this server:
 
 ```bash
-npx @modelcontextprotocol/inspector node /home/z/my-project/skills/mcp-server/index.js
+npx @modelcontextprotocol/inspector node /home/z/my-project/skillstack/mcp-server/index.js
 ```
 
 ## Register with Claude Desktop
@@ -86,7 +86,7 @@ an entry under `mcpServers`:
     "skillstack": {
       "command": "node",
       "args": [
-        "/home/z/my-project/skills/mcp-server/index.js"
+        "/home/z/my-project/skillstack/mcp-server/index.js"
       ],
       "env": {
         // Optional: override the skills root. Defaults to the parent of the
@@ -116,7 +116,7 @@ Edit `.cursor/mcp.json` in your project (or the global one at
     "skillstack": {
       "command": "node",
       "args": [
-        "/home/z/my-project/skills/mcp-server/index.js"
+        "/home/z/my-project/skillstack/mcp-server/index.js"
       ]
     }
   }
@@ -146,7 +146,7 @@ You can also send a raw JSON-RPC request over stdio:
 (echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.0.0"}}}'; \
  echo '{"jsonrpc":"2.0","method":"notifications/initialized"}'; \
  echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"list_skills","arguments":{}}}'; \
- sleep 1) | node /home/z/my-project/skills/mcp-server/index.js
+ sleep 1) | node /home/z/my-project/skillstack/mcp-server/index.js
 ```
 
 You should see the `initialize` response, then the `list_skills` tool result
@@ -166,8 +166,9 @@ mcp-server/
 ## Author & license
 
 - **Author:** Hossam Magdy Balaha
-- **License:** MIT — same as the rest of SkillStack.
-- **Skill count:** 168 skills across 9 themes (the MCP server excludes
+- **License:** MIT (the MCP server is code/tooling; the skill content it
+  serves is CC BY-NC 4.0 — see the repository `LICENSE`).
+- **Skill count:** 236 skills across 14 themes (the MCP server excludes
   `maestro/SKILL.md` itself from `list_skills` because it is the router, not
   a skill to invoke).
 
@@ -179,5 +180,6 @@ mcp-server/
   and points at `index.js` (not the directory). Check `node` is on `PATH`
   for the user Claude Desktop runs as.
 - **`list_skills` returns an empty array** → the server could not find any
-  `SKILL.md` files. Make sure the `skills/` folder sits next to
-  `mcp-server/`, or set the `SKILLS_ROOT` env var to its absolute path.
+  `SKILL.md` files. Make sure the repository root (with the 14 theme
+  folders) sits next to `mcp-server/`, or set the `SKILLS_ROOT` env var to
+  its absolute path.

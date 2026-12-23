@@ -1,15 +1,19 @@
 # SkillStack helper-script dependencies.
 #
-# These are the pinned requirements for the repo-level Python scripts that
+# These are the bounded requirements for the repo-level Python scripts that
 # lint skills, check cross-references, and generate the skills.yaml manifest
-# under scripts/. They are NOT the runtime dependencies of any individual
-# SkillStack skill — each skill declares its own runtime deps inside its
-# SKILL.md or its theme folder.
+# and the site data under scripts/. They are NOT the runtime dependencies of
+# any individual SkillStack skill — each skill declares its own runtime deps
+# inside its SKILL.md or its theme folder.
+#
+# Optional extras (installed on demand, not pinned here): streamlit for the
+# SkillBrowser, graphviz for the chain graph, matplotlib for the docs
+# figures, Pillow and qrcode for the favicon suite.
 #
 # Install with:
 #   pip install -r requirements-scripts.txt
 
-pyyaml
-requests
-rich
-click
+pyyaml>=6.0,<7
+requests>=2.32,<3
+rich>=13,<15
+click>=8.1,<9

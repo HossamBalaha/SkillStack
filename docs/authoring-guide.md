@@ -1,15 +1,30 @@
+
 # SkillStack Authoring Guide — How to Write a New Skill
 
+```{admonition} TL;DR
+The skill contract: the folder anatomy, the frontmatter schema, the six required body sections, the style rules, and the pre-submission checklist the linter enforces.
+```
+
+```{mermaid}
+flowchart TD
+    A["maestro/SKILL.md<br/>routing table"] --> B{"Is there a skill<br/>for this already?"}
+    B -- "yes" --> C["Extend that skill<br/>or open an issue"]
+    B -- "no" --> D["Pick the theme"]
+    D --> E["Write SKILL.md:<br/>frontmatter + 6 sections"]
+    E --> F["python scripts/LintSkills.py"]
+    F --> G{"Lint passes?"}
+    G -- "no" --> E
+    G -- "yes" --> H["Regenerate the manifest<br/>and the site data"]
+    H --> I["Update the maestro count<br/>and the README index"]
+    I --> J["Add the changelog entry"]
+```
 > Canonical template, schema, and rules for contributing a skill to SkillStack.
 > Every skill in the stack follows this guide. Follow it exactly so the maestro can route to your skill and the linter
 > can validate it.
 >
-> 168 skills · 9 themes · MIT License · by Hossam Magdy Balaha
-
+> 236 skills · 14 themes · MIT License · by Hossam Magdy Balaha
 ---
-
 ## 1. Skill folder structure
-
 Every skill lives in its own folder, named in **lowercase-kebab-case**, inside one of the 9 theme folders. The folder
 must contain a `SKILL.md` and may contain an optional `references/` subfolder for deeper rule files.
 
@@ -20,9 +35,7 @@ must contain a `SKILL.md` and may contain an optional `references/` subfolder fo
     ├── api-reference.md
     └── edge-cases.md
 ```
-
 Rules:
-
 - The **folder name** is the skill's canonical identifier. It must match the YAML `name` field. Use lowercase-kebab-case
   (e.g., `hyperparameter-tuner`, not `HyperparameterTuner` or `hyperparameter_tuner`).
 - The **theme folder** must be one of the 9 existing themes (`academic-research`, `style-integrity`, `ml-engineering`,
@@ -32,11 +45,8 @@ Rules:
   skill explicitly generates them at runtime. Skills are instructions, not executables.
 - The optional **`references/`** subfolder holds longer reference material the agent reads on demand (e.g., an API
   cheat-sheet, an edge-case catalog). Reference it from the `References` section of `SKILL.md`.
-
 ---
-
 ## 2. YAML frontmatter schema
-
 Every `SKILL.md` begins with a YAML frontmatter block delimited by `---`. The required fields are `name`, `description`,
 and `metadata.{author, version, theme}`. The remaining fields are recommended; include them whenever they apply.
 
@@ -60,9 +70,7 @@ permissions: [network:read, filesystem:write]             # recommended, capabil
 language: en                             # recommended, ISO 639-1 code of the skill's prose language
 ---
 ```
-
 Field rules:
-
 - **`name`** — must equal the folder name. No spaces, no CamelCase, no underscores.
 - **`description`** — one sentence stating *when* to use the skill and *what* it does. Include 2–4 trigger keywords the
   maestro can match on (e.g., "Optuna", "TPE sampler", "Bayesian optimization").
@@ -81,43 +89,28 @@ Field rules:
 - **`permissions`** — capability flags: `network:read`, `network:write`, `filesystem:read`, `filesystem:write`,
   `shell:exec`, `model:call`. Helps the agent runtime gate dangerous skills.
 - **`language`** — ISO 639-1 code of the skill's prose. Default `en`.
-
 ---
-
 ## 3. Body sections (all mandatory)
-
 After the frontmatter, the body has exactly these sections, in this order. Each is a `##` heading. Do not skip, merge,
 or rename sections.
-
 ### When To Use
-
 A bulleted list of situations and trigger keywords that tell the maestro and the agent *when* this skill applies.
 Include 3–6 bullets. Match on what the user *says* and what the *inputs* look like.
-
 ### Workflow
-
 A numbered, ordered list of the steps the agent executes. Number every step (`1.`, `2.`, ...). Be concrete: name the
 libraries, the file paths, the API calls. This is the heart of the skill — a reader should be able to execute it without
 further guidance.
-
 ### Inputs
-
 A bulleted list of what the skill expects as input — files, configs, data shapes, model checkpoints. Mark which are
 required vs. optional.
-
 ### Outputs
-
 A bulleted list of the concrete artifacts the skill produces — file paths, formats, and what each contains. The next
 skill in a chain reads these.
-
 ### Key Rules
-
 A bulleted list of invariants, guardrails, and "never do X" rules. This is where you encode the discipline that
 distinguishes a good skill from a sloppy one (e.g., "Never fabricate a citation", "Always seed the sampler for
 reproducibility").
-
 ### Examples
-
 One or more fenced code blocks showing a realistic input → output pair. Use ```` ```text ````, ```` ```python ````, or
 ```` ```latex ```` as appropriate. Examples must be runnable or at least syntactically valid. Show the *before* and
 *after* where relevant.
@@ -125,8 +118,11 @@ One or more fenced code blocks showing a realistic input → output pair. Use ``
 ### References
 
 A bulleted list of authoritative sources the skill paraphrases. Every entry must be a real URL that resolves with
-HTTP 200. Cite foundational papers with author, year, title, venue, and link. No fabricated citations — the
-`zero-fabrication-guard` skill will catch them.
+HTTP 200. Cite foundational papers with author, year, title, venue, and link — an arXiv ID (`arXiv:1907.10902`), a
+DOI (`DOI 10.1109/MCSE.2007.55`), or a canonical URL all work; `scripts/VerifyCitations.py` verifies every arXiv ID
+and DOI against the arXiv and Crossref APIs, and `scripts/CheckLinks.py` probes every URL. Sixteen skills ship live
+`## References` sections today (from `ml-engineering/hyperparameter-tuner` to `data-engineering/data-quality-validator`)
+— use them as the format exemplars. No fabricated citations — the `zero-fabrication-guard` skill will catch them.
 
 ---
 
@@ -167,8 +163,9 @@ Before opening a pull request, confirm every item:
 - [ ] All required frontmatter fields are present: `name`, `description`, `metadata.author`, `metadata.version`,
   `metadata.theme`.
 - [ ] `metadata.theme` exactly matches the parent theme folder name.
-- [ ] All seven body sections are present in order: When To Use, Workflow, Inputs, Outputs, Key Rules, Examples,
-  References.
+- [ ] All six required body sections are present in order: When To Use, Workflow, Inputs, Outputs, Key Rules, Examples.
+- [ ] An optional `## References` section (authoritative URLs) is included when the skill cites sources — 16 skills
+  ship live examples today, and the linter treats the section as optional.
 - [ ] The `Workflow` section is a numbered list; every step is concrete.
 - [ ] The `Examples` section uses fenced code blocks.
 - [ ] Every URL in `References` resolves with HTTP 200.
@@ -193,7 +190,7 @@ description: <One sentence: when to use this skill and what it does, with 2–4 
 metadata:
   author: Hossam Magdy Balaha
   version: "1.0"
-  theme: <one-of-the-9-themes>
+  theme: <one-of-the-14-themes>
 tags: [<tag1>, <tag2>, <tag3>]
 related: [<sibling-skill-name-1>, <sibling-skill-name-2>]
 prerequisites: [<Configs/Config.yaml>, <Requirements.txt>]
@@ -204,37 +201,30 @@ cost_warning: "<Plain-language description of any paid API, long job, or irrevoc
 permissions: [<network:read>, <filesystem:write>]
 language: en
 ---
-
 # <Skill Title in Title Case>
-
 ## When To Use
 - <Situation 1 that triggers this skill.>
 - <Situation 2.>
 - <Situation 3.>
 - Trigger keywords: "<keyword1>", "<keyword2>", "<keyword3>".
-
 ## Workflow
 1. <First concrete step, naming the library, function, or file path.>
 2. <Second step.>
 3. <Third step.>
 4. <...continue for every step the agent must execute.>
 5. <Final step that produces the declared Outputs.>
-
 ## Inputs
 - <Required input 1 with format.>
 - <Required input 2.>
 - Optional: <optional input and what it improves.>
-
 ## Outputs
 - `<path/to/file1>` — <what it contains, one line.>
 - `<path/to/file2>` — <what it contains.>
-
 ## Key Rules
 - <Invariant or guardrail 1.>
 - <Invariant 2 — often a "never do X" rule.>
 - <Reference only the real <tool> API at <real URL>.>
 - <Never fabricate / never skip verification.>
-
 ## Examples
 
 ```python
@@ -250,7 +240,6 @@ def ProcessData(DataSource):
   result = DoSomething(DataSource)
   return result
 ```
-
 ## References
 - [<Tool/library official docs>] (<real URL>)
 - <Author et al. Year> — <Paper title>. <Venue>. <real URL>
@@ -263,7 +252,7 @@ def ProcessData(DataSource):
 ## 7. After submission
 
 Once merged, the maestro can route to your skill immediately — no registry, no build step. Add the skill to relevant
-chains in `docs/COOKBOOK.md` if it participates in a multi-skill pipeline, and bump the theme's skill count in the
+chains in `docs/cookbook.md` if it participates in a multi-skill pipeline, and bump the theme's skill count in the
 badges in `README.md` and in `maestro/SKILL.md`.
 
 Keep your skill's `metadata.version` incremented on any material change to the `Workflow` or `Key Rules` sections;

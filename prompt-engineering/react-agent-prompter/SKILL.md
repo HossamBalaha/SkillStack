@@ -112,3 +112,7 @@ def RunReactLoop(SystemPrompt, Question, Tools, MaxSteps):
   # Raise when the agent exhausted its step budget without finishing.
   raise RuntimeError("Step budget exhausted before Final Answer.")
 ```
+
+## References
+
+- Yao et al. (2023). *ReAct: Synergizing Reasoning and Acting in Language Models*. ICLR — [arXiv:2210.03629](https://arxiv.org/abs/2210.03629).

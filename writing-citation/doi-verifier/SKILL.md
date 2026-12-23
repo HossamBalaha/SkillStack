@@ -99,3 +99,8 @@ Recovery example:
 - Comparing titles case-sensitively — Crossref returns title-cased strings; lowercase before similarity scoring.
 - Auto-deleting mismatched entries — every removal must be human-approved to avoid losing real references.
 - Forgetting to re-verify the recovered DOI before accepting it as the replacement.
+
+## References
+
+- The Crossref REST API — https://api.crossref.org.
+- The DOI System — https://www.doi.org.

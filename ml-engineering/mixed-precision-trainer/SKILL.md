@@ -107,3 +107,8 @@ def WriteAmpReport(Report, OutputDir):
   with open(OutputDir + "AmpReport.json", "w") as f:
     json.dump(Report, f, indent=2)
 ```
+
+## References
+
+- Micikevicius et al. (2018). *Mixed Precision Training*. ICLR — [arXiv:1710.03740](https://arxiv.org/abs/1710.03740).
+- The PyTorch automatic mixed precision guide — https://pytorch.org/docs/stable/amp.html.

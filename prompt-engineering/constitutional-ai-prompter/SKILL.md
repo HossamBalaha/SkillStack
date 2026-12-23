@@ -105,3 +105,7 @@ def RunConstitutionalLoop(UserRequest, Constitution, Passes=2):
   # Return the final revised response and the critique trace.
   return Draft, Critique
 ```
+
+## References
+
+- Bai et al. (2022). *Constitutional AI: Harmlessness from AI Feedback*. — [arXiv:2212.08073](https://arxiv.org/abs/2212.08073).

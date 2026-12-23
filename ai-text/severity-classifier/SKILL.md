@@ -6,8 +6,8 @@ metadata:
   version: "1.0"
   theme: ai-text
 tags: [severity, classification, tells, ai-detection]
-related: [ai-text/ai-text-detector, ai-text/ai-tell-catalog]
-prerequisites: [ai-text/ai-tell-catalog]
+related: [ai-text/ai-text-detector, ai-text/ai-tell-catalogue]
+prerequisites: [ai-text/ai-tell-catalogue]
 outputs: [markdown, json]
 difficulty: intermediate
 estimated_tokens: 1500

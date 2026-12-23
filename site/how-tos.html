@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How-tos — 20 step-by-step SkillStack recipes</title>
+  <meta name="description" content="Twenty complete SkillStack recipes: patient CSV to publishable classifier, RAG verification, manuscript pipelines, thesis-to-book, bias audits, and more — each an ordered skill chain you can follow today.">
+  <meta name="author" content="Hossam Magdy Balaha">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.shields.io data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+  <link rel="canonical" href="https://hossambalaha.github.io/skillstack/how-tos.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillStack">
+  <meta property="og:title" content="How-tos — 20 step-by-step SkillStack recipes">
+  <meta property="og:description" content="Twenty complete recipes: each an ordered skill chain from a real task to a finished deliverable.">
+  <meta property="og:url" content="https://hossambalaha.github.io/skillstack/how-tos.html">
+  <meta property="og:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How-tos — 20 step-by-step SkillStack recipes">
+  <meta name="twitter:description" content="Twenty complete recipes: each an ordered skill chain from a real task to a finished deliverable.">
+  <meta name="twitter:image" content="https://hossambalaha.github.io/skillstack/assets/og-image.png">
+  <link rel="preconnect" href="https://plausible.io">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the color theme BEFORE first paint (no flash of wrong theme).
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("skillstack-theme");
+        if (saved === "dark" || saved === "light") { theme = saved; }
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { theme = "dark"; }
+      } catch (err) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+    // Frame-buster: this site may not be framed (clickjacking protection).
+    if (window.top !== window.self) { window.top.location = window.self.location; }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./" aria-label="SkillStack home">
+        <img src="assets/android-chrome-192x192.png" alt="" width="30" height="30"> Skill<span class="accent">Stack</span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a href="skills.html">Skills</a>
+        <a href="how-tos.html" aria-current="page">How-tos</a>
+        <a href="docs-quickstart.html">Quickstart</a>
+        <a href="https://hossambalaha.github.io/skillstack-docs/">Docs ↗</a>
+        <a href="https://github.com/HossamBalaha/skillstack">GitHub ↗</a>
+        <button type="button" id="themeToggle" aria-label="Switch theme">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc-body">
+    <h1 style="margin:0 0 0.4rem;font-size:2rem">How-tos</h1>
+    <p class="goal" style="font-size:1.05rem;color:var(--muted);max-width:60ch">Twenty complete recipes, each an ordered skill chain from a real task to a finished deliverable. Click any skill chip to inspect it in the <a href="skills.html">browser</a>; load the skills in order and follow each one's workflow.</p>
+    <nav class="anchor-nav" aria-label="Recipe groups">
+      <a href="#research-writing">🎓 Research &amp; writing</a>
+      <a href="#ml-data">🧪 ML &amp; data</a>
+      <a href="#ai-safety">🛡 AI safety</a>
+      <a href="#ops-tooling">🧰 Ops &amp; tooling</a>
+      <a href="#teaching-story">🍎 Teaching &amp; storytelling</a>
+    </nav>
+
+    <section class="howto-group" id="research-writing">
+      <h3>🎓 Research &amp; writing</h3>
+      <div class="howto-grid">
+        <article class="howto">
+          <p class="title">1 · Journal manuscript from raw results</p>
+          <p class="goal">Turn a folder of results, figures, and a .bib into a submission-ready journal article.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=literature-review-synthesizer">literature-review-synthesizer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=research-methodology-designer">research-methodology-designer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=structured-abstract-writer">structured-abstract-writer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=journal-manuscript-writer">journal-manuscript-writer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=publication-figure-maker">publication-figure-maker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=bibtex-citation-manager">bibtex-citation-manager</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=zero-fabrication-guard">zero-fabrication-guard</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=academic-prose-polisher">academic-prose-polisher</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">2 · Pre-register a study + write the methods</p>
+          <p class="goal">Move from a research question through hypothesis and experimental design to a pre-registration and methods section.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=research-question-formulator">research-question-formulator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=hypothesis-designer">hypothesis-designer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=experimental-design-planner">experimental-design-planner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=pre-registration-drafter">pre-registration-drafter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=research-methodology-designer">research-methodology-designer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=scope-and-aims-writer">scope-and-aims-writer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">3 · Thesis chapters → polished book</p>
+          <p class="goal">Expand thesis chapters into a coherent academic book with smooth transitions and edited prose.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=thesis-chapter-planner">thesis-chapter-planner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=academic-book-author">academic-book-author</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=outline-to-prose-expander">outline-to-prose-expander</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=paragraph-transition-smoother">paragraph-transition-smoother</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=english-academic-editor">english-academic-editor</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reference-list-formatter">reference-list-formatter</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">4 · Messy bibliography → verified, styled .bib</p>
+          <p class="goal">Convert a messy reference list into a verified, DOI-checked, venue-styled .bib.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=doi-verifier">doi-verifier</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=bibtex-citation-manager">bibtex-citation-manager</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=citation-style-converter">citation-style-converter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reference-list-formatter">reference-list-formatter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=zotero-better-bibtex-bridge">zotero-better-bibtex-bridge</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=zero-fabrication-guard">zero-fabrication-guard</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">5 · Clean &amp; publish LaTeX with strict guardrails</p>
+          <p class="goal">Pass a LaTeX draft through the full style-integrity pipeline before journal submission.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=latex-style-guard">latex-style-guard</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=cross-reference-validator">cross-reference-validator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=notation-consistency-checker">notation-consistency-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=abbreviation-consistency-checker">abbreviation-consistency-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=em-dash-eliminator">em-dash-eliminator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=math-symbol-auditor">math-symbol-auditor</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">6 · Package a research artifact for journal review</p>
+          <p class="goal">Bundle a finished repo into a reproducible, documented, versioned artifact for journal review.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=reproducibility-checklist-author">reproducibility-checklist-author</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=project-zip-packager">project-zip-packager</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=docker-research-container">docker-research-container</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=readme-generator">readme-generator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=release-notes-generator">release-notes-generator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=changelog-writer">changelog-writer</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="howto-group" id="ml-data">
+      <h3>🧪 ML &amp; data</h3>
+      <div class="howto-grid">
+        <article class="howto">
+          <p class="title">7 · Patient CSV → publishable classifier</p>
+          <p class="goal">A clinical CSV with PII becomes a trained, validated, explainable classifier documented for a journal reviewer.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=data-quality-validator">data-quality-validator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=data-anonymizer">data-anonymizer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=train-val-test-splitter">train-val-test-splitter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=feature-engineering-toolkit">feature-engineering-toolkit</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=modular-ml-architect">modular-ml-architect</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=cross-validation-engine">cross-validation-engine</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=model-explainer">model-explainer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=journal-manuscript-writer">journal-manuscript-writer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">8 · Tune &amp; explain a PyTorch model, reproducibly</p>
+          <p class="goal">Scaffold, seed, find a learning rate, Bayesian-tune, run reproducibly, ablate, then explain with SHAP.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=pytorch-lightning-scaffold">pytorch-lightning-scaffold</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=seed-and-device-resolver">seed-and-device-resolver</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=learning-rate-finder">learning-rate-finder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=hyperparameter-tuner">hyperparameter-tuner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reproducible-experiment-runner">reproducible-experiment-runner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=ablation-study-runner">ablation-study-runner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=model-explainer">model-explainer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">9 · Multi-seed ablation → leaderboard table</p>
+          <p class="goal">Run a multi-seed ablation, statistically validate, compute metrics, and ship a leaderboard figure plus table.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=seed-and-device-resolver">seed-and-device-resolver</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=ablation-study-runner">ablation-study-runner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=statistical-validation-rigour">statistical-validation-rigour</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=metrics-computation-suite">metrics-computation-suite</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=results-table-formatter">results-table-formatter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=training-curve-visualizer">training-curve-visualizer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reproducibility-checklist-author">reproducibility-checklist-author</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">10 · Feature store + ETL for streaming tabular data</p>
+          <p class="goal">Ingest a streaming tabular source, enforce a schema, clean, engineer features, and publish to a feature store.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=etl-pipeline-builder">etl-pipeline-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=data-schema-enforcer">data-schema-enforcer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=missing-data-imputer">missing-data-imputer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=outlier-detector">outlier-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=feature-engineering-toolkit">feature-engineering-toolkit</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=feature-store-recipe">feature-store-recipe</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">11 · Dataset card + anonymize a sensitive corpus</p>
+          <p class="goal">Anonymize a sensitive dataset, validate it, generate a Model-Card-style dataset card, and track its lineage.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=data-anonymizer">data-anonymizer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=data-quality-validator">data-quality-validator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=dataset-card-generator">dataset-card-generator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=data-lineage-tracker">data-lineage-tracker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=data-drift-monitor">data-drift-monitor</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">12 · Dashboard from model eval results</p>
+          <p class="goal">Build a dashboard from ROC/PR curves, confusion matrices, and a multi-panel figure summary.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=roc-pr-curve-plotter">roc-pr-curve-plotter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=confusion-matrix-plotter">confusion-matrix-plotter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=multi-panel-figure-composer">multi-panel-figure-composer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=figure-caption-writer">figure-caption-writer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=dashboard-builder">dashboard-builder</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="howto-group" id="ai-safety">
+      <h3>🛡 AI safety &amp; text quality</h3>
+      <div class="howto-grid">
+        <article class="howto">
+          <p class="title">13 · LLM eval harness for a fine-tuned model</p>
+          <p class="goal">Benchmark a fine-tuned checkpoint on standard suites, judge with LLM-as-judge, and ship a reproducible leaderboard table.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=evaluation-harness-builder">evaluation-harness-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=llm-as-judge-evaluator">llm-as-judge-evaluator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=hallucination-detector">hallucination-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=bias-auditor">bias-auditor</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=results-table-formatter">results-table-formatter</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reproducibility-checklist-author">reproducibility-checklist-author</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">14 · Verify a RAG system is grounded &amp; safe</p>
+          <p class="goal">A retrieval-augmented chatbot's answers must be grounded in retrieved docs, factually correct, free of hallucination, and leak no PII.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=groundedness-verifier">groundedness-verifier</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=factuality-checker">factuality-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=hallucination-detector">hallucination-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=reference-accuracy-checker">reference-accuracy-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=pii-leak-detector">pii-leak-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=faithfulness-scorer">faithfulness-scorer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">15 · Audit a chatbot for bias and safety</p>
+          <p class="goal">A deployed chatbot must pass demographic-bias, safety, prompt-injection, PII-leak, and overall-quality checks before release.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=bias-auditor">bias-auditor</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=safety-classifier">safety-classifier</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=prompt-injection-detector">prompt-injection-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=pii-leak-detector">pii-leak-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=consistency-checker">consistency-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=response-quality-scorer">response-quality-scorer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">16 · Validate LLM-generated code before shipping</p>
+          <p class="goal">An LLM produced Python code; verify it runs, is numerically correct, internally consistent, injection-free, safe, and coherent.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=code-output-validator">code-output-validator</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=numeric-accuracy-verifier">numeric-accuracy-verifier</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=consistency-checker">consistency-checker</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=prompt-injection-detector">prompt-injection-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=safety-classifier">safety-classifier</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=coherence-fluency-scorer">coherence-fluency-scorer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">17 · Detect &amp; humanize AI-sounding prose in a draft</p>
+          <p class="goal">An essay reads as machine-generated; remove the tells and restore a human voice without losing any fact.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=ai-text-detector">ai-text-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=ai-tell-catalogue">ai-tell-catalogue</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=staging-tell-remover">staging-tell-remover</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=inflation-stripper">inflation-stripper</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=ai-text-humanizer">ai-text-humanizer</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">18 · Detect &amp; strip AI watermarks</p>
+          <p class="goal">Screen model output for watermarking schemes and burstiness anomalies, then clean conversational residue.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=ai-watermark-detector">ai-watermark-detector</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=perplexity-burstiness-scorer">perplexity-burstiness-scorer</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=ai-tell-catalogue">ai-tell-catalogue</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=formatting-by-rule-cleaner">formatting-by-rule-cleaner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=chatbot-residue-cleaner">chatbot-residue-cleaner</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="howto-group" id="ops-tooling">
+      <h3>🧰 Ops &amp; tooling</h3>
+      <div class="howto-grid">
+        <article class="howto">
+          <p class="title">19 · New research repo with CI/CD and docs</p>
+          <p class="goal">Bootstrap a research codebase with packaging, pinned deps, ignores, scientific tests, CI, docs, and contribution guide.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=pyproject-toml-builder">pyproject-toml-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=requirements-pinner">requirements-pinner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=gitignore-builder">gitignore-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=pytest-scientific-suite">pytest-scientific-suite</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=github-actions-research-ci">github-actions-research-ci</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=sphinx-docs-builder">sphinx-docs-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=contribution-guide-builder">contribution-guide-builder</a></div>
+        </article>
+        <article class="howto">
+          <p class="title">20 · Containerize a research repo for reproducibility</p>
+          <p class="goal">Ship a runnable Docker artifact so reviewers can reproduce the paper's results on any host.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=research-repo-builder">research-repo-builder</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=requirements-pinner">requirements-pinner</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=docker-research-container">docker-research-container</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=github-actions-research-ci">github-actions-research-ci</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html#q=readme-generator">readme-generator</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="howto-group" id="teaching-story">
+      <h3>🍎 Teaching &amp; storytelling</h3>
+      <div class="howto-grid">
+        <article class="howto">
+          <p class="title">Compose your own chain</p>
+          <p class="goal">Pick the primary artifact you need, route to it with the maestro, then chain prerequisites and follow-ups. Not sure where a skill lives? Search it in the browser.</p>
+          <div class="chain"><a class="skill-chip mini-btn" href="skills.html#q=maestro">the maestro</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html">your primary skill</a><span class="arrow">→</span><a class="skill-chip mini-btn" href="skills.html">follow-up skills</a></div>
+          <p class="goal" style="margin-top:0.6rem">The <a href="https://github.com/HossamBalaha/skillstack/blob/main/docs/COOKBOOK.md">full cookbook</a> documents each recipe's steps in detail.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <h4>SkillStack</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="skills.html">Skill browser</a></li>
+          <li><a href="docs-quickstart.html">Quickstart</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="https://hossambalaha.github.io/skillstack-docs/">ReadTheDocs</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/docs/COOKBOOK.md">The cookbook</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/KNOWN-ISSUES.md">Known issues</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/HossamBalaha/skillstack">GitHub repository</a></li>
+          <li><a href="https://github.com/HossamBalaha/skillstack/blob/main/LICENSE">License</a></li>
+          <li><a href="https://www.buymeacoffee.com/hossammbalaha">Buy a coffee ☕</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner fineprint">
+      <span>SkillStack <span data-version-stamp>v0.2.0</span></span>
+      <span class="dot">·</span>
+      <span>© 2026 Hossam Magdy Balaha</span>
+      <span class="dot">·</span>
+      <span>Skills CC BY-NC 4.0 · Tooling MIT</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+  <script>
+    // Privacy-friendly analytics (Plausible): loaded only over http(s), never on file://.
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      (function () {
+        var script = document.createElement("script");
+        script.defer = true;
+        script.dataset.domain = "hossambalaha.github.io";
+        script.src = "https://plausible.io/js/script.js";
+        document.head.appendChild(script);
+      })();
+    }
+  </script>
+</body>
+</html>
