@@ -17,7 +17,7 @@ Every helper script under `scripts/` — what it does, its command line, and whe
 | `CheckMarkdownLinks.py` | Relative-link integrity for the README and docs set. | `CheckMarkdownLinks.py` | CI |
 | `CheckLinks.py` | Live checks of every URL referenced by a skill (HEAD with a GET fallback; fenced examples and placeholders skipped; refused probes are blocked, not broken). | `CheckLinks.py [--timeout 5]` | Optional (network) |
 | `VerifyCitations.py` | Verifies every arXiv ID and DOI cited by a skill against the Crossref and arXiv APIs (14 live citations today). | `VerifyCitations.py` | Optional (network) |
-| `CoverageReport.py` | Writes `docs/coverage.md` — per-skill line counts, examples, references; `--check` fails when the shipped report is stale. | `CoverageReport.py` · `--check` | Local (`make ci-local`) |
+| `CoverageReport.py` | Writes `docs/Coverage.md` — per-skill line counts, examples, references; `--check` fails when the shipped report is stale. | `CoverageReport.py` · `--check` | Local (`make ci-local`) |
 | `SkillHealth.py` | Writes the `docs/health.html` dashboard — deterministic (no wall-clock, no mtimes); `--check` fails when the shipped dashboard is stale. | `SkillHealth.py` · `--check` | Local (`make ci-local`) |
 | `GraphvizChains.py` | Renders the skill dependency graph from `related`/`prerequisites`. | `GraphvizChains.py` | — |
 | `ExportAnthropic.py` | Exports every skill to Anthropic Agent Skills format under `export/anthropic/`. | `ExportAnthropic.py` | — |

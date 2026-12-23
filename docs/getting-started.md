@@ -14,7 +14,7 @@ The themes are non-numbered and self-contained: drop, swap, or rename any of the
 | 3 | The maestro names the theme and skill to load | instant |
 | 4 | Your agent loads that skill's `SKILL.md` and follows it | the rest |
 ## Step 1 — Load the maestro
-Open **`maestro/SKILL.md`** first. It is the front door to the entire stack and the only file the agent must read before any task. It contains the 14-theme routing table, the conflict-resolution rules, and the special note on the repo's strict Python style.
+Open **`maestro/SKILL.md`** first. It is the front door to the entire stack and the only file the agent must read before any task. It contains the 25-theme routing table, the conflict-resolution rules, and the special note on the repo's strict Python style.
 
 ```bash
 # The single entry point — read this before anything else.
@@ -39,7 +39,7 @@ Three concrete routes:
 | "Verify every DOI in my bibliography is real" | `writing-citation/doi-verifier` |
 | "Check if this LLM response contains hallucinated facts" | `ai-output-judgement/hallucination-detector` |
 ## Step 3 — Chain skills for bigger jobs
-When a task spans multiple themes, ask the maestro for an ordered chain: the primary artifact's skill first, then prerequisites and follow-ups. Twenty complete chains are documented in the {doc}`cookbook` — for example:
+When a task spans multiple themes, ask the maestro for an ordered chain: the primary artifact's skill first, then prerequisites and follow-ups. Twenty complete chains are documented in the {doc}`COOKBOOK` — for example:
 > "Build a RAG pipeline and check for hallucinations" → `data-engineering/etl-pipeline-builder` → `ml-engineering/inference-pipeline-builder` → `ai-output-judgement/groundedness-verifier` → `ai-output-judgement/hallucination-detector`
 ## Step 4 — Search when you know the concept
 | How | Where |
@@ -62,7 +62,7 @@ python scripts/Skill.py show ml-engineering/hyperparameter-tuner
 ## Where to go next
 | You want to… | Go to |
 | --- | --- |
-| Follow a complete recipe | {doc}`cookbook` |
+| Follow a complete recipe | {doc}`COOKBOOK` |
 | See what your persona loads | {doc}`use-cases` |
 | Author a new skill | {doc}`authoring-guide` |
 | Understand how decisions get made | {doc}`GOVERNANCE` |

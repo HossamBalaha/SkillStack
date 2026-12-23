@@ -12,12 +12,12 @@
 | --- | --- | --- |
 | The skill library | `<theme>/<skill>/SKILL.md` across 25 theme folders | 376 skills |
 | The maestro orchestrator | `maestro/SKILL.md` | 1 (plus `SKILL.ar.md`, `SKILL.zh.md`) |
-| Condensed skill variants | `<skill>/LITE.md` | 5 skills |
+| Condensed skill variants | `<skill>/LITE.md` | 10 skills |
 | Translated skill companions | `<skill>/SKILL.ar.md` / `SKILL.zh.md` | 15 files |
-| Machine-readable manifest | `skills.yaml` ← `scripts/GenerateManifest.py` | 236 entries |
-| Theme routing table | `maestro/SKILL.md` §Theme Routing Table | 14 rows |
+| Machine-readable manifest | `skills.yaml` ← `scripts/GenerateManifest.py` | 376 entries |
+| Theme routing table | `maestro/SKILL.md` §Theme Routing Table | 25 rows |
 | Conflict resolver | `maestro/SKILL.md` §Skill Conflict Resolver | 11 documented overlaps |
-| Documented skill chains | `docs/cookbook.md` | 20 recipes |
+| Documented skill chains | `docs/COOKBOOK.md` | 20 recipes |
 
 ## The toolchain (`scripts/`)
 
@@ -32,7 +32,7 @@
 | `CheckMarkdownLinks.py` | Relative-link integrity for README + docs | CI |
 | `CheckLinks.py` | Live URL check for skills (skips fenced examples; blocked ≠ broken) | Optional (network) |
 | `VerifyCitations.py` | arXiv/DOI verification against Crossref and arXiv APIs | Optional (network) |
-| `CoverageReport.py` | Regenerates `docs/coverage.md` | — |
+| `CoverageReport.py` | Regenerates `docs/Coverage.md` | — |
 | `SkillHealth.py` | Regenerates the `docs/health.html` dashboard | — |
 | `GraphvizChains.py` | Renders the skill dependency graph | — |
 | `ExportAnthropic.py` | Exports skills to Anthropic Agent Skills format | — |

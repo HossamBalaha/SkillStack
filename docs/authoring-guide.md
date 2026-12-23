@@ -252,7 +252,7 @@ def ProcessData(DataSource):
 ## 7. After submission
 
 Once merged, the maestro can route to your skill immediately — no registry, no build step. Add the skill to relevant
-chains in `docs/cookbook.md` if it participates in a multi-skill pipeline, and bump the theme's skill count in the
+chains in `docs/COOKBOOK.md` if it participates in a multi-skill pipeline, and bump the theme's skill count in the
 badges in `README.md` and in `maestro/SKILL.md`.
 
 Keep your skill's `metadata.version` incremented on any material change to the `Workflow` or `Key Rules` sections;

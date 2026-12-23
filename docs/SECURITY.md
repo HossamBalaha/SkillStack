@@ -183,8 +183,8 @@ The maintainer-succession plan is documented in
 | Document                                     | Purpose                                               |
 |----------------------------------------------|-------------------------------------------------------|
 | [`SECURITY.md`](https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md)              | Root policy: how to report, supported versions, scope |
-| [`THREAT_MODEL.md`](threat-model.md)         | Asset / threat / mitigation matrix                    |
-| [`DATA_PRIVACY.md`](data-privacy.md)         | What data each skill sends where                      |
+| [`threat-model.md`](threat-model.md)         | Asset / threat / mitigation matrix                    |
+| [`data-privacy.md`](data-privacy.md)         | What data each skill sends where                      |
 | [`GOVERNANCE.md`](GOVERNANCE.md)             | Maintainer structure, theme lifecycle, succession     |
 | [`ROADMAP.md`](ROADMAP.md)                   | Public roadmap (released / planned / considering)     |
-| [`CHANGELOG_SKILLS.md`](changelog-skills.md) | Skill-level changelog (security fixes per version)    |
+| [`changelog-skills.md`](changelog-skills.md) | Skill-level changelog (security fixes per version)    |

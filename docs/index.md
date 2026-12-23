@@ -38,15 +38,15 @@ flowchart LR
 | | Section | What you will find |
 | --- | --- | --- |
 | 🚀 | {doc}`getting-started` | Load the maestro, route sample tasks, chain skills, and search from the terminal — the first five minutes. |
-| 📖 | {doc}`quickstart` | The condensed quickstart card (the same start, in one page). |
+| 📖 | {doc}`QUICKSTART` | The condensed quickstart card (the same start, in one page). |
 | 🧩 | {doc}`use-cases` | Persona walkthroughs: what each kind of user loads and in what order. |
-| 🍳 | {doc}`cookbook` | Twenty complete skill chains, from "patient CSV to publishable classifier" to "verify a RAG system". |
+| 🍳 | {doc}`COOKBOOK` | Twenty complete skill chains, from "patient CSV to publishable classifier" to "verify a RAG system". |
 | ✍️ | {doc}`authoring-guide` | The skill contract: frontmatter schema, body sections, the linter, and the review checklist. |
 | 🗺️ | {doc}`ROADMAP` | What shipped, what is planned, and how scope is decided. |
 | 🏛️ | {doc}`GOVERNANCE` | Roles, decision authority, and how changes get accepted. |
 | 🔎 | **Reference** | The {doc}`reference/scripts-reference` catalog, the {doc}`reference/frontmatter-reference` schema, the {doc}`reference/site-reference` pages, and the {doc}`by-tag` index. |
 | 📜 | **Policy** | {doc}`SECURITY`, the {doc}`threat-model`, and {doc}`data-privacy` — what the tooling touches and what it never does. |
-| 📚 | **Meta** | {doc}`faq`, {doc}`comparison`, {doc}`changelog-skills`, and {doc}`coverage`. |
+| 📚 | **Meta** | {doc}`FAQ`, {doc}`COMPARISON`, {doc}`changelog-skills`, and {doc}`Coverage`. |
 | 📦 | **Releases** | {doc}`changelog/0.3.0`, {doc}`changelog/0.2.0`, and {doc}`changelog/0.1.0` — the per-release pages. |
 ## Quick facts (recomputed by script, never typed from memory)
 | Fact | Value | Where it is counted |
@@ -54,7 +54,7 @@ flowchart LR
 | Skills | **376** themed + 1 maestro | `skills.yaml` ← `scripts/GenerateManifest.py` |
 | Themes | **25** | same |
 | Routing regression cases | **106** (all 25 themes covered) | `scripts/TestMaestro.py` |
-| Documented skill chains | **20** | `docs/cookbook.md` |
+| Documented skill chains | **20** | `docs/COOKBOOK.md` |
 | CI gates | lint · manifest · smoke · routing · governance · docs links · site bundle | `.github/workflows/ci.yml` |
 ## The skills per theme
 
@@ -90,9 +90,9 @@ The difficulty mix and the permission surface are counted the same way:
 :maxdepth: 2
 
 getting-started
-quickstart
+QUICKSTART
 use-cases
-cookbook
+COOKBOOK
 authoring-guide
 reference/scripts-reference
 reference/frontmatter-reference
@@ -103,10 +103,10 @@ ROADMAP
 SECURITY
 threat-model
 data-privacy
-faq
-comparison
+FAQ
+COMPARISON
 changelog-skills
-coverage
+Coverage
 changelog/0.3.0
 changelog/0.2.0
 changelog/0.1.0

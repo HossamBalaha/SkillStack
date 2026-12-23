@@ -21,7 +21,7 @@ flowchart LR
 > model, the controls that mitigate them, and the residual risk we accept.
 >
 > Companion to [`SECURITY.md`](https://github.com/HossamBalaha/SkillStack/blob/main/SECURITY.md) and
-> [`DATA_PRIVACY.md`](data-privacy.md).
+> [`data-privacy.md`](data-privacy.md).
 >
 > 376 skills · 25 themes · MIT License · by Hossam Magdy Balaha.
 ---
@@ -34,7 +34,7 @@ threat model therefore covers:
 - and the subprocess spawned by `SmokeTest.py` when it executes fenced
   Python code.
 **Out of scope:**
-- The user's own production data (covered by `DATA_PRIVACY.md`).
+- The user's own production data (covered by `data-privacy.md`).
 - The upstream services SkillStack calls (Crossref, arXiv, Semantic Scholar,
   Hugging Face Hub, etc.) — those have their own threat models.
 - The user's host OS, container runtime, or network.
@@ -236,7 +236,7 @@ blocked.
 This document is reviewed at every minor release (`v1.1`, `v1.2`, …) and
 after every security incident. Add a new row to the **Threats** table when:
 - A new skill makes an outbound call to a destination not already in
-  `DATA_PRIVACY.md`.
+  `data-privacy.md`.
 - A new `scripts/*.py` helper takes user-supplied input and resolves it to
   a filesystem path or subprocess command.
 - A new dependency is added to `requirements-scripts.txt` or

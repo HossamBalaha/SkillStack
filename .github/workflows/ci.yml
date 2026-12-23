@@ -8,7 +8,7 @@
 #   2. GATES — the repository's own tooling, in the dependency order:
 #      syntax compile of every script, the skill linter (all 377 SKILL.md
 #      files), manifest freshness (skills.yaml vs the tree), the smoke test
-#      harness, the 60-case maestro routing suite, the governance check
+#      harness, the 106-case maestro routing suite, the governance check
 #      (files, versions, counts, banned strings), the docs link check, the
 #      site bundle check, and a Node syntax check of the MCP server.
 #   3. MATRIX — the gates run on Python 3.10 and 3.12 so a version-specific
@@ -63,7 +63,7 @@ jobs:
       - name: "Run the smoke test harness"
         run: python scripts/SmokeTest.py
 
-      - name: "Run the maestro routing suite (60 cases)"
+      - name: "Run the maestro routing suite (106 cases)"
         run: python scripts/TestMaestro.py
 
       - name: "Run the repository governance check"

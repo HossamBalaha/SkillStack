@@ -111,7 +111,7 @@ echo.
 echo   lint            Lint every SKILL.md (frontmatter, sections, line count)
 echo   manifest        Regenerate skills.yaml from the tree
 echo   health          Regenerate docs/health.html
-echo   coverage        Regenerate docs/coverage.md
+echo   coverage        Regenerate docs/Coverage.md
 echo   graph           Render the skill dependency graph
 echo   links           Live-check every URL referenced by a skill
 echo   citations       Verify every arXiv ID and DOI cited by a skill

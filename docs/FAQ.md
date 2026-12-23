@@ -166,7 +166,7 @@ duplicates the other.
 ## Q25. How do I chain skills automatically?
 You don't — there is no orchestrator that auto-chains. The maestro routes to **one** skill per task. To chain, you (or
 the agent) finish the first skill's declared `Outputs`, then return to the maestro with the next sub-task and let it
-route again. The `docs/cookbook.md` file documents 20 ready-made chains as ordered lists; follow them left-to-right
+route again. The `docs/COOKBOOK.md` file documents 20 ready-made chains as ordered lists; follow them left-to-right
 manually. If you want automation, write a thin script that reads each skill's `outputs` field and feeds the next skill's
 `prerequisites`.
 ## Q26. What happens if two skills seem to apply to my task?

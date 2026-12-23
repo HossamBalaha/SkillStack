@@ -1030,7 +1030,7 @@ Optional extras (the Streamlit browser, the Graphviz renderer, the docs figures,
 | `LintSkills.py`       | Validate every SKILL.md (frontmatter, sections, line count)  | `python scripts/LintSkills.py [skill-path]`                    |
 | `CheckLinks.py`       | Live-check every URL referenced by a skill (HEAD with a GET fallback)           | `python scripts/CheckLinks.py [--timeout 5]`                   |
 | `VerifyCitations.py`  | Verify arXiv IDs and DOIs cited in skills (14 live citations)                    | `python scripts/VerifyCitations.py`                            |
-| `CoverageReport.py`   | Generate `docs/coverage.md` (per-skill stats)                | `python scripts/CoverageReport.py [--check]`                             |
+| `CoverageReport.py`   | Generate `docs/Coverage.md` (per-skill stats)                | `python scripts/CoverageReport.py [--check]`                             |
 | `Skill.py`            | Skill CLI: list, search, show, validate, graph, tags, health | `python scripts/Skill.py <command>`                            |
 | `Audit.py`            | Log skill invocations to `.audit-log.jsonl`                  | `python scripts/Audit.py log <skill> [--input f] [--output f]` |
 | `CacheSkill.py`       | Concatenate SKILL.md + references/ into one context blob     | `python scripts/CacheSkill.py <skill-name> [--all]`            |
@@ -1221,13 +1221,13 @@ python scripts/VerifyCitations.py
 #   Failures: 0
 ```
 
-#### `CoverageReport.py` — generate `docs/coverage.md`
+#### `CoverageReport.py` — generate `docs/Coverage.md`
 
 ```bash
 # Generate the per-skill coverage report.
 python scripts/CoverageReport.py
 
-# Output: docs/coverage.md (Markdown table with line count, has-examples, has-references per skill).
+# Output: docs/Coverage.md (Markdown table with line count, has-examples, has-references per skill).
 ```
 
 #### `SkillHealth.py` — generate `docs/health.html` dashboard
@@ -1295,7 +1295,7 @@ python scripts/CacheSkill.py --all
 | Path                   | Source                                                                   |
 |------------------------|--------------------------------------------------------------------------|
 | `skills.yaml`          | `GenerateManifest.py` — machine-readable manifest of all 376 skills     |
-| `docs/coverage.md`     | `CoverageReport.py` — per-skill line count, has-examples, has-references |
+| `docs/Coverage.md`     | `CoverageReport.py` — per-skill line count, has-examples, has-references |
 | `docs/health.html`     | `SkillHealth.py` — visual dashboard                                      |
 | `docs/skill-graph.svg` | `GraphvizChains.py` — skill dependency graph                             |
 | `export/anthropic/`    | `ExportAnthropic.py` — Anthropic-format export                           |
@@ -1304,12 +1304,12 @@ python scripts/CacheSkill.py --all
 
 | File                       | Purpose                                                                   |
 |----------------------------|---------------------------------------------------------------------------|
-| `docs/quickstart.md`       | 5-minute quickstart (load maestro → route → ship)                         |
-| `docs/cookbook.md`         | 20 concrete scenarios → ordered skill chains                              |
-| `docs/faq.md`              | 28 Q&A pairs (adding themes, disabling skills, MCP, etc.)                 |
-| `docs/comparison.md`       | How SkillStack differs from Anthropic skills, SkillDB, OpenAI Evals, etc. |
+| `docs/QUICKSTART.md`       | 5-minute quickstart (load maestro → route → ship)                         |
+| `docs/COOKBOOK.md`         | 20 concrete scenarios → ordered skill chains                              |
+| `docs/FAQ.md`              | 28 Q&A pairs (adding themes, disabling skills, MCP, etc.)                 |
+| `docs/COMPARISON.md`       | How SkillStack differs from Anthropic skills, SkillDB, OpenAI Evals, etc. |
 | `docs/authoring-guide.md`  | Canonical template + rules for writing a new skill                        |
-| `docs/coverage.md`         | Auto-generated per-skill coverage report                                  |
+| `docs/Coverage.md`         | Auto-generated per-skill coverage report                                  |
 | `docs/health.html`         | Auto-generated skill health dashboard                                     |
 | `docs/skill-graph.svg`     | Auto-generated skill dependency graph                                     |
 | `docs/SECURITY.md`         | Detailed security guide                                                   |

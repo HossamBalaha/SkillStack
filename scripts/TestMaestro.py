@@ -2,7 +2,7 @@
 """
 Maestro routing regression test suite.
 
-Reads ``maestro/test-cases.md`` (76 prompts + expected routes — 60 English,
+Reads ``maestro/test-cases.md`` (106 prompts + expected routes — 90 English,
 8 Arabic, 8 Chinese), runs a keyword-matcher simulation of the maestro for
 each prompt, compares the actual route to the expected route, and reports
 pass/fail per case.

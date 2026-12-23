@@ -82,10 +82,10 @@ your repo and move on — the maestro is stateless, so the next task starts fres
 ---
 ## Next steps
 - **Browse all 376 skills:** see `README.md` at the repo root.
-- **Compose multi-skill pipelines:** see `docs/cookbook.md` for 20 ready-to-run chains.
+- **Compose multi-skill pipelines:** see `docs/COOKBOOK.md` for 20 ready-to-run chains.
 - **Write your own skill:** see `docs/authoring-guide.md` for the canonical template and linter rules.
-- **Compare with other stacks:** see `docs/comparison.md`.
-- **Common questions:** see `docs/faq.md`.
+- **Compare with other stacks:** see `docs/COMPARISON.md`.
+- **Common questions:** see `docs/FAQ.md`.
 ---
 <div align="center">
 **SkillStack** — *Drop themes. Chain skills. Ship work.*

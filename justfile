@@ -34,7 +34,7 @@ manifest:
 health:
     python scripts/SkillHealth.py
 
-# Generate docs/coverage.md from every skill's metrics.
+# Generate docs/Coverage.md from every skill's metrics.
 coverage:
     python scripts/CoverageReport.py
 

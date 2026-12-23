@@ -26,8 +26,8 @@ except Exception:
   _version = ""
 
 # The short X.Y version and the full version.
-version = _version or "0.2.0"
-release = _version or "0.2.0"
+version = _version or "0.3.0"
+release = _version or "0.3.0"
 
 # -- General configuration ---------------------------------------------------
 
@@ -58,7 +58,7 @@ myst_enable_extensions = ["substitution"]
 myst_substitutions = {
   "skillstackVersion": version,
   "skillstackSkills": "376",
-  "skillstackThemes": "14",
+  "skillstackThemes": "25",
 }
 
 # -- Options for HTML output ---------------------------------------------------
